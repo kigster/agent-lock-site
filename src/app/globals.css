@@ -155,7 +155,7 @@
   }
 
   /* The headline: brand red, with a band of shadow passing through it, inside
-     a soft one-pixel edge: black on the light page, the ink colour on the dark
+     a soft half-pixel edge: black on the light page, the ink colour on the dark
      one. The edge is drawn by the #headline-edge filter in the hero. */
   .hero-words {
     color: var(--brand);

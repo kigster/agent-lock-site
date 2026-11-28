@@ -102,8 +102,10 @@ describe("the landing page", () => {
     cy.get("h1").should(($h1) => {
       expect(getComputedStyle($h1[0]).filter).to.contain("#headline-edge");
     });
-    cy.get("#headline-edge feMorphology").should("have.attr", "radius", "1");
-    cy.get("#headline-edge feGaussianBlur").should("have.attr", "stdDeviation", "1.5");
+    // Half a pixel of growth, then the 3px blur (a standard deviation of 1.5).
+    cy.get("#headline-edge feGaussianBlur").first().should("have.attr", "stdDeviation", "0.5");
+    cy.get("#headline-edge feFuncA").should("have.attr", "slope", "8").and("have.attr", "intercept", "-0.77");
+    cy.get("#headline-edge feGaussianBlur").last().should("have.attr", "stdDeviation", "1.5");
 
     cy.get("html").invoke("attr", "data-theme", "light");
     cy.get("#headline-edge feFlood")

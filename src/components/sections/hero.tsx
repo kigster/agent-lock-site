@@ -4,15 +4,21 @@ import { SITE } from "@/lib/site";
 
 const INSTALL = "gem install agent-lock";
 
-// The soft edge around the headline: its letters grown by a pixel, blurred,
-// and laid under them. A text-shadow cannot do it, since on text filled by a
+// The soft edge around the headline: its letters grown by half a pixel,
+// blurred, and laid under them. A text-shadow cannot do it, since on text filled by a
 // clipped background the shadow paints over the fill instead of behind it.
 // The edge's colour and strength are in globals.css, where the theme is known.
 function HeadlineEdge() {
   return (
     <svg aria-hidden="true" width="0" height="0" className="absolute">
       <filter id="headline-edge" colorInterpolationFilters="sRGB">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="1" />
+        {/* Grows the letters by 0.5px. feMorphology only grows by whole pixels,
+            so the shape is blurred by 0.5px and cut off where that blur has
+            fallen to 16%, which is half a pixel out from the edge. */}
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" />
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="8" intercept="-0.77" />
+        </feComponentTransfer>
         <feGaussianBlur stdDeviation="1.5" result="soft" />
         <feFlood className="headline-edge-ink" />
         <feComposite in2="soft" operator="in" />
