@@ -1,0 +1,50 @@
+{
+  "name": "agent-lock-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p cypress",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "cy:run": "cypress run",
+    "cy:open": "cypress open",
+    "start:e2e": "next start -p 3417",
+    "e2e": "start-server-and-test start:e2e http://localhost:3417 cy:run"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^5.3.0",
+    "@fontsource-variable/overpass-mono": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/overpass": "^5.3.0",
+    "@fontsource/overpass-mono": "^5.3.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "shiki": "^4.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "cypress": "^16.4.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "start-server-and-test": "^3.0.13",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22"
+  }
+}
