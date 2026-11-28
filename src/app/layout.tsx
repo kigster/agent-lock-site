@@ -40,7 +40,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${barlowCondensed.variable} ${cairo.variable} ${overpassMono.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      {/* Browser extensions write their own attributes onto <body> before React
+          loads (ColorZilla adds cz-shortcut-listen), which React then reports
+          as a hydration mismatch. This quiets attributes on <body> only. */}
+      <body suppressHydrationWarning>
         {/* First in <body>, not in <head>: anything else that injects a script
             into <head> (a test runner, a browser extension) would be taken for
             this one during hydration. It still runs before first paint. */}
