@@ -7,7 +7,7 @@ import type { Entry } from "@/lib/demo";
 function ExitCode({ code }: { code: 0 | 1 }) {
   return (
     <span
-      className={`ml-auto shrink-0 pl-4 text-[0.75rem] ${code === 0 ? "text-go" : "text-alarm"}`}
+      className={`ml-auto shrink-0 pl-4 text-micro ${code === 0 ? "text-go" : "text-alarm"}`}
       aria-label={`exit code ${code}`}
     >
       exit {code}
@@ -51,7 +51,7 @@ export function TerminalView({ entries, typing }: { entries: Entry[]; typing: st
       role="log"
       aria-label="alock session"
       tabIndex={0}
-      className="h-[22rem] overflow-y-auto px-5 py-4 font-mono text-[0.8125rem] leading-[1.65] sm:absolute sm:inset-0 sm:h-auto"
+      className="h-[22rem] overflow-y-auto px-5 py-4 font-mono text-code leading-[1.65] sm:absolute sm:inset-0 sm:h-auto"
     >
       {entries.map((entry) => (
         <EntryView key={entry.id} entry={entry} />

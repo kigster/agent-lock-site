@@ -19,6 +19,11 @@ dev:
 build:
     pnpm build
 
+# pnpm exec vitest run tests/unit/design/css.test.ts -u
+[group('develop')]
+tokens:
+    pnpm exec vitest run tests/unit/design/css.test.ts -u
+
 # pnpm lint && pnpm typecheck
 [group('check')]
 lint:

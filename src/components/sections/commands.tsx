@@ -1,4 +1,5 @@
-import { C, Section } from "@/components/layout/section";
+import { Section } from "@/components/layout/section";
+import { C, DataTable } from "@/components/ui";
 
 const COMMANDS = [
   { command: "acquire <scope> [intent]", does: "Claim a path, directory or glob before writing there", exits: "held, interrupted, or exactly your parent's scope" },
@@ -29,34 +30,15 @@ export function Commands() {
         </p>
       }
     >
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-left text-[0.9375rem]">
-          <thead className="text-soft">
-            <tr className="border-b border-hairline">
-              <th scope="col" className="py-2.5 pr-6 font-normal">
-                Command
-              </th>
-              <th scope="col" className="py-2.5 pr-6 font-normal">
-                Does
-              </th>
-              <th scope="col" className="py-2.5 font-normal">
-                Exits 1 when
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {COMMANDS.map((row) => (
-              <tr key={row.command} className="border-b border-hairline align-top">
-                <th scope="row" className="whitespace-nowrap py-2.5 pr-6 font-mono text-[0.875rem] font-normal">
-                  {row.command}
-                </th>
-                <td className="py-2.5 pr-6">{row.does}</td>
-                <td className="py-2.5 text-soft">{row.exits}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        scroll
+        columns={[
+          { key: "command", header: "Command", mono: true, nowrap: true },
+          { key: "does", header: "Does", tone: "ink" },
+          { key: "exits", header: "Exits 1 when" },
+        ]}
+        rows={COMMANDS}
+      />
     </Section>
   );
 }

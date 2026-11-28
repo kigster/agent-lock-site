@@ -8,7 +8,7 @@ import { CardMark } from "./mark";
 export { CARD_SIZE };
 
 /** What a screen reader hears in place of the card. */
-export const CARD_ALT = `${SITE.name}: Claim before you write. An alock refusal naming who holds lib/billing, since when, and why.`;
+export const CARD_ALT = `${SITE.name}: ${SITE.headline} An alock refusal naming who holds lib/billing, since when, and why.`;
 
 /** The share card, as the PNG that Open Graph and Twitter both link to. */
 export function cardImage(): ImageResponse {

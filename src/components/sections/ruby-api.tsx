@@ -1,5 +1,6 @@
 import { CodeBlock } from "@/components/code";
-import { C, Section } from "@/components/layout/section";
+import { Section } from "@/components/layout/section";
+import { C } from "@/components/ui";
 
 const BASICS = `require "agent/lock"
 
@@ -53,8 +54,8 @@ export function RubyApi() {
           <dl className="grid gap-5">
             {LOCKERS.map((locker) => (
               <div key={locker.call} className="grid gap-x-6 gap-y-1 sm:grid-cols-[13.5rem_1fr]">
-                <dt className="font-mono text-[0.875rem]">{locker.call}</dt>
-                <dd className="text-[0.9375rem] text-soft">{locker.does}</dd>
+                <dt className="font-mono text-code">{locker.call}</dt>
+                <dd className="text-note text-soft">{locker.does}</dd>
               </div>
             ))}
           </dl>

@@ -7,8 +7,8 @@ describe("the claim map", () => {
     cy.readyClaimMap();
 
     cy.terminal().should("contain", "REFUSED, do not write here");
-    cy.terminal().should("contain", "ACQUIRED app/views/**  (holder: rey-frontend)");
-    cy.get('[data-path="app/views"]').should("have.attr", "data-held-by", "rey-frontend");
+    cy.terminal().should("contain", "ACQUIRED app/views/**  (holder: frontend)");
+    cy.get('[data-path="app/views"]').should("have.attr", "data-held-by", "frontend");
   });
 
   it("grants a stranger a free path, and paints it", () => {
@@ -25,17 +25,17 @@ describe("the claim map", () => {
 
     cy.terminal()
       .should("contain", "HELD  lib/billing/**  by dispatcher")
-      .and("contain", "HELD  lib/billing/tax.rb  by luke-backend")
+      .and("contain", "HELD  lib/billing/tax.rb  by backend")
       .and("contain", "intent: tax rounding");
     cy.get('[data-exit="1"]').should("have.length", 2);
   });
 
   it("lets a child of the dispatcher claim inside it, but not all of it", () => {
     cy.readyClaimMap();
-    cy.get('input[name="claim-as"][value="rey-frontend"]').check();
+    cy.get('input[name="claim-as"][value="frontend"]').check();
 
     cy.claimPath("lib/billing/totals.rb");
-    cy.terminal().should("contain", "ACQUIRED lib/billing/totals.rb  (holder: rey-frontend)");
+    cy.terminal().should("contain", "ACQUIRED lib/billing/totals.rb  (holder: frontend)");
 
     cy.claimPath("lib/billing");
     cy.terminal().should("contain", "is your parent's (dispatcher) whole claim");

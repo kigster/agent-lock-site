@@ -6,7 +6,7 @@ The landing page for [agent-lock](https://github.com/kigster/agent-lock), the Ru
 
 - Next.js 16 (App Router, Cache Components, React Compiler), React 19, Tailwind CSS 4
 - Shiki for highlighting, on the server: no highlighter ships to the browser
-- Fonts bundled from `@fontsource`: Barlow Condensed 600 (headings), Overpass, Overpass Mono
+- Fonts bundled from `@fontsource`: Barlow Condensed 600 (headings), Cairo 400 (body), Overpass Mono (code)
 - Vercel Web Analytics and Speed Insights
 - Vitest for `src/lib`, Cypress for the page
 
@@ -18,26 +18,31 @@ just install
 just dev      # http://localhost:3000
 ```
 
-| Command     | Does                                                  |
-| ----------- | ----------------------------------------------------- |
-| `just lint` | ESLint and both TypeScript projects                   |
-| `just test` | Vitest with coverage; fails below 95%                 |
-| `just e2e`  | Production build, served on port 3417, then Cypress   |
-| `just ci`   | All three, as CI runs them                            |
+| Command       | Does                                                  |
+| ------------- | ----------------------------------------------------- |
+| `just lint`   | ESLint and both TypeScript projects                   |
+| `just test`   | Vitest with coverage; fails below 95%                 |
+| `just e2e`    | Production build, served on port 3417, then Cypress   |
+| `just ci`     | All three, as CI runs them                            |
+| `just tokens` | Regenerates `src/styles/tokens.css` from the tokens   |
 
 ## Layout
 
 ```
 src/app/            the page, metadata routes, social cards
 src/components/
+  ui/               the elements: Button, Panel, DataTable, TextLink, ...
   claim-map/        the hero demo: file tree and live alock terminal
   code/             code frames, Shiki blocks, terminal transcripts
   sections/         one file per section of the page
   social/           the Open Graph card and the app icon
 src/lib/
+  design/           colour, type and shape tokens, and the contrast audit
   locks/            alock's scope and family rules, ported from the gem
   demo/             the demo's cast, tree and session reducer
   rubygems/         the published version, asked of RubyGems and cached for hours
+src/styles/         tokens.css, generated from src/lib/design
+eslint/             the lint rule that keeps components on the tokens
 tests/unit/         Vitest
 cypress/e2e/        Cypress
 ```
@@ -45,6 +50,10 @@ cypress/e2e/        Cypress
 Each directory under `src/lib` and `src/components` has an `index.ts` facade; import from that.
 
 The hero demo is not a recording. `src/lib/locks` ports `Scope#conflicts_with?`, `Scope#covers?` and the order of checks in `Manager#why_not`, and prints the strings the CLI prints. When the gem changes a rule or a message, change it there and the tests will say what else moved.
+
+## Design system
+
+Colours, type sizes, radii and widths are tokens in `src/lib/design`, generated into `src/styles/tokens.css`, and the elements built on them are in `src/components/ui`. [docs/design-system.md](docs/design-system.md) says how to change one.
 
 ## Deploy
 

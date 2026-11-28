@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton, Panel } from "@/components/ui";
 
 /**
  * The dark well every code sample and terminal sits in, in both themes.
@@ -17,12 +17,12 @@ export function CodeFrame({
   className?: string;
 }) {
   return (
-    <figure className={`asphalt overflow-hidden rounded-lg border border-hairline bg-well text-ink ${className}`}>
-      <figcaption className="flex min-h-11 items-center justify-between gap-4 border-b border-hairline px-4 py-2 font-mono text-[0.8125rem] text-soft">
+    <Panel as="figure" surface="well" className={`overflow-hidden ${className}`}>
+      <figcaption className="flex min-h-11 items-center justify-between gap-4 border-b border-hairline px-4 py-2 font-mono text-code text-soft">
         <span>{title}</span>
         {copy ? <CopyButton text={copy} label={title} /> : null}
       </figcaption>
       {children}
-    </figure>
+    </Panel>
   );
 }

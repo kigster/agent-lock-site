@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "./button";
 
 const CONFIRMATION_MS = 1600;
 
@@ -27,14 +28,14 @@ export function CopyButton({ text, label, className = "" }: { text: string; labe
   }
 
   return (
-    <button
-      type="button"
+    <Button
+      size="sm"
       onClick={copy}
       aria-label={copied ? `Copied ${label}` : `Copy ${label}`}
       data-copied={copied}
-      className={`shrink-0 cursor-pointer rounded border border-hairline px-2.5 py-1 font-sans text-[0.8125rem] text-soft transition-colors hover:border-soft hover:text-ink data-[copied=true]:border-go data-[copied=true]:text-go ${className}`}
+      className={`data-[copied=true]:border-go data-[copied=true]:text-go ${className}`}
     >
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-    </button>
+    </Button>
   );
 }

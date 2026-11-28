@@ -1,5 +1,6 @@
 import { Transcript } from "@/components/code";
-import { C, Section } from "@/components/layout/section";
+import { Section } from "@/components/layout/section";
+import { C, DataTable, RuledList } from "@/components/ui";
 
 const FAN_OUT = `# the orchestrator claims the area it hands out, running alock bare
 $ alock acquire "src/**" "fanning out the billing work"
@@ -26,16 +27,16 @@ const RELATIONSHIPS = [
 
 const SILENT_FAILURES = [
   {
-    rule: "The name goes on every call.",
-    why: "Sub-agents run inside the parent's process, and each command is a fresh shell, so an exported AGENT_ID from an earlier call is gone.",
+    term: "The name goes on every call.",
+    detail: "Sub-agents run inside the parent's process, and each command is a fresh shell, so an exported AGENT_ID from an earlier call is gone.",
   },
   {
-    rule: "Run alock in the checkout being written.",
-    why: "Use cd or --dir. A lock taken in another repository protects nothing here.",
+    term: "Run alock in the checkout being written.",
+    detail: "Use cd or --dir. A lock taken in another repository protects nothing here.",
   },
   {
-    rule: "Sub-agents claim even inside the orchestrator's lock.",
-    why: "The orchestrator's lock keeps other sessions out. Only a sub-agent's own claim keeps its siblings out.",
+    term: "Sub-agents claim even inside the orchestrator's lock.",
+    detail: "The orchestrator's lock keeps other sessions out. Only a sub-agent's own claim keeps its siblings out.",
   },
 ] as const;
 
@@ -55,44 +56,20 @@ export function Families() {
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
         <Transcript session={FAN_OUT} title="One orchestrator, two sub-agents" className="lg:col-span-7" />
 
-        <table className="self-start text-left text-[0.9375rem] lg:col-span-5">
-          <caption className="pb-3 text-left text-soft">Whose lock is it, to the one asking?</caption>
-          <thead className="text-soft">
-            <tr className="border-y border-hairline">
-              <th scope="col" className="py-2.5 pr-4 font-normal">
-                Held by
-              </th>
-              <th scope="col" className="py-2.5 pr-4 font-normal">
-                May you claim inside it
-              </th>
-              <th scope="col" className="py-2.5 font-normal">
-                Can you release it
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {RELATIONSHIPS.map((row) => (
-              <tr key={row.who} className="border-b border-hairline align-top">
-                <th scope="row" className="py-2.5 pr-4 font-semibold">
-                  {row.who}
-                </th>
-                <td className="py-2.5 pr-4 text-soft">{row.claim}</td>
-                <td className="py-2.5 text-soft">{row.release}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable
+          className="self-start lg:col-span-5"
+          caption="Whose lock is it, to the one asking?"
+          columns={[
+            { key: "who", header: "Held by", strong: true },
+            { key: "claim", header: "May you claim inside it" },
+            { key: "release", header: "Can you release it" },
+          ]}
+          rows={RELATIONSHIPS}
+        />
       </div>
 
-      <h3 className="mt-16 text-[1.75rem]">Three rules that fail silently when skipped</h3>
-      <ul className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-3">
-        {SILENT_FAILURES.map((failure) => (
-          <li key={failure.rule} className="border-t-2 border-paint pt-4">
-            <p className="font-semibold">{failure.rule}</p>
-            <p className="mt-2 text-[0.9375rem] text-soft">{failure.why}</p>
-          </li>
-        ))}
-      </ul>
+      <h3 className="mt-16 text-title">Three rules that fail silently when skipped</h3>
+      <RuledList items={SILENT_FAILURES} className="mt-6" />
     </Section>
   );
 }

@@ -1,4 +1,5 @@
-import { C, Section } from "@/components/layout/section";
+import { Section } from "@/components/layout/section";
+import { C, DataTable, Panel } from "@/components/ui";
 
 const MACHINES = [
   {
@@ -45,21 +46,20 @@ const LIMITS = [
 
 function Machine({ machine }: { machine: (typeof MACHINES)[number] }) {
   return (
-    <div className="asphalt rounded-lg border border-hairline bg-well p-5 text-ink">
-      <p className="font-sans text-[0.9375rem] font-semibold">{machine.name}</p>
-      <p className="mt-1 font-mono text-[0.8125rem] text-soft">{machine.path} on main</p>
-      <pre className="mt-4 overflow-x-auto text-[0.8125rem] leading-[1.7]">
+    <Panel surface="well" className="p-5">
+      <p className="font-sans text-note font-semibold">{machine.name}</p>
+      <p className="mt-1 font-mono text-code text-soft">{machine.path} on main</p>
+      <pre className="mt-4 overflow-x-auto text-code leading-[1.7]">
         <span className="select-none text-soft">$ </span>
         {machine.command}
         {"\n"}
         <span className={machine.granted ? "line-granted" : "line-refused"}>{machine.reply}</span>
       </pre>
-    </div>
+    </Panel>
   );
 }
 
-// Two clones at two paths, one store between them. The dashed joins are lane
-// paint: the same line OpenLanes draws between its lanes.
+// Two clones at two paths, one store between them.
 function MachinesDiagram() {
   return (
     <div
@@ -69,10 +69,10 @@ function MachinesDiagram() {
     >
       <Machine machine={MACHINES[0]} />
       <span className="hidden border-t-2 border-dashed border-soft md:block" />
-      <div className="rounded-lg border-2 border-paint px-5 py-4 text-center">
+      <Panel surface="outline" className="px-5 py-4 text-center">
         <p className="font-semibold">One Redis</p>
-        <p className="mt-1 font-mono text-[0.8125rem] text-soft">[alock-v4-acme/shop]</p>
-      </div>
+        <p className="mt-1 font-mono text-code text-soft">[alock-v4-acme/shop]</p>
+      </Panel>
       <span className="hidden border-t-2 border-dashed border-soft md:block" />
       <Machine machine={MACHINES[1]} />
     </div>
@@ -95,35 +95,20 @@ export function Machines() {
       <MachinesDiagram />
 
       <div className="mt-16 grid gap-x-12 gap-y-12 lg:grid-cols-2">
-        <table className="self-start text-left text-[0.9375rem]">
-          <caption className="pb-3 text-left font-condensed text-[1.75rem] font-semibold leading-none">
-            Which checkouts collide
-          </caption>
-          <thead className="text-soft">
-            <tr className="border-y border-hairline">
-              <th scope="col" className="py-2.5 pr-6 font-normal">
-                Two checkouts of one repository
-              </th>
-              <th scope="col" className="py-2.5 font-normal">
-                Do their locks collide?
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {COLLISIONS.map((row) => (
-              <tr key={row.checkouts} className="border-b border-hairline align-top">
-                <th scope="row" className="py-2.5 pr-6 font-normal">
-                  {row.checkouts}
-                </th>
-                <td className="py-2.5 text-soft">{row.collide}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable
+          className="self-start"
+          caption="Which checkouts collide"
+          captionAs="title"
+          columns={[
+            { key: "checkouts", header: "Two checkouts of one repository" },
+            { key: "collide", header: "Do their locks collide?" },
+          ]}
+          rows={COLLISIONS}
+        />
 
         <div>
-          <h3 className="text-[1.75rem]">Where the guarantees stop</h3>
-          <ul className="mt-5 grid gap-4 text-[0.9375rem]">
+          <h3 className="text-title">Where the guarantees stop</h3>
+          <ul className="mt-5 grid gap-4 text-note">
             {LIMITS.map((item) => (
               <li key={item.limit}>
                 <span className="font-semibold">{item.limit}</span> <span className="text-soft">{item.detail}</span>

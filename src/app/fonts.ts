@@ -13,12 +13,14 @@ export const barlowCondensed = localFont({
   fallback: ["Arial Narrow", "sans-serif"],
 });
 
-export const overpass = localFont({
-  src: "../../node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2",
-  weight: "100 900",
+// Body text is Cairo at 400. The file is the variable font, so the semibold of
+// a term or a table header is drawn, not faked.
+export const cairo = localFont({
+  src: "../../node_modules/@fontsource-variable/cairo/files/cairo-latin-wght-normal.woff2",
+  weight: "200 1000",
   style: "normal",
   display: "swap",
-  variable: "--font-overpass",
+  variable: "--font-cairo",
   fallback: ["system-ui", "sans-serif"],
 });
 

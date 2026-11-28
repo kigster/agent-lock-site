@@ -18,16 +18,16 @@ export const DISPATCHER: CastMember = {
   bare: false,
 };
 
-export const LUKE: CastMember = {
-  id: "luke-backend",
+export const BACKEND: CastMember = {
+  id: "backend",
   parentId: "dispatcher",
   lane: 1,
   role: "An agent the dispatcher started",
   bare: false,
 };
 
-export const REY: CastMember = {
-  id: "rey-frontend",
+export const FRONTEND: CastMember = {
+  id: "frontend",
   parentId: "dispatcher",
   lane: 2,
   role: "Another agent of the same dispatcher",
@@ -42,10 +42,10 @@ export const YOU: CastMember = {
   bare: true,
 };
 
-export const CAST: readonly CastMember[] = [DISPATCHER, LUKE, REY, YOU];
+export const CAST: readonly CastMember[] = [DISPATCHER, BACKEND, FRONTEND, YOU];
 
 /** The identities a visitor can claim as. */
-export const PLAYABLE: readonly CastMember[] = [YOU, REY];
+export const PLAYABLE: readonly CastMember[] = [YOU, FRONTEND];
 
 const BY_ID = new Map(CAST.map((member) => [member.id, member]));
 
