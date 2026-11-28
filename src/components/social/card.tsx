@@ -8,16 +8,16 @@ export const CARD_SIZE = { width: 1200, height: 630 } as const;
 // lane per holder, each as long as the claim it stands for.
 const LANES = [
   { color: INK.dispatcher, top: 0, bottom: 0 },
-  { color: INK.amber, top: 250, bottom: 150 },
-  { color: INK.reyFrontend, top: 410, bottom: 0 },
-  { color: INK.paint, top: 64, bottom: 330 },
+  { color: INK.backend, top: 250, bottom: 150 },
+  { color: INK.frontend, top: 410, bottom: 0 },
+  { color: INK.you, top: 64, bottom: 330 },
 ] as const;
 
 // A refusal exactly as alock prints it, since that reply is the product.
 const SESSION = [
   { text: "REFUSED, do not write here", color: INK.alarm, weight: 600 },
-  { text: "HELD  lib/billing/**  by luke-backend  since 2026-09-09T21:04:11Z", color: INK.amber, weight: 400 },
-  { text: "      intent: rewriting the invoices", color: INK.soft, weight: 400 },
+  { text: "HELD  lib/billing/**  by backend  since 2026-09-09T21:04:11Z", color: INK.warn, weight: 600 },
+  { text: "      intent: rewriting the invoices", color: INK.soft, weight: 600 },
 ] as const;
 
 function Lanes() {
@@ -55,6 +55,7 @@ function Terminal() {
         borderRadius: 14,
         padding: "26px 32px",
         fontFamily: "Overpass Mono",
+        fontWeight: 600,
         fontSize: 23,
         lineHeight: 1.62,
       }}
@@ -89,7 +90,7 @@ export function SocialCard() {
         padding: "52px 64px 52px 118px",
         background: INK.ground,
         color: INK.ink,
-        fontFamily: "Overpass",
+        fontFamily: "Cairo",
       }}
     >
       <Lanes />
@@ -107,19 +108,21 @@ export function SocialCard() {
           display: "flex",
           fontFamily: "Barlow Condensed",
           fontWeight: 600,
-          fontSize: 118,
+          fontSize: 140,
           lineHeight: 1,
           whiteSpace: "nowrap",
+          // Brand red, as the headline is on the page.
+          color: INK.brand,
         }}
       >
-        Claim before you write.
+        {SITE.headline}
       </div>
 
       <Terminal />
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 24 }}>
-        <div style={{ display: "flex", fontFamily: "Overpass Mono", whiteSpace: "pre" }}>
-          <span style={{ color: INK.paint }}>$ </span>
+        <div style={{ display: "flex", fontFamily: "Overpass Mono", fontWeight: 600, whiteSpace: "pre" }}>
+          <span style={{ color: INK.accent }}>$ </span>
           <span>gem install agent-lock</span>
         </div>
         <span style={{ color: INK.soft }}>Built for OpenLanes, usable by anything</span>

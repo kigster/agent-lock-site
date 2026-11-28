@@ -9,8 +9,8 @@ function font(packageName: string, file: string): Promise<Buffer> {
 
 const [condensed, sans, sansBold, mono, monoBold] = await Promise.all([
   font("barlow-condensed", "barlow-condensed-latin-600-normal.woff"),
-  font("overpass", "overpass-latin-400-normal.woff"),
-  font("overpass", "overpass-latin-600-normal.woff"),
+  font("cairo", "cairo-latin-400-normal.woff"),
+  font("cairo", "cairo-latin-600-normal.woff"),
   font("overpass-mono", "overpass-mono-latin-400-normal.woff"),
   font("overpass-mono", "overpass-mono-latin-600-normal.woff"),
 ]);
@@ -18,8 +18,8 @@ const [condensed, sans, sansBold, mono, monoBold] = await Promise.all([
 /** The site's three families, in the weights the cards draw with. */
 export const CARD_FONTS = [
   { name: "Barlow Condensed", data: condensed, style: "normal", weight: 600 },
-  { name: "Overpass", data: sans, style: "normal", weight: 400 },
-  { name: "Overpass", data: sansBold, style: "normal", weight: 600 },
+  { name: "Cairo", data: sans, style: "normal", weight: 400 },
+  { name: "Cairo", data: sansBold, style: "normal", weight: 600 },
   { name: "Overpass Mono", data: mono, style: "normal", weight: 400 },
   { name: "Overpass Mono", data: monoBold, style: "normal", weight: 600 },
 ] as const;

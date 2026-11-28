@@ -18,7 +18,7 @@ describe("the opening scene", () => {
 
     expect(session.locks.map((lock) => `${lock.holder} ${lock.scope}`)).toEqual([
       "dispatcher lib/billing/**",
-      "luke-backend lib/billing/tax.rb",
+      "backend lib/billing/tax.rb",
     ]);
     expect(session.played).toBe(0);
     expect(ready(session)).toBe(false);
@@ -34,8 +34,8 @@ describe("the opening scene", () => {
 describe("the script", () => {
   it("types each step as its agent would", () => {
     expect(SCRIPT.map(stepCommand)).toEqual([
-      "AGENT_ID=rey-frontend alock acquire lib/billing/tax.rb",
-      'AGENT_ID=rey-frontend alock acquire "app/views/**" "invoice page"',
+      "AGENT_ID=frontend alock acquire lib/billing/tax.rb",
+      'AGENT_ID=frontend alock acquire "app/views/**" "invoice page"',
     ]);
   });
 
@@ -44,7 +44,7 @@ describe("the script", () => {
     const second = reduce(first, { type: "play" });
 
     expect(last(first)).toMatchObject({ exit: 1, lines: expect.arrayContaining(["REFUSED, do not write here"]) });
-    expect(last(second)).toMatchObject({ exit: 0, lines: ["ACQUIRED app/views/**  (holder: rey-frontend)"] });
+    expect(last(second)).toMatchObject({ exit: 0, lines: ["ACQUIRED app/views/**  (holder: frontend)"] });
     expect(ready(second)).toBe(true);
   });
 
@@ -72,13 +72,13 @@ describe("a visitor's claim", () => {
 
     expect(last(session).exit).toBe(1);
     expect(last(session).lines.join("\n")).toContain("by dispatcher");
-    expect(last(session).lines.join("\n")).toContain("by luke-backend");
+    expect(last(session).lines.join("\n")).toContain("by backend");
   });
 
   it("is granted there to a child of the dispatcher", () => {
-    const session = claim(playedSession(), "rey-frontend", "lib/billing/totals.rb");
+    const session = claim(playedSession(), "frontend", "lib/billing/totals.rb");
 
-    expect(last(session).lines).toEqual(["ACQUIRED lib/billing/totals.rb  (holder: rey-frontend)"]);
+    expect(last(session).lines).toEqual(["ACQUIRED lib/billing/totals.rb  (holder: frontend)"]);
   });
 
   it("releases a claim that is clicked a second time", () => {

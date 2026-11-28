@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui";
+
 type Theme = "light" | "dark";
 
 function currentTheme(): Theme {
@@ -22,16 +24,11 @@ function switchTheme() {
 
 export function ThemeToggle() {
   return (
-    <button
-      type="button"
-      onClick={switchTheme}
-      aria-label="Switch between light and dark theme"
-      className="grid size-9 cursor-pointer place-items-center rounded border border-hairline text-soft transition-colors hover:border-soft hover:text-ink"
-    >
+    <Button size="icon" onClick={switchTheme} aria-label="Switch between light and dark theme">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
         <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
       </svg>
-    </button>
+    </Button>
   );
 }

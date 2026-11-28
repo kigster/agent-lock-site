@@ -1,6 +1,6 @@
 import { acquire, commandLine, exitCode, outputLines, ownLockAt, release } from "@/lib/locks";
 import type { Lock, Outcome } from "@/lib/locks";
-import { DISPATCHER, LUKE, REY, castMember } from "./cast";
+import { DISPATCHER, BACKEND, FRONTEND, castMember } from "./cast";
 import type { CastMember } from "./cast";
 
 /** One command and what it printed. */
@@ -35,8 +35,8 @@ export type Action =
 export const VISITOR_INTENT = "trying alock out";
 
 export const SCRIPT: readonly Step[] = [
-  { holder: REY, scope: "lib/billing/tax.rb", intent: "", since: "2026-11-27T19:15:31Z" },
-  { holder: REY, scope: "app/views/**", intent: "invoice page", since: "2026-11-27T19:15:48Z" },
+  { holder: FRONTEND, scope: "lib/billing/tax.rb", intent: "", since: "2026-11-27T19:15:31Z" },
+  { holder: FRONTEND, scope: "app/views/**", intent: "invoice page", since: "2026-11-27T19:15:48Z" },
 ];
 
 const OPENING_LOCKS: readonly Lock[] = [
@@ -49,8 +49,8 @@ const OPENING_LOCKS: readonly Lock[] = [
   },
   {
     scope: "lib/billing/tax.rb",
-    holder: LUKE.id,
-    parentId: LUKE.parentId,
+    holder: BACKEND.id,
+    parentId: BACKEND.parentId,
     intent: "tax rounding",
     since: "2026-11-27T19:14:05Z",
   },
@@ -65,8 +65,8 @@ const OPENING_ENTRIES: readonly Entry[] = [
   },
   {
     id: 1,
-    command: commandLine(LUKE, "acquire", "lib/billing/tax.rb", "tax rounding"),
-    lines: ["ACQUIRED lib/billing/tax.rb  (holder: luke-backend)"],
+    command: commandLine(BACKEND, "acquire", "lib/billing/tax.rb", "tax rounding"),
+    lines: ["ACQUIRED lib/billing/tax.rb  (holder: backend)"],
     exit: 0,
   },
 ];

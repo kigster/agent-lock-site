@@ -1,23 +1,20 @@
 import { ClaimMap } from "@/components/claim-map";
-import { CopyButton } from "@/components/copy-button";
+import { Container, CopyButton, Panel, TextLink } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 const INSTALL = "gem install agent-lock";
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="pb-16 pt-10 sm:pb-20 sm:pt-14">
-      <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
+    <section id="top" tabIndex={-1} aria-labelledby="hero-title" className="pb-16 pt-10 sm:pb-20 sm:pt-14">
+      <Container>
         <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-end">
-          <h1
-            id="hero-title"
-            className="text-[clamp(4.25rem,13vw,8.5rem)] leading-[0.86] tracking-[-0.012em] lg:col-span-7"
-          >
-            Claim before you write.
+          <h1 id="hero-title" className="hero-words text-display lg:col-span-7">
+            {SITE.headline}
           </h1>
 
           <div className="lg:col-span-5 lg:pb-6">
-            <p className="text-[1.1875rem] leading-[1.55]">
+            <p className="text-lede">
               Two agents on one branch never produce a git conflict. The second writer wins, and the first one&rsquo;s
               work is gone without an error anywhere.
             </p>
@@ -26,34 +23,34 @@ export function Hero() {
               there, since when, and on what.
             </p>
 
-            <div className="asphalt mt-7 flex items-center justify-between gap-4 rounded-lg border border-hairline bg-well py-2.5 pl-4 pr-2.5 font-mono text-[0.9375rem] text-ink">
+            <Panel surface="well" className="mt-7 flex items-center justify-between gap-4 py-2.5 pl-4 pr-2.5 font-mono text-note">
               <span>
                 <span className="select-none text-soft">$ </span>
                 {INSTALL}
               </span>
               <CopyButton text={INSTALL} label="install command" />
-            </div>
+            </Panel>
 
-            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem]">
-              <a href={SITE.readme} className="text-link">
+            <p className="mt-5 flex flex-wrap gap-x-7 gap-y-2">
+              <TextLink prominent href={SITE.docs}>
                 Read the documentation
-              </a>
-              <a href={SITE.github} className="text-link">
+              </TextLink>
+              <TextLink prominent href={SITE.github}>
                 Browse the source
-              </a>
+              </TextLink>
             </p>
           </div>
         </div>
 
         <div className="mt-10 sm:mt-12">
           <ClaimMap />
-          <p className="mt-4 max-w-[46rem] text-[0.9375rem] text-soft">
+          <p className="mt-4 max-w-measure text-note text-soft">
             This is alock&rsquo;s overlap and family rules running in your browser. Click any file or folder to claim it,
-            and click a claim of your own to release it. Switch to rey-frontend to see what a child of the dispatcher may
+            and click a claim of your own to release it. Switch to the frontend agent to see what a child of the dispatcher may
             take that a stranger may not.
           </p>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

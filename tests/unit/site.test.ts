@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SITE, siteUrl } from "@/lib/site";
+import { SITE, linkTarget, siteUrl } from "@/lib/site";
 
 describe("siteUrl", () => {
   it("prefers the configured domain, without a trailing slash", () => {
@@ -25,8 +25,25 @@ describe("siteUrl", () => {
 
 describe("SITE", () => {
   it("links only over https", () => {
-    const links = [SITE.github, SITE.readme, SITE.changelog, SITE.rubygems, SITE.apiDocs, SITE.openlanes];
+    const links = [SITE.github, SITE.docs, SITE.changelog, SITE.rubygems, SITE.openlanes];
 
     expect(links.every((link) => link.startsWith("https://"))).toBe(true);
+  });
+
+  it("sends a reader to the gem's documentation site, not to a README", () => {
+    expect(SITE.docs).toBe("https://kigster.github.io/agent-lock/");
+  });
+});
+
+describe("linkTarget", () => {
+  it("opens a link that leaves the site in a new tab, without a referrer or an opener", () => {
+    expect(linkTarget(SITE.docs)).toEqual({ target: "_blank", rel: "noopener noreferrer" });
+    expect(linkTarget("http://example.org")).toEqual({ target: "_blank", rel: "noopener noreferrer" });
+  });
+
+  it("leaves a link within the site in the same tab", () => {
+    expect(linkTarget("#install")).toEqual({});
+    expect(linkTarget("/design")).toEqual({});
+    expect(linkTarget(undefined)).toEqual({});
   });
 });

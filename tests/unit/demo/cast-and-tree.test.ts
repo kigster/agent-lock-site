@@ -12,11 +12,11 @@ describe("the cast", () => {
   });
 
   it("looks a member up by id", () => {
-    expect(castMember("luke-backend").parentId).toBe("dispatcher");
+    expect(castMember("backend").parentId).toBe("dispatcher");
   });
 
   it("raises on an id nobody has", () => {
-    expect(() => castMember("vader")).toThrow("Nobody in the demo is called vader");
+    expect(() => castMember("nobody")).toThrow("Nobody in the demo is called nobody");
   });
 });
 

@@ -53,14 +53,14 @@ function Row({ node, locks, onClaim }: { node: TreeNode; locks: Lock[]; onClaim:
         <Lanes covering={covering} scope={node.scope} />
         <span className="flex min-w-0 flex-1 items-center gap-3">
           <span
-            className={`truncate ${node.directory ? "font-semibold text-ink" : "text-ink/85"}`}
+            className={`truncate ${node.directory ? "font-bold text-ink" : "text-ink/85"}`}
             style={{ paddingLeft: `${node.depth * 1.125}rem` }}
           >
             {node.name}
           </span>
           <span className="ml-auto flex shrink-0 gap-2">
             {rooted.map((lock) => (
-              <span key={lock.holder} className="text-[0.75rem] font-semibold" style={{ color: paint(lock.holder) }}>
+              <span key={lock.holder} className="text-micro font-bold" style={{ color: paint(lock.holder) }}>
                 {lock.holder}
               </span>
             ))}
@@ -74,7 +74,7 @@ function Row({ node, locks, onClaim }: { node: TreeNode; locks: Lock[]; onClaim:
 /** The demo repository. Every row is a button that claims that path. */
 export function TreeView({ locks, onClaim }: { locks: Lock[]; onClaim: (scope: string) => void }) {
   return (
-    <ul className="py-3 font-mono text-[0.8125rem]" aria-label="Files in acme/shop">
+    <ul className="py-3 font-mono text-code" aria-label="Files in acme/shop">
       {TREE.map((node) => (
         <Row key={node.path} node={node} locks={locks} onClaim={onClaim} />
       ))}

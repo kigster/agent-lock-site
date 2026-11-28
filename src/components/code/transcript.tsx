@@ -16,7 +16,7 @@ export function Transcript({ session, title, className }: { session: string; tit
 
   return (
     <CodeFrame title={title} copy={commandsOnly(lines)} className={className}>
-      <pre className="overflow-x-auto px-5 py-4 text-[0.8125rem] leading-[1.7]">
+      <pre className="overflow-x-auto px-5 py-4 text-code leading-[1.7]">
         {lines.map((line, index) => (
           <TranscriptLine key={index} line={line} />
         ))}

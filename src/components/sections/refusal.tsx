@@ -1,15 +1,16 @@
 import { Transcript } from "@/components/code";
-import { C, Section } from "@/components/layout/section";
+import { Section } from "@/components/layout/section";
+import { C, DataTable } from "@/components/ui";
 
-const SESSION = `# luke-backend claims a corner of the tree, and notes where it got to
+const SESSION = `# backend claims a corner of the tree, and notes where it got to
 $ alock acquire "lib/billing/**" "rewriting the invoices"
-ACQUIRED lib/billing/**  (holder: luke-backend)
+ACQUIRED lib/billing/**  (holder: backend)
 $ alock note "lib/billing/**" "totals done, specs red"
 
 # another session asks before it writes
 $ alock acquire lib/billing/tax.rb
 REFUSED, do not write here
-HELD  lib/billing/**  by luke-backend  since 2026-09-09T21:04:11Z
+HELD  lib/billing/**  by backend  since 2026-09-09T21:04:11Z
       intent: rewriting the invoices`;
 
 const EXIT_CODES = [
@@ -51,7 +52,7 @@ export function Refusal() {
         <dl className="grid content-start gap-7 lg:col-span-5">
           {EXIT_CODES.map((exit) => (
             <div key={exit.code} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-x-4">
-              <dt className="font-mono text-[0.9375rem] text-soft">exit {exit.code}</dt>
+              <dt className="font-mono text-note text-soft">exit {exit.code}</dt>
               <dd>
                 <span className="font-semibold">{exit.meaning}</span> <span className="text-soft">{exit.detail}</span>
               </dd>
@@ -62,35 +63,21 @@ export function Refusal() {
 
       <div className="mt-16 grid gap-x-12 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h3 className="text-[1.75rem]">Scopes are globs</h3>
+          <h3 className="text-title">Scopes are globs</h3>
           <p className="mt-4 text-soft">
             Two scopes conflict when the fixed part of one contains the other, so <C>workflow/**</C> conflicts with{" "}
             <C>workflow/lib/cli.rb</C> and not with <C>docs/**</C>. The rule refuses more often than it strictly must:
             guessing whether two globs can ever match the same path costs somebody lost work when the guess is wrong.
           </p>
         </div>
-        <table className="self-start text-left text-[0.9375rem] lg:col-span-7">
-          <thead className="text-soft">
-            <tr className="border-b border-hairline">
-              <th scope="col" className="py-2.5 pr-6 font-normal">
-                Scope
-              </th>
-              <th scope="col" className="py-2.5 font-normal">
-                Means
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {SCOPES.map((row) => (
-              <tr key={row.scope} className="border-b border-hairline">
-                <th scope="row" className="py-2.5 pr-6 font-mono font-normal">
-                  {row.scope}
-                </th>
-                <td className="py-2.5 text-soft">{row.means}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable
+          className="self-start lg:col-span-7"
+          columns={[
+            { key: "scope", header: "Scope", mono: true },
+            { key: "means", header: "Means" },
+          ]}
+          rows={SCOPES}
+        />
       </div>
     </Section>
   );

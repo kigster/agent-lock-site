@@ -1,5 +1,6 @@
 import { CodeBlock, Transcript } from "@/components/code";
-import { C, Section } from "@/components/layout/section";
+import { Section } from "@/components/layout/section";
+import { C, TextLink } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 const GEM = `$ gem install agent-lock
@@ -24,8 +25,8 @@ function Step({ number, title, children }: { number: number; title: string; chil
   return (
     <li className="grid gap-x-8 gap-y-4 border-t border-hairline py-8 lg:grid-cols-12">
       <div className="flex items-baseline gap-4 lg:col-span-4">
-        <span className="font-condensed text-[2.5rem] font-semibold leading-none text-paint">{number}</span>
-        <h3 className="text-[1.75rem]">{title}</h3>
+        <span className="font-condensed text-numeral font-semibold leading-none text-brand">{number}</span>
+        <h3 className="text-title">{title}</h3>
       </div>
       <div className="lg:col-span-8">{children}</div>
     </li>
@@ -50,7 +51,7 @@ export function Install() {
         </Step>
         <Step number={2} title="Install the skill">
           <Transcript session={SKILL} title="The gem ships a skill for agents" />
-          <p className="mt-4 text-[0.9375rem] text-soft">
+          <p className="mt-4 text-note text-soft">
             <C>install</C> refuses to replace a copy that differs unless you pass <C>--overwrite</C>, and never touches
             a symlink, since a symlink belongs to some other installer.
           </p>
@@ -61,20 +62,17 @@ export function Install() {
       </ol>
 
       <div className="mt-6 grid gap-x-12 gap-y-6 border-t border-hairline pt-10 lg:grid-cols-12">
-        <p className="text-[1.125rem] lg:col-span-7">
+        <p className="text-lede lg:col-span-7">
           Prefer a worktree when the work can have a checkout of its own. A git worktree per agent removes the sharing
           altogether, which is better than coordinating it. agent-lock is for the trees that have to be shared.
         </p>
-        <p className="flex flex-wrap content-start gap-x-6 gap-y-2 lg:col-span-5 lg:justify-end">
-          <a href={SITE.readme} className="text-link">
+        <p className="flex flex-wrap content-start gap-x-7 gap-y-2 lg:col-span-5 lg:justify-end">
+          <TextLink prominent href={SITE.docs}>
             Read the documentation
-          </a>
-          <a href={SITE.apiDocs} className="text-link">
-            Ruby API reference
-          </a>
-          <a href={SITE.rubygems} className="text-link">
+          </TextLink>
+          <TextLink prominent href={SITE.rubygems}>
             agent-lock on RubyGems
-          </a>
+          </TextLink>
         </p>
       </div>
     </Section>

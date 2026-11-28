@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { color } from "@/lib/design";
 import { SITE, siteUrl } from "@/lib/site";
-import { barlowCondensed, overpass, overpassMono } from "./fonts";
+import { barlowCondensed, cairo, overpassMono } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0e1522" },
-    { media: "(prefers-color-scheme: light)", color: "#e9edf1" },
+    { media: "(prefers-color-scheme: dark)", color: color("ground", "dark") },
+    { media: "(prefers-color-scheme: light)", color: color("ground", "light") },
   ],
 };
 
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${barlowCondensed.variable} ${overpass.variable} ${overpassMono.variable}`}
+      className={`${barlowCondensed.variable} ${cairo.variable} ${overpassMono.variable}`}
       suppressHydrationWarning
     >
       <body>
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: APPLY_SAVED_THEME }} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-paint focus:px-4 focus:py-2 focus:text-on-paint"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand"
         >
           Skip to content
         </a>

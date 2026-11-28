@@ -3,8 +3,8 @@ import { acquire, locksCovering, ownLockAt, release } from "@/lib/locks";
 import type { Holder, Lock } from "@/lib/locks";
 
 const DISPATCHER: Holder = { id: "dispatcher", parentId: null };
-const LUKE: Holder = { id: "luke-backend", parentId: "dispatcher" };
-const REY: Holder = { id: "rey-frontend", parentId: "dispatcher" };
+const BACKEND: Holder = { id: "backend", parentId: "dispatcher" };
+const FRONTEND: Holder = { id: "frontend", parentId: "dispatcher" };
 const STRANGER: Holder = { id: "turing", parentId: null };
 const NOW = "2026-11-27T19:00:00Z";
 
@@ -13,7 +13,7 @@ function lock(holder: Holder, scope: string, intent = ""): Lock {
 }
 
 const UMBRELLA = lock(DISPATCHER, "lib/billing/**", "plan 003.00: build");
-const TAX = lock(LUKE, "lib/billing/tax.rb", "tax rounding");
+const TAX = lock(BACKEND, "lib/billing/tax.rb", "tax rounding");
 const HELD = [UMBRELLA, TAX];
 
 describe("acquire", () => {
@@ -32,19 +32,19 @@ describe("acquire", () => {
   });
 
   it("lets a child claim inside its parent's scope", () => {
-    const { outcome } = acquire(HELD, REY, "lib/billing/totals.rb", "", NOW);
+    const { outcome } = acquire(HELD, FRONTEND, "lib/billing/totals.rb", "", NOW);
 
     expect(outcome.status).toBe("acquired");
   });
 
   it("refuses a child what its sibling holds, and blames only the sibling", () => {
-    const { outcome } = acquire(HELD, REY, "lib/billing/tax.rb", "", NOW);
+    const { outcome } = acquire(HELD, FRONTEND, "lib/billing/tax.rb", "", NOW);
 
     expect(outcome).toEqual({ status: "held", blocking: [TAX] });
   });
 
   it("refuses a child its parent's whole scope, before anything else", () => {
-    const { outcome, locks } = acquire(HELD, REY, "lib/billing/**", "", NOW);
+    const { outcome, locks } = acquire(HELD, FRONTEND, "lib/billing/**", "", NOW);
 
     expect(outcome).toEqual({ status: "parent_scope", lock: UMBRELLA });
     expect(locks).toEqual(HELD);
@@ -67,21 +67,21 @@ describe("acquire", () => {
 
 describe("release", () => {
   it("gives back the holder's own lock", () => {
-    const { outcome, locks } = release(HELD, LUKE, "lib/billing/tax.rb");
+    const { outcome, locks } = release(HELD, BACKEND, "lib/billing/tax.rb");
 
     expect(outcome).toEqual({ status: "released", lock: TAX });
     expect(locks).toEqual([UMBRELLA]);
   });
 
   it("refuses to release somebody else's", () => {
-    const { outcome, locks } = release(HELD, REY, "lib/billing/tax.rb");
+    const { outcome, locks } = release(HELD, FRONTEND, "lib/billing/tax.rb");
 
     expect(outcome).toEqual({ status: "refused", lock: TAX });
     expect(locks).toEqual(HELD);
   });
 
   it("says so when nothing is locked there", () => {
-    const { outcome, locks } = release(HELD, LUKE, "docs/**");
+    const { outcome, locks } = release(HELD, BACKEND, "docs/**");
 
     expect(outcome).toEqual({ status: "not_found", scope: "docs/**" });
     expect(locks).toEqual(HELD);
@@ -90,12 +90,12 @@ describe("release", () => {
 
 describe("ownLockAt", () => {
   it("finds the holder's lock at exactly that scope", () => {
-    expect(ownLockAt(HELD, LUKE, "lib/billing/tax.rb")).toBe(TAX);
+    expect(ownLockAt(HELD, BACKEND, "lib/billing/tax.rb")).toBe(TAX);
   });
 
   it("ignores a lock that merely covers the scope, and other holders", () => {
     expect(ownLockAt(HELD, DISPATCHER, "lib/billing/tax.rb")).toBeUndefined();
-    expect(ownLockAt(HELD, REY, "lib/billing/tax.rb")).toBeUndefined();
+    expect(ownLockAt(HELD, FRONTEND, "lib/billing/tax.rb")).toBeUndefined();
   });
 });
 
