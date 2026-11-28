@@ -5,12 +5,11 @@ describe("the design system page", () => {
     cy.visit("/design");
   });
 
-  it("is reachable from the footer of the site", () => {
-    cy.visit("/");
-    cy.get('footer a[href="/design"]').click();
-
-    cy.location("pathname").should("eq", "/design");
+  it("is opened by its address, and is not linked from the site", () => {
     cy.contains("h1", "Design system").should("be.visible");
+
+    cy.visit("/");
+    cy.get('a[href="/design"]').should("not.exist");
   });
 
   it("asks not to be indexed", () => {

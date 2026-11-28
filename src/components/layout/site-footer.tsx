@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container } from "@/components/ui";
 import { SITE, linkTarget } from "@/lib/site";
 import { LogoMark } from "./logo-mark";
@@ -30,11 +29,6 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
-            <li>
-              <Link href="/design" className="transition-colors hover:text-ink">
-                Design system
-              </Link>
-            </li>
           </ul>
         </nav>
       </Container>

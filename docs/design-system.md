@@ -1,6 +1,6 @@
 # Design system
 
-What the agent-lock site is drawn with. The rendered reference is the `/design` page of the site; this file says where things live and how to change them.
+What the agent-lock site is drawn with. The rendered reference is the `/design` page of the site, which is opened by its address and linked from nowhere; this file says where things live and how to change them.
 
 ## Layers
 
