@@ -1,50 +1,23 @@
 import { ClaimMap } from "@/components/claim-map";
+import { TypedHeadline } from "@/components/headline";
 import { Container, CopyButton, Panel, TextLink } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 const INSTALL = "gem install agent-lock";
 
-// The soft edge around the headline: its letters grown by half a pixel,
-// blurred, and laid under them. A text-shadow cannot do it, since on text filled by a
-// clipped background the shadow paints over the fill instead of behind it.
-// The edge's colour and strength are in globals.css, where the theme is known.
-function HeadlineEdge() {
-  return (
-    <svg aria-hidden="true" width="0" height="0" className="absolute">
-      <filter id="headline-edge" colorInterpolationFilters="sRGB">
-        {/* Grows the letters by 0.5px. feMorphology only grows by whole pixels,
-            so the shape is blurred by 0.5px and cut off where that blur has
-            fallen to 16%, which is half a pixel out from the edge. */}
-        <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" />
-        <feComponentTransfer>
-          <feFuncA type="linear" slope="8" intercept="-0.77" />
-        </feComponentTransfer>
-        <feGaussianBlur stdDeviation="1.5" result="soft" />
-        <feFlood className="headline-edge-ink" />
-        <feComposite in2="soft" operator="in" />
-        <feMerge>
-          <feMergeNode />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </svg>
-  );
-}
-
 export function Hero() {
   return (
     <section id="top" tabIndex={-1} aria-labelledby="hero-title" className="pb-16 pt-10 sm:pb-20 sm:pt-14">
       <Container>
-        <HeadlineEdge />
         <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-end">
-          <h1 id="hero-title" className="hero-words text-display lg:col-span-7">
-            {SITE.headline}
+          <h1 id="hero-title" className="hero-words text-display lg:col-span-7 uppercase">
+            <TypedHeadline lines={SITE.headlineLines} />
           </h1>
 
           <div className="lg:col-span-5 lg:pb-6">
             <p className="text-lede">
-              Two agents on one branch never produce a git conflict. The second writer wins, and the first one&rsquo;s
-              work is gone without an error anywhere.
+              Normally, two agents working on the same branch will never produce a git conflict. The second writer would simply win, and the first one&rsquo;s
+              work is <em>gone</em> without an error anywhere.
             </p>
             <p className="mt-4 text-soft">
               agent-lock gives every agent one command to run first, and one reply that says who is already working
@@ -61,10 +34,10 @@ export function Hero() {
 
             <p className="mt-5 flex flex-wrap gap-x-7 gap-y-2">
               <TextLink prominent href={SITE.docs}>
-                Read the documentation
+                API Reference
               </TextLink>
               <TextLink prominent href={SITE.github}>
-                Browse the source
+                Github Source
               </TextLink>
             </p>
           </div>

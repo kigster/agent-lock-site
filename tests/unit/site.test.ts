@@ -25,7 +25,7 @@ describe("siteUrl", () => {
 
 describe("SITE", () => {
   it("links only over https", () => {
-    const links = [SITE.github, SITE.docs, SITE.changelog, SITE.rubygems, SITE.openlanes];
+    const links = [SITE.github, SITE.skill, SITE.docs, SITE.changelog, SITE.rubygems, SITE.openlanes];
 
     expect(links.every((link) => link.startsWith("https://"))).toBe(true);
   });

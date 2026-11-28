@@ -52,8 +52,9 @@ export function Install() {
         <Step number={2} title="Install the skill">
           <Transcript session={SKILL} title="The gem ships a skill for agents" />
           <p className="mt-4 text-note text-soft">
-            <C>install</C> refuses to replace a copy that differs unless you pass <C>--overwrite</C>, and never touches
-            a symlink, since a symlink belongs to some other installer.
+            The file it copies is <TextLink href={SITE.skill}>SKILL.md</TextLink>. <C>install</C> refuses to replace a
+            copy that differs unless you pass <C>--overwrite</C>, and never touches a symlink, since a symlink belongs
+            to some other installer.
           </p>
         </Step>
         <Step number={3} title="Write the rule down">

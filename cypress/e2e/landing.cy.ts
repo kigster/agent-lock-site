@@ -6,8 +6,21 @@ describe("the landing page", () => {
   });
 
   it("opens on the headline and the install command", () => {
-    cy.get("h1").should("have.text", "Share, don’t fight.").and("be.visible");
+    cy.get("h1 .sr-only").should("have.text", "lock acquired, conflict avoided");
+    cy.get("h1").should("be.visible");
     cy.contains("gem install agent-lock").should("be.visible");
+  });
+
+  it("sets each command in black Cairo, in the accent's yellow", () => {
+    cy.get("section#commands tbody th")
+      .first()
+      .should("have.text", "acquire <scope> [intent]")
+      .and("have.css", "font-weight", "900")
+      .and(($th) => {
+        expect(getComputedStyle($th[0]).fontFamily).to.match(/cairo/i);
+      });
+    cy.get("html").invoke("attr", "data-theme", "dark");
+    cy.get("section#commands tbody th").first().should("have.css", "color", "rgb(255, 198, 26)");
   });
 
   it("has every section the navigation points at", () => {
@@ -98,24 +111,22 @@ describe("the landing page", () => {
     });
   });
 
-  it("edges the headline in black on the light page and in ink on the dark one, at 90% strength", () => {
-    cy.get("h1").should(($h1) => {
-      expect(getComputedStyle($h1[0]).filter).to.contain("#headline-edge");
-    });
-    // Half a pixel of growth, then the 3px blur (a standard deviation of 1.5).
-    cy.get("#headline-edge feGaussianBlur").first().should("have.attr", "stdDeviation", "0.5");
-    cy.get("#headline-edge feFuncA").should("have.attr", "slope", "8").and("have.attr", "intercept", "-0.77");
-    cy.get("#headline-edge feGaussianBlur").last().should("have.attr", "stdDeviation", "1.5");
-
+  it("lays a dark shade under the headline on the light page and none on the dark one", () => {
     cy.get("html").invoke("attr", "data-theme", "light");
-    cy.get("#headline-edge feFlood")
-      .should("have.css", "flood-color", "rgb(0, 0, 0)")
-      .and("have.css", "flood-opacity", "0.9");
+    cy.get("#hero-title").should(($h1) => {
+      const filter = getComputedStyle($h1[0]).filter;
+      expect(filter).to.include("drop-shadow");
+      // x, then a downward offset, then the blur. The offset puts the shade under the letters.
+      const lengths = (filter.match(/-?\d+(?:\.\d+)?px/g) ?? []).map(parseFloat);
+      expect(lengths[1]).to.be.greaterThan(0);
+      expect(filter).to.not.match(/rgba?\(\s*0,\s*0,\s*0,\s*0\s*\)/);
+    });
 
     cy.get("html").invoke("attr", "data-theme", "dark");
-    cy.get("#headline-edge feFlood")
-      .should("have.css", "flood-color", "rgb(240, 240, 240)")
-      .and("have.css", "flood-opacity", "0.9");
+    cy.get("#hero-title").should(($h1) => {
+      const filter = getComputedStyle($h1[0]).filter;
+      expect(filter === "none" || /rgba?\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(filter)).to.eq(true);
+    });
   });
 
   it("sets every piece of code at weight 600", () => {
@@ -241,7 +252,7 @@ describe("the landing page", () => {
   });
 
   it("links out to the source, the docs and OpenLanes", () => {
-    ["https://github.com/kigster/agent-lock", "https://kigster.github.io/agent-lock/", "https://github.com/kigster/openlanes"].forEach(
+    ["https://github.com/kigster/agent-lock", "https://kigster.github.io/agent-lock/", "https://openlanes.ai"].forEach(
       (href) => {
         cy.get(`a[href^="${href}"]`).should("exist");
       },

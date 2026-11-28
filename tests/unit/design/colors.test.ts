@@ -47,6 +47,11 @@ describe("the semantic colours", () => {
     expect(color("accent", "light")).toBe(color("accent", "dark"));
   });
 
+  it("ends the headline with one vivid green in both themes, brighter than a granted claim on the light page", () => {
+    expect(color("check", "light")).toBe(color("check", "dark"));
+    expect(color("check", "light")).not.toBe(color("go", "light"));
+  });
+
   it("draws a refusal in the brand's red", () => {
     expect(color("alarm", "dark")).toBe(color("brand-ink", "dark"));
     expect(color("alarm", "light")).toBe(color("brand-ink", "light"));

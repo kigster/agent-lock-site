@@ -12,6 +12,7 @@ install:
 # pnpm dev
 [group('develop')]
 dev:
+    sleep 3 && open 'http://localhost:3000' &
     pnpm dev
 
 # pnpm build

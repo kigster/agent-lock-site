@@ -25,6 +25,7 @@ export const PALETTE = {
   "orange-deep": "#9c4600",
   green: "#45d08a",
   "green-deep": "#177a43",
+  "green-vivid": "#1fc45c",
   blue: "#6e9bff",
   "blue-deep": "#1f5fd1",
   violet: "#a98bfa",

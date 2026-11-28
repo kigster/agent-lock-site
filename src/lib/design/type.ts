@@ -39,7 +39,7 @@ export interface TypeStep {
 export const TYPE_SCALE: readonly TypeStep[] = [
   {
     name: "display",
-    size: "clamp(4.25rem, 13vw, 8.5rem)",
+    size: "clamp(3.825rem, 11.7vw, 7.65rem)",
     family: "condensed",
     leading: "0.86",
     tracking: "-0.012em",
