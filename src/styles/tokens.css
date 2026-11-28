@@ -30,6 +30,7 @@
   --accent-ink: light-dark(#735600, #ffc61a);
   --accent-hot: light-dark(#735600, #ffe45c);
   --go: light-dark(#177a43, #45d08a);
+  --check: #1fc45c;
   --warn: light-dark(#9c4600, #ff8f3d);
   --alarm: light-dark(#c0161d, #ff6b61);
   --holder-dispatcher: light-dark(#1f5fd1, #6e9bff);
@@ -54,12 +55,13 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-hot: var(--accent-hot);
   --color-go: var(--go);
+  --color-check: var(--check);
   --color-warn: var(--warn);
   --color-alarm: var(--alarm);
   --font-sans: var(--font-cairo), system-ui, sans-serif;
   --font-condensed: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --font-mono: var(--font-overpass-mono), ui-monospace, "SF Mono", monospace;
-  --text-display: clamp(4.25rem, 13vw, 8.5rem);
+  --text-display: clamp(3.825rem, 11.7vw, 7.65rem);
   --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.012em;
   --text-headline: clamp(2.25rem, 5.2vw, 3.75rem);

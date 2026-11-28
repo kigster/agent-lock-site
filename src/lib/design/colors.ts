@@ -3,8 +3,11 @@ import type { Swatch } from "./palette";
 
 export type Scheme = "light" | "dark";
 
-/** What a colour token is for, which decides the contrast it has to reach. */
-export type ColorKind = "surface" | "text" | "line" | "mark" | "fill" | "holder";
+/**
+ * What a colour token is for, which decides the contrast it has to reach. An
+ * ornament repeats what text beside it already says, so it asks for none.
+ */
+export type ColorKind = "surface" | "text" | "line" | "mark" | "fill" | "holder" | "ornament";
 
 interface ColorSpec {
   name: string;
@@ -35,6 +38,7 @@ export const COLORS = [
   { name: "accent-ink", kind: "text", light: "mustard-deep", dark: "mustard", role: "Links, the focus ring, the cursor" },
   { name: "accent-hot", kind: "text", light: "mustard-deep", dark: "mustard-bright", role: "A link under the pointer" },
   { name: "go", kind: "text", light: "green-deep", dark: "green", role: "A claim that was granted" },
+  { name: "check", kind: "ornament", light: "green-vivid", dark: "green-vivid", role: "The check mark that ends the hero headline" },
   { name: "warn", kind: "text", light: "orange-deep", dark: "orange", role: "A lock somebody else holds" },
   { name: "alarm", kind: "text", light: "red-deep", dark: "red-bright", role: "A refusal, or exit 1" },
   { name: "holder-dispatcher", kind: "holder", light: "blue-deep", dark: "blue", role: "The dispatcher's claims in the demo" },

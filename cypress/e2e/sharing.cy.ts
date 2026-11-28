@@ -6,7 +6,7 @@ describe("sharing", () => {
     cy.get('meta[property="og:title"]').should("have.attr", "content").and("contain", "agent-lock");
     cy.get('meta[property="og:image:width"]').should("have.attr", "content", "1200");
     cy.get('meta[property="og:image:height"]').should("have.attr", "content", "630");
-    cy.get('meta[property="og:image:alt"]').should("have.attr", "content").and("contain", "Share, don’t fight");
+    cy.get('meta[property="og:image:alt"]').should("have.attr", "content").and("contain", "lock acquired, conflict avoided");
     cy.get('meta[name="twitter:card"]').should("have.attr", "content", "summary_large_image");
     cy.get('link[rel="canonical"]').should("have.attr", "href");
   });

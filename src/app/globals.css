@@ -154,18 +154,14 @@
     box-shadow: 0 0.6rem 1.75rem -0.6rem light-dark(color-mix(in srgb, var(--ink) 32%, transparent), transparent);
   }
 
-  /* The headline: brand red, with a band of shadow passing through it, inside
-     a soft half-pixel edge: black on the light page, the ink colour on the dark
-     one. The edge is drawn by the #headline-edge filter in the hero. */
+  /* The headline: brand red, with a band of shadow passing through it. On the
+     light page a dark shade sits under the letters. The dark page has nothing
+     darker than its ground, so that shade is left off, the same reason the bar
+     casts no shadow there. drop-shadow, not text-shadow: on text filled by a
+     clipped background a text-shadow paints over the fill. */
   .hero-words {
     color: var(--brand);
-    filter: url("#headline-edge");
-  }
-
-  /* A CSS blur of 3px is a standard deviation of 1.5, which the filter uses. */
-  .headline-edge-ink {
-    flood-color: light-dark(rgb(0 0 0), var(--ink));
-    flood-opacity: 0.9;
+    filter: drop-shadow(0 0.045em 0.012em light-dark(color-mix(in srgb, var(--ink) 50%, transparent), transparent));
   }
 
   @supports (background-clip: text) or (-webkit-background-clip: text) {
@@ -189,6 +185,23 @@
       -webkit-text-fill-color: transparent;
       animation: shade 7s ease-in-out infinite;
     }
+  }
+
+  /* "lock acquired", dots and all, in the accent's mustard, painted over the
+     clipped red fill the way the check is. */
+  .headline-first {
+    color: var(--accent);
+    -webkit-text-fill-color: var(--accent);
+  }
+
+  /* The check that ends the headline: vivid green, painted over the clipped
+     red fill, and 30% larger than the letters. A line height of zero keeps
+     the larger glyph from making its line taller. */
+  .headline-check {
+    color: var(--check);
+    -webkit-text-fill-color: var(--check);
+    font-size: 1.3em;
+    line-height: 0;
   }
 
   /* Inline code in prose. */

@@ -39,6 +39,10 @@ describe("what each kind of token has to reach", () => {
     expect(lowestContrast(token("accent"), "light")).toBeNull();
   });
 
+  it("asks nothing of an ornament, which repeats what the text beside it says", () => {
+    expect(requiredContrast(token("check"))).toBeNull();
+  });
+
   it("measures text on a fill against that fill, not against the page", () => {
     // White on the page would be near 1 to 1 in the light theme.
     expect(lowestContrast(token("on-brand"), "light")).toBeGreaterThan(4.5);

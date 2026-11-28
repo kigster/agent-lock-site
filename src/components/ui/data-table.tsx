@@ -3,6 +3,8 @@ export interface Column<Key extends string> {
   header: string;
   /** Commands, scopes and paths are set in the mono face. */
   mono?: boolean;
+  /** A command a visitor types, named in black Cairo in the accent's yellow. */
+  command?: boolean;
   /** Defaults to ink for the first column and soft for the rest. */
   tone?: "ink" | "soft";
   strong?: boolean;
@@ -21,9 +23,9 @@ function cellClass<Key extends string>(column: Column<Key>, index: number, last:
     last ? "" : "pr-6",
     column.mono ? "font-mono text-code" : "",
     // Mono is set at 600 by the stylesheet; a cell must not reset it to 400.
-    column.strong ? "font-semibold" : column.mono ? "" : "font-normal",
+    column.command ? "font-black text-accent-ink" : column.strong ? "font-semibold" : column.mono ? "" : "font-normal",
     column.nowrap ? "whitespace-nowrap" : "",
-    tone === "soft" ? "text-soft" : "",
+    tone === "soft" && !column.command ? "text-soft" : "",
   ]
     .filter(Boolean)
     .join(" ");

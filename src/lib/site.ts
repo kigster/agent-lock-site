@@ -1,16 +1,22 @@
+// The hero types these one after the other; everywhere else reads them as one sentence.
+const HEADLINE = ["lock acquired", "conflict avoided"] as const;
+
 /** Names and links the whole site shares, so none of them is typed twice. */
 export const SITE = {
   name: "agent-lock",
   title: "agent-lock: advisory locks for coding agents",
-  headline: "Share, don’t fight.",
+  headline: HEADLINE.join(", "),
+  headlineLines: HEADLINE,
   description:
     "Advisory file and directory locks for AI coding agents that share a checkout or a branch. " +
-    "One command to run before writing, and one reply that says who holds the scope, since when, and why.",
+    "One command to run before writing, and one reply that says who holds the scope, since when, and why. Works across machines using Redis as a backend.",
   github: "https://github.com/kigster/agent-lock",
+  skill: "https://github.com/kigster/agent-lock/blob/main/skills/agent-lock/SKILL.md",
   docs: "https://kigster.github.io/agent-lock/",
   changelog: "https://github.com/kigster/agent-lock/blob/main/CHANGELOG.md",
   rubygems: "https://rubygems.org/gems/agent-lock",
-  openlanes: "https://github.com/kigster/openlanes",
+  openlanes: "https://openlanes.ai",
+  version: "4.0.0"
 } as const;
 
 /**
