@@ -1,0 +1,21 @@
+# agent-lock
+
+> Advisory file and directory locks for AI coding agents that share a checkout or a branch. An agent runs `alock acquire <scope> "<intent>"` before it writes; a refusal names who holds the scope, since when, and why.
+
+agent-lock is a Ruby gem (Ruby 3.2 or newer, MIT). Its command is `alock`. Locks are advisory: they work because every writer checks first.
+
+## Use it
+
+- Install: `gem install agent-lock`
+- Claim before writing: `alock acquire "lib/billing/**" "rewriting the invoices"`
+- Exit 0 means write inside the scope. Exit 1 means do not write there. Exit 2 means the command could not run.
+- A sub-agent names itself on every call: `AGENT_ID=<name> alock acquire ...`
+- Release when done: `alock release <scope>`, or `alock release-all` at the end of a session.
+
+## Documentation
+
+- [README](https://github.com/kigster/agent-lock#readme): every command, scopes, sub-agent families, Redis, the Ruby API
+- [API reference](https://kigster.github.io/agent-lock/): YARD documentation for `Agent::Lock`
+- [Changelog](https://github.com/kigster/agent-lock/blob/main/CHANGELOG.md)
+- [RubyGems](https://rubygems.org/gems/agent-lock)
+- [OpenLanes](https://github.com/kigster/openlanes): the software factory agent-lock was built for
