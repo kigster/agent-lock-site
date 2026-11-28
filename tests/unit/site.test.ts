@@ -43,7 +43,7 @@ describe("linkTarget", () => {
 
   it("leaves a link within the site in the same tab", () => {
     expect(linkTarget("#install")).toEqual({});
-    expect(linkTarget("/design")).toEqual({});
+    expect(linkTarget("/sitemap.xml")).toEqual({});
     expect(linkTarget(undefined)).toEqual({});
   });
 });

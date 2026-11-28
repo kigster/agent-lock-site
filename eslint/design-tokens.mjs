@@ -1,5 +1,5 @@
 // The design system's rules about class names and colours, as lint errors.
-// See /design on the site, and docs/design-system.md.
+// See docs/design-system.md.
 
 const FORBIDDEN = [
   {

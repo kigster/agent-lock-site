@@ -1,6 +1,6 @@
 # Design system
 
-What the agent-lock site is drawn with. The rendered reference is the `/design` page of the site, which is opened by its address and linked from nowhere; this file says where things live and how to change them.
+What the agent-lock site is drawn with: where things live and how to change them.
 
 ## Layers
 
@@ -12,7 +12,7 @@ flowchart LR
   G --> S[src/styles/tokens.css]
   S --> U[Tailwind utilities]
   U --> E[src/components/ui: elements]
-  E --> X[sections, the demo, /design]
+  E --> X[sections, the demo]
   C --> O[social card, theme-color, manifest]
 ```
 
@@ -52,7 +52,7 @@ flowchart LR
 
 - **A token.** Edit `src/lib/design`, then run `just tokens` to regenerate `src/styles/tokens.css`. `just test` fails when the two disagree.
 - **A new colour.** Add a swatch to `palette.ts` and point a token at it. A swatch no token uses fails the tests, and so does text below 4.5 to 1 on any surface it can sit on.
-- **A new element.** Add it to `src/components/ui`, export it from `index.ts`, and show it on `/design` in `src/components/design/elements.tsx`.
+- **A new element.** Add it to `src/components/ui` and export it from `index.ts`.
 - **The favicon.** `src/app/icon.svg` is a static file. A test fails when its colours are not the brand tokens.
 
 ## Rules, and what enforces them
@@ -64,13 +64,12 @@ flowchart LR
 | A corner comes from the four radii | ESLint rejects `rounded`, `rounded-lg` and arbitrary radii |
 | Text reaches 4.5 to 1, the brand mark 3 to 1 | `tests/unit/design/contrast.test.ts`, in both themes |
 | The stylesheet matches the tokens | `tests/unit/design/css.test.ts`, a file snapshot |
-| The reference page shows every token and element | `cypress/e2e/design.cy.ts` |
 
 ## Ownership
 
-The repository owner approves a new token or element. Propose one in a pull request that adds it to `/design` in the same change.
+The repository owner approves a new token or element. Propose one in a pull request.
 
 ## Gaps
 
-- There is no Figma library. The code is the only source.
+- There is no Figma library and no rendered reference page. The code is the only source.
 - The palette is the site's own. It does not share OpenLanes' colours.

@@ -29,13 +29,12 @@ just dev      # http://localhost:3000
 ## Layout
 
 ```
-src/app/            the page, /design, metadata routes, social cards
+src/app/            the page, metadata routes, social cards
 src/components/
   ui/               the elements: Button, Panel, DataTable, TextLink, ...
   claim-map/        the hero demo: file tree and live alock terminal
   code/             code frames, Shiki blocks, terminal transcripts
   sections/         one file per section of the page
-  design/           the sections of the /design reference page
   social/           the Open Graph card and the app icon
 src/lib/
   design/           colour, type and shape tokens, and the contrast audit
@@ -54,7 +53,7 @@ The hero demo is not a recording. `src/lib/locks` ports `Scope#conflicts_with?`,
 
 ## Design system
 
-Colours, type sizes, radii and widths are tokens in `src/lib/design`, generated into `src/styles/tokens.css` and shown, with every element built on them, at `/design`. [docs/design-system.md](docs/design-system.md) says how to change one.
+Colours, type sizes, radii and widths are tokens in `src/lib/design`, generated into `src/styles/tokens.css`, and the elements built on them are in `src/components/ui`. [docs/design-system.md](docs/design-system.md) says how to change one.
 
 ## Deploy
 

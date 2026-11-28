@@ -215,6 +215,20 @@ describe("the landing page", () => {
     });
   });
 
+  it("gives a link the 7px corner its halo is drawn with", () => {
+    cy.get("a.text-link").first().should("have.css", "border-radius", "7px");
+  });
+
+  it("sets a link that stands alone larger and heavier than body text", () => {
+    cy.contains("a.text-link", "Read the documentation").should(($link) => {
+      const style = getComputedStyle($link[0]);
+      const body = parseFloat(getComputedStyle($link[0].ownerDocument.body).fontSize);
+
+      expect(parseFloat(style.fontSize)).to.be.greaterThan(body);
+      expect(style.fontWeight).to.eq("600");
+    });
+  });
+
   it("opens every link that leaves the site in a new tab", () => {
     cy.get('a[href^="http"]').should("have.length.greaterThan", 6);
     cy.get('a[href^="http"]').each(($link) => {
