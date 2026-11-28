@@ -98,6 +98,24 @@ describe("the landing page", () => {
     });
   });
 
+  it("edges the headline in black on the light page and in ink on the dark one, at 90% strength", () => {
+    cy.get("h1").should(($h1) => {
+      expect(getComputedStyle($h1[0]).filter).to.contain("#headline-edge");
+    });
+    cy.get("#headline-edge feMorphology").should("have.attr", "radius", "1");
+    cy.get("#headline-edge feGaussianBlur").should("have.attr", "stdDeviation", "1.5");
+
+    cy.get("html").invoke("attr", "data-theme", "light");
+    cy.get("#headline-edge feFlood")
+      .should("have.css", "flood-color", "rgb(0, 0, 0)")
+      .and("have.css", "flood-opacity", "0.9");
+
+    cy.get("html").invoke("attr", "data-theme", "dark");
+    cy.get("#headline-edge feFlood")
+      .should("have.css", "flood-color", "rgb(240, 240, 240)")
+      .and("have.css", "flood-opacity", "0.9");
+  });
+
   it("sets every piece of code at weight 600", () => {
     cy.get('ul[aria-label="Files in acme/shop"] li button span.truncate').last().should("have.css", "font-weight", "600");
     cy.get("pre").each(($pre) => {

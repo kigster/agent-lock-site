@@ -45,7 +45,8 @@ flowchart LR
 - A link that leaves the site opens in a new tab. `linkTarget` in `src/lib/site.ts` decides, and `TextLink`, `Button` and the footer all ask it.
 - A link shows a rounded box, a brighter yellow and a halo under the pointer, and none of them at rest. `TextLink prominent` is the larger size, for a link that is the next thing to do.
 - Picking a section from the navigation does not scroll. `SectionLink` fades the page out over 250ms, jumps, and fades it in over 350ms; the durations are `SECTION_FADE` in `src/lib/design/motion.ts`. Under `prefers-reduced-motion` it only jumps.
-- Two things move by themselves: the terminal cursor, and in the dark theme a faint field of stars behind the page. Both stop under `prefers-reduced-motion`. The stars are not drawn in the light theme.
+- Three things move by themselves: the terminal cursor, a band of shadow crossing the red headline, and in the dark theme a faint field of stars behind the page. All stop under `prefers-reduced-motion`. The stars are not drawn in the light theme.
+- The headline has a soft edge: its letters grown by 1px, blurred by 3px, at 90% strength, black on the light page and the ink colour on the dark one. It is an SVG filter in the hero, because a `text-shadow` paints over text that is filled by a clipped background.
 
 ## Changing things
 

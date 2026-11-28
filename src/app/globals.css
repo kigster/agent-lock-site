@@ -154,9 +154,18 @@
     box-shadow: 0 0.6rem 1.75rem -0.6rem light-dark(color-mix(in srgb, var(--ink) 32%, transparent), transparent);
   }
 
-  /* The headline: brand red, with a band of shadow passing through it. */
+  /* The headline: brand red, with a band of shadow passing through it, inside
+     a soft one-pixel edge: black on the light page, the ink colour on the dark
+     one. The edge is drawn by the #headline-edge filter in the hero. */
   .hero-words {
     color: var(--brand);
+    filter: url("#headline-edge");
+  }
+
+  /* A CSS blur of 3px is a standard deviation of 1.5, which the filter uses. */
+  .headline-edge-ink {
+    flood-color: light-dark(rgb(0 0 0), var(--ink));
+    flood-opacity: 0.9;
   }
 
   @supports (background-clip: text) or (-webkit-background-clip: text) {
