@@ -1,9 +1,10 @@
-import { CARD_ALT, cardImage } from "@/components/social";
+import { CARD_ALT, CARDS, cardImage } from "@/components/social";
 
 export const alt = CARD_ALT;
-export const size = { width: 1200, height: 630 };
+export const size = CARDS.x;
 export const contentType = "image/png";
 
+/** X's large card, at its own 16:9. */
 export default function Image() {
-  return cardImage();
+  return cardImage("x");
 }

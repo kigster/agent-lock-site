@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Convert SVGs to transparent PNGs, at most 1200px wide.
+# Usage: 
+#   1. svg2png [file.svg ...]   
+#   2. (no arguments: every *.svg in the current directory)
+set -euo pipefail
+
+if (( $# > 0 )); then
+  files=("$@")
+else
+  files=($(ls -1 *.svg))
+fi
+
+for svg in "${files[@]}"; do
+  png="${svg%.svg}.png"
+  rsvg-convert --zoom 8 "$svg" | magick - -resize '1200x>' -strip "$png"
+  printf '%s -> %s (%s)\n' "$svg" "$png" "$(magick identify -format '%wx%h' "$png")"
+done

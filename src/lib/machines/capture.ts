@@ -6,17 +6,18 @@ import { boxTable } from "./box";
  * Machine 2 sees the lock the way it would across real machines: it cannot ask
  * another host whether a process is alive, and it says which host to go to.
  *
- * The one edit: Machine 1's temporary folder reads as /Users/turing/shop.
+ * Two edits: Machine 1's temporary folder reads as /Users/turing/shop, and the
+ * agent is named for its role, backend-builder.
  */
 
-export const ACQUIRED_BY_AGENT = "ACQUIRED lib/billing/**  (holder: luke-backend)";
+export const ACQUIRED_BY_AGENT = "ACQUIRED lib/billing/**  (holder: backend-builder)";
 
 export const SHOW_REPO = boxTable(
   ["Scope", "Holder", "Held", "Alive", "Release"],
   [
     [
       "lib/billing/**",
-      "luke-backend",
+      "backend-builder",
       "12.6s",
       "unknown",
       "alock break --dir /Users/turing/shop lib/billing/\\*\\*  # main on turing-laptop",
@@ -26,7 +27,7 @@ export const SHOW_REPO = boxTable(
 
 export const REFUSED = [
   "REFUSED, do not write here",
-  "HELD  lib/billing/**  by luke-backend  since 2026-11-29T06:28:14Z",
+  "HELD  lib/billing/**  by backend-builder  since 2026-11-29T06:28:14Z",
   "      intent: rewriting the invoices",
 ] as const;
 

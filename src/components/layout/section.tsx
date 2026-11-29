@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui";
 
-/** One titled band of the page. The heading and its lede keep a readable measure. */
+/** One titled band of the page. The heading and its lede run the content's full width, and wrap only where it ends. */
 export function Section({
   id,
   title,
@@ -14,9 +14,9 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="border-t border-hairline py-20 sm:py-28">
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="border-t border-hairline pt-10 pb-20 sm:pt-18 sm:pb-28">
       <Container>
-        <div className="max-w-measure">
+        <div>
           <h2 id={`${id}-title`} className="text-headline">
             {title}
           </h2>

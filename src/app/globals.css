@@ -150,8 +150,32 @@
 @layer components {
   /* The bar floats over the light page on a soft shadow. The dark theme has
      nothing darker than its ground to cast one with. */
+  /* The bar's fill: ceramic at 30% on the light page, so the cream shows
+     through; nearly solid on the dark one. Opacity is no colour, so light-dark()
+     cannot pick it, and the themes are named the way the tokens name them. */
+  .top-bar {
+    background-color: color-mix(in srgb, var(--bar) 30%, transparent);
+  }
+
+  :root[data-theme="dark"] .top-bar {
+    background-color: color-mix(in srgb, var(--bar) 85%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .top-bar {
+      background-color: color-mix(in srgb, var(--bar) 85%, transparent);
+    }
+  }
+
   .top-bar {
     box-shadow: 0 0.6rem 1.75rem -0.6rem light-dark(color-mix(in srgb, var(--ink) 32%, transparent), transparent);
+  }
+
+  /* The header logo's mark sits on a 5px dark shadow at 70% on the light page,
+     and on none on the dark one, for the same reason the bar casts none there.
+     The letters beside it cast none. */
+  .brand-logo .brand-mark {
+    filter: drop-shadow(0 0 5px light-dark(rgb(0 0 0 / 70%), transparent));
   }
 
   /* The headline: brand red, with a band of shadow passing through it. On the
@@ -289,6 +313,27 @@
 
   .tone-neutral {
     color: var(--ink);
+  }
+
+  /* The hero's opening (see components/headline/intro.ts): held back while
+     the headline first types, then in one after another, 200ms apart, each
+     block's place given by --reveal. A transition, not an animation, so a
+     block shown again later (back on the hero page) does not fade again. */
+  html[data-intro="pending"] .reveal {
+    opacity: 0;
+  }
+
+  html[data-intro="done"] .reveal {
+    transition: opacity 600ms ease-out calc(var(--reveal, 0) * 200ms);
+  }
+
+  /* The machine and Redis boxes stand off their plate on a soft shadow, in the
+     light theme only; on the dark plate the darker fill does that job. */
+  .flow-shadow {
+    /* Through a custom property: lightningcss cannot rewrite light-dark() in
+       flood-color, and drops the whole rule if it is written there directly. */
+    --flood: light-dark(rgb(0 0 0 / 50%), transparent);
+    flood-color: var(--flood);
   }
 
   /* The packet that rides a step's arrow, from (--x1, --y1) to (--x2, --y2). */

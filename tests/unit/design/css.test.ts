@@ -10,7 +10,7 @@ describe("the generated stylesheet", () => {
   });
 
   it("writes a themed colour with both of its values", () => {
-    expect(css).toContain("--ground: light-dark(#f0f0f0, #060606);");
+    expect(css).toContain("--ground: light-dark(#fbf8ee, #060606);");
   });
 
   it("writes a colour that never changes as a plain value", () => {

@@ -28,11 +28,12 @@ const LIMITS = [
   },
 ] as const;
 
+/** "How it works": two checkouts on two machines share one lock, animated. */
 export function Machines() {
   return (
     <Section
-      id="machines"
-      title="One repository, many machines"
+      id="how-it-works"
+      title="How it works: two machines, one lock"
       lede={
         <p>
           A lock is about a repository and the files in it, not about where a checkout sits on disk. Point every machine

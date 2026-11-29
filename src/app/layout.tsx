@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { color } from "@/lib/design";
+import { HOLD_INTRO } from "@/components/headline";
+import { CHOOSE_PAGE, PAGE_STYLES } from "@/components/layout/pages";
 import { SITE, siteUrl } from "@/lib/site";
 import { barlowCondensed, cairo, overpassMono } from "./fonts";
 import "./globals.css";
@@ -30,8 +32,9 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before first paint, so a saved theme never flashes the other one.
-const APPLY_SAVED_THEME = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Runs before first paint, so a saved theme never flashes the other one. The
+// site opens dark, whatever the system asks for, until the reader picks light.
+const APPLY_SAVED_THEME = `(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -48,6 +51,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             into <head> (a test runner, a browser extension) would be taken for
             this one during hydration. It still runs before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: APPLY_SAVED_THEME }} />
+        {/* One section at a time, chosen by the hash before first paint. */}
+        <style dangerouslySetInnerHTML={{ __html: PAGE_STYLES }} />
+        <script dangerouslySetInnerHTML={{ __html: CHOOSE_PAGE }} />
+        {/* On the hero page, the copy waits for the headline's first check mark. */}
+        <script dangerouslySetInnerHTML={{ __html: HOLD_INTRO }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand"

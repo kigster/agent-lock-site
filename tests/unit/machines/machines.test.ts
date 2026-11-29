@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  ACTS,
   MACHINES,
+  actOf,
+  stepsOf,
   OPENING,
   STEPS,
   TALL,
@@ -19,12 +22,12 @@ import type { Player } from "@/lib/machines";
 
 describe("boxTable", () => {
   it("draws the box alock show draws, each column as wide as its widest cell", () => {
-    expect(boxTable(["Scope", "Holder"], [["lib/**", "luke-backend"]])).toEqual([
-      "┌────────┬──────────────┐",
-      "│ Scope  │ Holder       │",
-      "├────────┼──────────────┤",
-      "│ lib/** │ luke-backend │",
-      "└────────┴──────────────┘",
+    expect(boxTable(["Scope", "Holder"], [["lib/**", "backend-builder"]])).toEqual([
+      "┌────────┬─────────────────┐",
+      "│ Scope  │ Holder          │",
+      "├────────┼─────────────────┤",
+      "│ lib/** │ backend-builder │",
+      "└────────┴─────────────────┘",
     ]);
   });
 
@@ -67,7 +70,7 @@ describe("the story", () => {
     const table = stepAt(4).lines;
 
     expect(table[1]).toMatch(/Scope .* Holder .* Held .* Alive .* Release/);
-    expect(table[3]).toContain("luke-backend");
+    expect(table[3]).toContain("backend-builder");
     expect(table[3]).toContain("unknown");
     expect(table[3]).toContain("# main on turing-laptop");
     expect(new Set(table.map((line) => line.length)).size).toBe(1);
@@ -76,12 +79,12 @@ describe("the story", () => {
   it("holds the lock in Redis from ❷ until the release at ❽, then hands it to the harness", () => {
     expect(STEPS.map((step) => step.scene.holder)).toEqual([
       null,
-      "luke-backend",
-      "luke-backend",
-      "luke-backend",
-      "luke-backend",
-      "luke-backend",
-      "luke-backend",
+      "backend-builder",
+      "backend-builder",
+      "backend-builder",
+      "backend-builder",
+      "backend-builder",
+      "backend-builder",
       null,
       "harness",
     ]);
@@ -91,7 +94,7 @@ describe("the story", () => {
 describe("the terminals", () => {
   it("collect each machine's own lines, up to the step shown", () => {
     expect(terminalAt("m1", 1).map((line) => line.text)).toEqual([
-      '$ AGENT_ID=luke-backend alock acquire "lib/billing/**" "rewriting the invoices"',
+      '$ AGENT_ID=backend-builder alock acquire "lib/billing/**" "rewriting the invoices"',
     ]);
     expect(terminalAt("m2", 2)).toEqual([]);
     expect(terminalAt("m2", 6).at(-3)).toEqual({ step: 6, text: "REFUSED, do not write here" });
@@ -158,5 +161,48 @@ describe("the player", () => {
     expect(running(paused)).toBe(false);
     expect(reducePlayer(paused, { type: "tick" }).step).toBe(1);
     expect(running(reducePlayer(paused, { type: "toggle" }))).toBe(true);
+  });
+});
+
+describe("the acts", () => {
+  it("are Claim, Refused and Hand-over, opening on steps 1, 3 and 8", () => {
+    expect(ACTS.map((act) => [act.label, act.first])).toEqual([
+      ["Claim", 1],
+      ["Refused", 3],
+      ["Hand-over", 8],
+    ]);
+  });
+
+  it("cover every step exactly once, in order", () => {
+    expect(ACTS.flatMap(stepsOf)).toEqual(STEPS.map((step) => step.number));
+  });
+
+  it("name the act a step belongs to", () => {
+    expect([1, 2, 3, 7, 8, 9].map((step) => actOf(step).id)).toEqual([
+      "claim",
+      "claim",
+      "refused",
+      "refused",
+      "hand-over",
+      "hand-over",
+    ]);
+  });
+
+  it("refuse a step the story does not have", () => {
+    expect(() => actOf(0)).toThrow("no step 0");
+    expect(() => actOf(10)).toThrow("no step 10");
+  });
+});
+
+describe("picking an act", () => {
+  const onScreen: Player = { ...OPENING, visible: true };
+
+  it("jumps to its first step and keeps playing", () => {
+    expect(reducePlayer({ ...onScreen, step: 2 }, { type: "goto", step: 8 })).toMatchObject({ step: 8, playing: true });
+  });
+
+  it("ignores a step the story does not have", () => {
+    expect(reducePlayer(onScreen, { type: "goto", step: 0 })).toBe(onScreen);
+    expect(reducePlayer(onScreen, { type: "goto", step: 10 })).toBe(onScreen);
   });
 });

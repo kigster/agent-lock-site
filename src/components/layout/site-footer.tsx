@@ -1,6 +1,10 @@
+import type { CSSProperties } from "react";
 import { Container } from "@/components/ui";
 import { SITE, linkTarget } from "@/lib/site";
-import { LogoMark } from "./logo-mark";
+import { HorizontalLogo, logoHeightFor } from "./brand-logo";
+
+// The footer line is set in text-note, 15px; the logo's letters match it.
+const LINE = 15;
 
 const LINKS = [
   { href: SITE.docs, label: "Documentation" },
@@ -12,14 +16,18 @@ const LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-hairline">
+    <footer className="reveal border-t border-hairline" style={{ "--reveal": 6 } as CSSProperties}>
       <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          <LogoMark size={24} />
-          <p className="text-note text-soft">
-            agent-lock is MIT licensed. © 2026 Konstantin Gredeskoul.
-          </p>
-        </div>
+        {/* The horizontal logo is the sentence's first word, on its baseline. */}
+        <p className="text-note text-soft" data-testid="footer-license">
+          <HorizontalLogo height={logoHeightFor(LINE)} inline className="mr-1.5" />
+          <span className="sr-only">agent-lock. </span>
+          Copyright © 2026{" "}
+          <a href="https://kig.re" target="_blank" rel="canonical noopener noreferrer" className="transition-colors hover:text-ink">
+            Konstantin Gredeskoul
+          </a>
+          , distributed under MIT license.
+        </p>
         <nav aria-label="Project links">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-note text-soft">
             {LINKS.map((link) => (

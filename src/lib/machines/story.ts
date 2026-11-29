@@ -54,7 +54,7 @@ export const MACHINES: Record<MachineId, Machine> = {
     kind: "a laptop",
     host: "turing-laptop",
     path: "/Users/turing/shop",
-    runner: "agent luke-backend",
+    runner: "agent backend-builder",
   },
   m2: {
     id: "m2",
@@ -75,8 +75,8 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     label: "acquire",
     tone: "go",
     machine: "m1",
-    lines: [`$ AGENT_ID=luke-backend alock acquire "${SCOPE}" "rewriting the invoices"`],
-    caption: "On Machine 1, the agent luke-backend claims lib/billing/** before it writes a line.",
+    lines: [`$ AGENT_ID=backend-builder alock acquire "${SCOPE}" "rewriting the invoices"`],
+    caption: "On Machine 1, the agent backend-builder claims lib/billing/** before it writes a line.",
     scene: { holder: null, m1: null, m2: null },
     ms: 2600,
   },
@@ -88,7 +88,7 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     machine: "m1",
     lines: [ACQUIRED_BY_AGENT],
     caption: "Redis records the lock, and Machine 1 gets ACQUIRED. The agent starts writing.",
-    scene: { holder: "luke-backend", m1: HOLDING, m2: null },
+    scene: { holder: "backend-builder", m1: HOLDING, m2: null },
     ms: 3000,
   },
   {
@@ -99,7 +99,7 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     machine: "m2",
     lines: ["$ alock show repo acme/shop"],
     caption: "Machine 2 has its own clone, at another path. It asks the same Redis what is held on acme/shop.",
-    scene: { holder: "luke-backend", m1: HOLDING, m2: null },
+    scene: { holder: "backend-builder", m1: HOLDING, m2: null },
     ms: 2600,
   },
   {
@@ -110,8 +110,8 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     machine: "m2",
     lines: SHOW_REPO,
     caption:
-      "One lock, held by luke-backend on turing-laptop. Alive reads unknown, because no host can see another's processes.",
-    scene: { holder: "luke-backend", m1: HOLDING, m2: null },
+      "One lock, held by backend-builder on turing-laptop. Alive reads unknown, because no host can see another's processes.",
+    scene: { holder: "backend-builder", m1: HOLDING, m2: null },
     ms: 5200,
   },
   {
@@ -122,7 +122,7 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     machine: "m2",
     lines: [`$ until AGENT_ID=harness alock acquire "${SCOPE}" "starting an agent on billing"; do sleep 30; done`],
     caption: "The harness on Machine 2 wants the same scope before it starts an agent of its own.",
-    scene: { holder: "luke-backend", m1: HOLDING, m2: null },
+    scene: { holder: "backend-builder", m1: HOLDING, m2: null },
     ms: 2800,
   },
   {
@@ -133,7 +133,7 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     machine: "m2",
     lines: REFUSED,
     caption: "Refused at once, with exit 1, naming who holds it and why. alock never waits; the harness's loop does.",
-    scene: { holder: "luke-backend", m1: HOLDING, m2: { text: "refused, try 1", tone: "alarm" } },
+    scene: { holder: "backend-builder", m1: HOLDING, m2: { text: "refused, try 1", tone: "alarm" } },
     ms: 3600,
   },
   {
@@ -144,7 +144,7 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     machine: "m2",
     lines: ["# sleep 30, then try 2", ...REFUSED],
     caption: "The harness sleeps 30 seconds and asks again. Still held, so still refused, and it keeps waiting.",
-    scene: { holder: "luke-backend", m1: HOLDING, m2: { text: "waiting, try 2", tone: "alarm" } },
+    scene: { holder: "backend-builder", m1: HOLDING, m2: { text: "waiting, try 2", tone: "alarm" } },
     ms: 3600,
   },
   {
@@ -154,7 +154,7 @@ const STORY: readonly Omit<Step, "number" | "glyph">[] = [
     tone: "neutral",
     machine: "m1",
     lines: [`$ alock release "${SCOPE}"`, RELEASED],
-    caption: "luke-backend is done, and gives the lock back.",
+    caption: "backend-builder is done, and gives the lock back.",
     scene: { holder: null, m1: null, m2: { text: "waiting, try 2", tone: "alarm" } },
     ms: 2800,
   },

@@ -34,20 +34,22 @@ const SCOPES = [
   { scope: "lib/cli.rb", means: "One file" },
 ] as const;
 
+/** "Many machines": what a refusal says, what each exit code means, and how scopes match. */
 export function Refusal() {
   return (
     <Section
-      id="refusal"
-      title="A refusal says who, since when, and why"
+      id="many-machines"
+      title="On every machine, a refusal says who, since when, and why"
       lede={
         <p>
-          An agent runs <C>alock acquire</C> before it writes. If somebody is already working there, the reply names
-          them and what they are doing, so the agent can decide whether to wait or to work somewhere else.
+          Wherever its checkout lives, an agent runs <C>alock acquire</C> before it writes. If somebody on any machine
+          is already working there, the reply names them and what they are doing, so the agent can decide whether to
+          wait or to work somewhere else.
         </p>
       }
     >
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
-        <Transcript session={SESSION} title="Two sessions, one checkout" className="lg:col-span-7" />
+        <Transcript session={SESSION} title="Two sessions, one repository" className="lg:col-span-7" />
 
         <dl className="grid content-start gap-7 lg:col-span-5">
           {EXIT_CODES.map((exit) => (

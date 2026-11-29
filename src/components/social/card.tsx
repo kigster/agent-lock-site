@@ -2,7 +2,25 @@ import { SITE } from "@/lib/site";
 import { CardMark } from "./mark";
 import { INK } from "./palette";
 
-export const CARD_SIZE = { width: 1200, height: 630 } as const;
+/**
+ * One card per place a link gets pasted. Open Graph's 1.91:1 is what Facebook,
+ * LinkedIn, Slack and Discord crop to; X draws its large card at 16:9; a square
+ * is what WhatsApp, iMessage and Telegram fall back to when the preview is small.
+ */
+export const CARDS = {
+  "open-graph": { width: 1200, height: 630 },
+  x: { width: 1200, height: 675 },
+  square: { width: 1200, height: 1200 },
+} as const;
+
+export type CardKind = keyof typeof CARDS;
+
+// The lanes and the headline were laid out on the 630-pixel card.
+const DESIGN_HEIGHT = CARDS["open-graph"].height;
+// The mark, and the letters set beside it in the horizontal logo's proportions.
+const MARK = 64;
+const WORD_GAP = 12;
+const WORD_SIZE = 40;
 
 // The same stripes of marking paint the claim map draws down its gutter: one
 // lane per holder, each as long as the claim it stands for.
@@ -20,7 +38,7 @@ const SESSION = [
   { text: "      intent: rewriting the invoices", color: INK.soft, weight: 600 },
 ] as const;
 
-function Lanes() {
+function Lanes({ scale }: { scale: number }) {
   return (
     <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, display: "flex" }}>
       {LANES.map((lane, index) => (
@@ -29,8 +47,8 @@ function Lanes() {
           style={{
             position: "absolute",
             left: index * 18,
-            top: lane.top,
-            bottom: lane.bottom,
+            top: lane.top * scale,
+            bottom: lane.bottom * scale,
             width: 10,
             background: lane.color,
             borderTopLeftRadius: lane.top ? 5 : 0,
@@ -76,8 +94,11 @@ function Terminal() {
   );
 }
 
-/** The 1200 by 630 card that Open Graph and Twitter previews both show. */
-export function SocialCard() {
+/** A share card at the size `kind` names; the square one lets its headline wrap. */
+export function SocialCard({ kind }: { kind: CardKind }) {
+  const { height } = CARDS[kind];
+  const square = kind === "square";
+
   return (
     <div
       style={{
@@ -93,12 +114,21 @@ export function SocialCard() {
         fontFamily: "Cairo",
       }}
     >
-      <Lanes />
+      <Lanes scale={height / DESIGN_HEIGHT} />
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", alignItems: "center", fontSize: 34, fontWeight: 600 }}>
-          <CardMark size={52} />
-          <span style={{ marginLeft: 18 }}>{SITE.name}</span>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <CardMark size={MARK} />
+          <span
+            style={{
+              marginLeft: WORD_GAP,
+              fontFamily: "Barlow Condensed",
+              fontWeight: 600,
+              fontSize: WORD_SIZE,
+            }}
+          >
+            {SITE.name}
+          </span>
         </div>
         <span style={{ fontSize: 24, color: INK.soft }}>Advisory locks for coding agents</span>
       </div>
@@ -108,9 +138,10 @@ export function SocialCard() {
           display: "flex",
           fontFamily: "Barlow Condensed",
           fontWeight: 600,
-          fontSize: 140,
-          lineHeight: 1,
-          whiteSpace: "nowrap",
+          // The wide cards keep the headline on one line; the square has room to wrap it.
+          fontSize: square ? 190 : 96,
+          lineHeight: square ? 0.95 : 1,
+          whiteSpace: square ? "normal" : "nowrap",
           // Brand red, as the headline is on the page.
           color: INK.brand,
         }}

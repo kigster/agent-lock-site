@@ -1,6 +1,6 @@
 import { stubReducedMotion } from "../support/reduced-motion";
 
-const SECTIONS = ["refusal", "families", "machines", "ruby", "openlanes", "install"];
+const SECTIONS = ["how-it-works", "families", "many-machines", "ruby", "openlanes", "install"];
 
 describe("the landing page", () => {
   beforeEach(() => {
@@ -10,7 +10,21 @@ describe("the landing page", () => {
   it("opens on the headline and the install command", () => {
     cy.get("h1 .sr-only").should("have.text", "lock acquired, conflict avoided");
     cy.get("h1").should("be.visible");
-    cy.contains("gem install agent-lock").should("be.visible");
+    // The copy fades in once the headline has typed itself (see hero-layout.cy.ts).
+    cy.contains("gem install agent-lock", { timeout: 10000 }).should("be.visible");
+  });
+
+  it("tags the hero in the check mark's green, at 40% of the headline's size", () => {
+    cy.get("[data-testid=hero-tagline]")
+      .should("have.prop", "tagName", "H2")
+      .and("have.text", "Distributed advisory locking for Agentic Era")
+      .and("have.css", "color", "rgb(31, 196, 92)")
+      .then(($tagline) => {
+        cy.get("h1").then(($h1) => {
+          const size = (element: Element) => parseFloat(getComputedStyle(element).fontSize);
+          expect(size($tagline[0]!) / size($h1[0]!)).to.be.closeTo(0.4, 0.01);
+        });
+      });
   });
 
   it("sets each command in black Cairo, in the accent's yellow", () => {
@@ -27,28 +41,77 @@ describe("the landing page", () => {
 
   it("has every section the navigation points at", () => {
     SECTIONS.forEach((id) => {
-      cy.get(`header nav a[href="#${id}"]`).should("exist");
+      cy.get(`header nav[aria-label=Sections] a[href="/${id}"]`).should("exist");
       cy.get(`section#${id} h2`).should("exist");
     });
   });
 
   it("fades to a section picked from the navigation instead of scrolling there", () => {
     cy.viewport(1280, 800);
-    cy.get('header nav a[href="#machines"]').click();
+    cy.get('header nav[aria-label=Sections] a[href="/many-machines"]').click();
 
     cy.get("main").should(($main) => {
       expect(parseFloat(getComputedStyle($main[0]).opacity)).to.be.lessThan(1);
     });
-    cy.location("hash").should("eq", "#machines");
+    cy.location("pathname").should("eq", "/many-machines");
     cy.get("main").should("have.css", "opacity", "1");
-    cy.get("section#machines").should(($section) => {
+    cy.get("section#many-machines").should(($section) => {
       expect($section[0].getBoundingClientRect().top).to.be.within(0, 120);
     });
-    cy.focused().should("have.id", "machines");
+    cy.focused().should("have.id", "many-machines");
+  });
+
+  it("shows the hero alone on the home page, then the footer", () => {
+    cy.visit("/");
+
+    cy.get("main > section:visible").should("have.length", 1).first().should("have.id", "top");
+    cy.get("footer", { timeout: 10000 }).should("be.visible");
+  });
+
+  it("shows only the picked section, at its own path, then the footer", () => {
+    cy.viewport(1280, 800);
+    cy.get('header nav[aria-label=Sections] a[href="/install"]').click();
+
+    cy.location("pathname").should("eq", "/install");
+    cy.location("hash").should("eq", "");
+    cy.get("main > section:visible").should("have.length", 1).first().should("have.id", "install");
+    cy.get("footer").should("be.visible");
+  });
+
+  it("keeps the reference sections in a Details menu on the bar", () => {
+    cy.viewport(1280, 800);
+    cy.get("header nav[aria-label=Sections] > ul > li").should("have.length", 7);
+    cy.get("[data-testid=details-menu-button]").should("have.attr", "aria-expanded", "false").click();
+    cy.get('ul[aria-label=Details] a').should("have.length", 3).and("be.visible");
+
+    cy.get('ul[aria-label=Details] a[href="/commands"]').click();
+    cy.location("pathname").should("eq", "/commands");
+    cy.get("ul[aria-label=Details]").should("not.be.visible");
+    cy.get("main > section:visible").first().should("have.id", "commands");
+  });
+
+  it("sends an address from before the paths, /#install, to /install", () => {
+    // After the visit to "/" a bare "/#install" is only a hash change, not a load.
+    cy.visit("/?shared=before#install");
+
+    cy.location("pathname").should("eq", "/install");
+    cy.location("hash").should("eq", "");
+    cy.get("main > section:visible").first().should("have.id", "install");
+  });
+
+  it("answers a path that is no page with a 404", () => {
+    cy.request({ url: "/no-such-section", failOnStatusCode: false }).its("status").should("eq", 404);
+  });
+
+  it("sets a section's heading 40px nearer the top than its foot", () => {
+    cy.viewport(1280, 800);
+    cy.visit("/many-machines");
+
+    cy.get("section#many-machines").should("have.css", "padding-top", "72px").and("have.css", "padding-bottom", "112px");
   });
 
   it("opens at a section when its address is visited directly", () => {
-    cy.visit("/#openlanes");
+    cy.visit("/openlanes");
 
     cy.get("section#openlanes").should(($section) => {
       expect($section[0].getBoundingClientRect().top).to.be.within(0, 120);
@@ -57,26 +120,28 @@ describe("the landing page", () => {
 
   it("goes back to the section it came from", () => {
     cy.viewport(1280, 800);
-    cy.get('header nav a[href="#refusal"]').click();
-    cy.location("hash").should("eq", "#refusal");
+    cy.get('header nav[aria-label=Sections] a[href="/how-it-works"]').click();
+    cy.location("pathname").should("eq", "/how-it-works");
     cy.get("main").should("have.css", "opacity", "1");
-    cy.get('header nav a[href="#install"]').click();
-    cy.location("hash").should("eq", "#install");
+    cy.get('header nav[aria-label=Sections] a[href="/install"]').click();
+    cy.location("pathname").should("eq", "/install");
 
     cy.go("back");
-    cy.location("hash").should("eq", "#refusal");
+    cy.location("pathname").should("eq", "/how-it-works");
   });
 
-  it("lands a section with its rule under the bar, not as a second line below it", () => {
+  it("starts a page right under the bar, with no second rule below it", () => {
     cy.viewport(1280, 800);
-    cy.get('header nav a[href="#families"]').click();
+    cy.get('header nav[aria-label=Sections] a[href="/families"]').click();
     cy.get("main").should("have.css", "opacity", "1");
 
     cy.get("header").then(($bar) => {
       const bottom = $bar[0].getBoundingClientRect().bottom;
-      cy.get("section#families").should(($section) => {
-        expect($section[0].getBoundingClientRect().top).to.be.closeTo(bottom - 1, 0.6);
-      });
+      cy.get("section#families")
+        .should("have.css", "border-top-width", "0px")
+        .and(($section) => {
+          expect($section[0].getBoundingClientRect().top).to.be.closeTo(bottom, 0.6);
+        });
     });
   });
 
@@ -92,9 +157,11 @@ describe("the landing page", () => {
     };
 
     cy.get("html").invoke("attr", "data-theme", "light");
-    cy.document().then(token("bar")).should("eq", "rgb(226, 226, 226)");
+    cy.document().then(token("bar")).should("eq", "rgb(232, 227, 214)");
+    cy.document().then(token("ground")).should("eq", "rgb(251, 248, 238)");
     cy.get("header").should(($bar) => {
-      expect(getComputedStyle($bar[0]).backgroundColor).to.not.eq("rgba(0, 0, 0, 0)");
+      // Ceramic at 30%.
+      expect(getComputedStyle($bar[0]).backgroundColor).to.match(/^(rgba\(232, 227, 214, 0\.3\)|color\(srgb 0\.9\d* 0\.8\d* 0\.8\d* \/ 0\.3\))$/);
       expect(getComputedStyle($bar[0]).boxShadow).to.match(/[1-9]\d*(\.\d+)?px/);
     });
 
@@ -102,6 +169,7 @@ describe("the landing page", () => {
     cy.document().then(token("bar")).should("eq", "rgb(22, 22, 22)");
     cy.get("header").should(($bar) => {
       expect(getComputedStyle($bar[0]).boxShadow).to.match(/^(none|rgba\(0, 0, 0, 0\).*)$/);
+      expect(getComputedStyle($bar[0]).backgroundColor).to.match(/(, 0\.85\)| \/ 0\.85\))$/);
     });
   });
 
@@ -146,9 +214,9 @@ describe("the landing page", () => {
         stubReducedMotion(win);
       },
     });
-    cy.get('header nav a[href="#install"]').click();
+    cy.get('header nav[aria-label=Sections] a[href="/install"]').click();
 
-    cy.location("hash").should("eq", "#install");
+    cy.location("pathname").should("eq", "/install");
     cy.get("main").should(($main) => {
       expect($main[0].getAnimations()).to.have.length(0);
     });
@@ -172,23 +240,22 @@ describe("the landing page", () => {
     cy.get('button[aria-label="Copied install command"]').should("contain", "Copied");
   });
 
-  it("switches theme and remembers the choice", () => {
-    cy.get("html").should("not.have.attr", "data-theme");
+  it("switches theme both ways and remembers the last choice", () => {
+    const toggle = () => cy.get('button[aria-label="Switch between light and dark theme"]').click();
+    cy.get("html").should("have.attr", "data-theme", "dark");
 
-    cy.get('button[aria-label="Switch between light and dark theme"]').click();
-    cy.get("html")
-      .invoke("attr", "data-theme")
-      .then((chosen) => {
-        expect(chosen).to.be.oneOf(["light", "dark"]);
-        cy.reload();
-        cy.get("html").should("have.attr", "data-theme", chosen);
-      });
+    toggle();
+    toggle();
+    cy.get("html").should("have.attr", "data-theme", "dark");
+    cy.reload();
+    cy.get("html").should("have.attr", "data-theme", "dark");
+    cy.window().its("localStorage").invoke("getItem", "theme").should("eq", "dark");
   });
 
   it("keeps code dark in the light theme", () => {
     cy.get("html").invoke("attr", "data-theme", "light");
 
-    cy.get("body").should("have.css", "background-color", "rgb(240, 240, 240)");
+    cy.get("body").should("have.css", "background-color", "rgb(251, 248, 238)");
     cy.get('[role="log"]').parent().should("have.css", "background-color", "rgb(14, 14, 14)");
   });
 
@@ -266,5 +333,33 @@ describe("the landing page", () => {
       expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
     });
     cy.get("h1").should("be.visible");
+  });
+
+  describe("section headings and ledes", () => {
+    const PAGES = ["how-it-works", "families", "many-machines", "openlanes", "document", "ruby", "commands", "install", "discussion"];
+
+    it("run the content's full width on every page, and wrap only where it ends", () => {
+      cy.viewport(1440, 900);
+      PAGES.forEach((page) => {
+        cy.visit(`/${page}`);
+        cy.get(`section#${page} > div`).then(($container) => {
+          const box = $container[0]!;
+          const style = getComputedStyle(box);
+          const content = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+          cy.get(`section#${page} h2#${page}-title`).parent().should(($block) => {
+            expect($block[0]!.getBoundingClientRect().width, page).to.be.closeTo(content, 1);
+          });
+        });
+      });
+    });
+
+    it("sets the How it works heading on one line when the window is wide", () => {
+      cy.viewport(1440, 900);
+      cy.visit("/how-it-works");
+      cy.get("h2#how-it-works-title").should(($h2) => {
+        const lineHeight = parseFloat(getComputedStyle($h2[0]!).lineHeight);
+        expect($h2[0]!.getBoundingClientRect().height).to.be.lessThan(lineHeight * 1.5);
+      });
+    });
   });
 });

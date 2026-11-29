@@ -15,6 +15,7 @@ export const INK = {
   hairline: dark("hairline"),
   brand: dark("brand"),
   onBrand: dark("on-brand"),
+  agent: dark("accent"),
   accent: dark("accent-ink"),
   alarm: dark("alarm"),
   warn: dark("warn"),

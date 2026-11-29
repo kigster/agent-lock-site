@@ -2,7 +2,7 @@
 
 import { useEffect, useReducer, useSyncExternalStore } from "react";
 import type { RefObject } from "react";
-import { OPENING, reducePlayer, running, stepAt } from "@/lib/machines";
+import { OPENING, PACE, reducePlayer, running, stepAt } from "@/lib/machines";
 import type { Player, PlayerAction } from "@/lib/machines";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -53,7 +53,7 @@ export function usePlayer(figure: RefObject<HTMLElement | null>): {
   // One timer per step, so a pause, a hold or a scroll away cancels it cleanly.
   useEffect(() => {
     if (!moving) return;
-    const timer = setTimeout(() => dispatch({ type: "tick" }), stepAt(player.step).ms);
+    const timer = setTimeout(() => dispatch({ type: "tick" }), stepAt(player.step).ms * PACE);
     return () => clearTimeout(timer);
   }, [moving, player.step]);
 

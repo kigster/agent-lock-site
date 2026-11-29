@@ -7,7 +7,7 @@ import { Container } from "./container";
  */
 export function TopBar({ children }: { children: ReactNode }) {
   return (
-    <header className="top-bar sticky top-0 z-40 border-b border-hairline bg-bar/85 backdrop-blur-md">
+    <header className="top-bar sticky top-0 z-40 border-b border-hairline backdrop-blur-md">
       <Container className="flex h-16 items-center gap-6">{children}</Container>
     </header>
   );
