@@ -9,12 +9,12 @@ export function Hero() {
   return (
     <section id="top" tabIndex={-1} aria-labelledby="hero-title" className="pb-16 pt-10 sm:pb-20 sm:pt-14">
       <Container>
-        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-end">
-          <h1 id="hero-title" className="hero-words text-display lg:col-span-7 uppercase">
+        <div className="grid gap-x-12 gap-y-8 min-[1150px]:grid-cols-12 min-[1150px]:items-end">
+          <h1 id="hero-title" className="hero-words text-display min-[1150px]:col-span-7 uppercase">
             <TypedHeadline lines={SITE.headlineLines} />
           </h1>
 
-          <div className="lg:col-span-5 lg:pb-6">
+          <div className="min-[1150px]:col-span-5 min-[1150px]:pb-6">
             <p className="text-lede">
               Normally, two agents working on the same branch will never produce a git conflict. The second writer would simply win, and the first one&rsquo;s
               work is <em>gone</em> without an error anywhere.
