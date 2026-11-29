@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
+import { GTM_ID, tagManagerEnabled } from "@/lib/analytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { color } from "@/lib/design";
 import { HOLD_INTRO } from "@/components/headline";
@@ -65,6 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Analytics />
         <SpeedInsights />
+        {tagManagerEnabled() ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       </body>
     </html>
   );

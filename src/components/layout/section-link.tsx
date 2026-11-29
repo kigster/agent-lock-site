@@ -1,12 +1,24 @@
 "use client";
 
 import type { ComponentProps, MouseEvent } from "react";
+import { sendGTMEvent } from "@next/third-parties/google";
+import { virtualPageView } from "@/lib/analytics";
 import { SECTION_FADE } from "@/lib/design";
 import { pageFor, pathFor, showPage } from "./pages";
 import { useCurrentPage } from "./use-current-page";
 
 // Counts the picks, so a fade that was overtaken by a later one knows to stop.
 let latest = 0;
+
+/**
+ * Counts a section pick as a page view. sendGTMEvent queues onto the
+ * dataLayer even where Tag Manager is not loaded (previews, tests), so the
+ * view is recorded either way and sent once the container is there.
+ */
+function reportView(target: HTMLElement, page: string) {
+  const heading = target.querySelector("h2")?.textContent ?? null;
+  sendGTMEvent(virtualPageView(`#${page}`, window.location.origin, heading));
+}
 
 /**
  * Fades the page out, swaps in the section as the only one shown, and fades
@@ -25,9 +37,13 @@ async function fadeTo(stage: HTMLElement, target: HTMLElement, page: string) {
   if (turn !== latest) return;
 
   // The address names the section, so the link can be shared and Back works.
-  // Next.js folds a native pushState into its own router state.
+  // Next.js folds a native pushState into its own router state. Picking the
+  // page already on show moves nothing, so it counts as no view.
   const path = pathFor(page);
-  if (window.location.pathname !== path) window.history.pushState(null, "", path);
+  if (window.location.pathname !== path) {
+    window.history.pushState(null, "", path);
+    reportView(target, page);
+  }
   showPage(page);
   // `instant` overrides the smooth scrolling the stylesheet asks for elsewhere.
   window.scrollTo({ top: 0, behavior: "instant" });
