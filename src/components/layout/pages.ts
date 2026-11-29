@@ -22,6 +22,18 @@ export function pathFor(page: string): string {
   return page === "top" ? "/" : `/${page}`;
 }
 
+/** @returns the page on show, as the boot script or the last pick set it, or null before either */
+export function currentPage(): string | null {
+  return document.documentElement.dataset.page ?? null;
+}
+
+/** Calls back whenever the page on show changes. @returns the call that stops it */
+export function onPageChange(callback: () => void): () => void {
+  const watch = new MutationObserver(callback);
+  watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-page"] });
+  return () => watch.disconnect();
+}
+
 /** Shows one page and hides the rest. Leaving the hero ends its opening, so nothing elsewhere waits on it. */
 export function showPage(id: string): void {
   document.documentElement.dataset.page = id;

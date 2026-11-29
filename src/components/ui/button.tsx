@@ -4,7 +4,8 @@ import { linkTarget } from "@/lib/site";
 const SIZES = {
   sm: "px-2.5 py-1 text-code",
   md: "px-3 py-1.5 text-note",
-  icon: "grid size-9 place-items-center",
+  // As tall as an md button (38px), so the bar's buttons line up.
+  icon: "grid size-9.5 place-items-center",
 } as const;
 
 export type ButtonSize = keyof typeof SIZES;

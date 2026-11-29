@@ -1,4 +1,4 @@
-# agent-lock-site
+# `agent-lock` web site
 
 The site for [agent-lock](https://github.com/kigster/agent-lock), the Ruby gem that gives coding agents advisory locks on the files they share. Live at **[agent-lock.dev](https://agent-lock.dev)**. The documentation itself lives in the gem's README and YARD pages.
 
@@ -41,6 +41,7 @@ src/components/
   claim-map/        the hero demo: file tree and live alock terminal
   machines/         the two-machines animation: player, tabs, drawing
   discussion/       the giscus thread
+  demo/             the Demo button and its overlay
   code/             code frames, Shiki blocks, terminal transcripts
   sections/         one file per section of the page
   social/           the Open Graph card and the app icon
@@ -52,6 +53,7 @@ src/lib/
   rubygems/         the published version, asked of RubyGems and cached for hours
 public/logo-svg/    the logo, square and horizontal, on light and on dark
 public/logo-png/    the same, rendered by bin/svg-to-png
+public/demos/       terminal recordings for the Demo overlay
 docs/decisions/     what is decided, current version only
 src/styles/         tokens.css, generated from src/lib/design
 eslint/             the lint rule that keeps components on the tokens

@@ -3,6 +3,7 @@
 import { useCallback, useId, useRef, useState } from "react";
 import { SectionLink } from "./section-link";
 import { DETAILS } from "./sections";
+import { useCurrentPage } from "./use-current-page";
 import { useDismiss } from "./use-dismiss";
 
 /**
@@ -16,6 +17,9 @@ export function DetailsMenu() {
   const root = useRef<HTMLLIElement>(null);
   const panelId = useId();
   useDismiss(open, close, root);
+  // On a page behind it, the button is lit as the bar's current item.
+  const current = useCurrentPage();
+  const holdsCurrent = DETAILS.some((section) => section.href === `/${current}`);
 
   return (
     <li ref={root} className="relative">
@@ -24,7 +28,8 @@ export function DetailsMenu() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className="inline-flex cursor-pointer items-center gap-1 transition-colors hover:text-ink"
+        className="nav-item inline-flex cursor-pointer items-center gap-1 not-data-current:hover:text-ink"
+        data-current={holdsCurrent || undefined}
         data-testid="details-menu-button"
       >
         Details
@@ -41,7 +46,7 @@ export function DetailsMenu() {
       >
         {DETAILS.map((section) => (
           <li key={section.href}>
-            <SectionLink href={section.href} onClick={close} className="block px-4 py-2 transition-colors hover:text-ink">
+            <SectionLink href={section.href} onClick={close} className="block px-4 py-2 transition-colors not-aria-[current=page]:hover:text-ink">
               {section.label}
             </SectionLink>
           </li>

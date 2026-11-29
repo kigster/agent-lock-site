@@ -3,6 +3,7 @@
 import type { ComponentProps, MouseEvent } from "react";
 import { SECTION_FADE } from "@/lib/design";
 import { pageFor, pathFor, showPage } from "./pages";
+import { useCurrentPage } from "./use-current-page";
 
 // Counts the picks, so a fade that was overtaken by a later one knows to stop.
 let latest = 0;
@@ -42,9 +43,15 @@ async function fadeTo(stage: HTMLElement, target: HTMLElement, page: string) {
  * A link to one of the page's sections, at its own path. Each path is a real
  * route serving the same page, so the link works before the script loads and
  * opens in a new tab like any other; with the script, it swaps sections in
- * place instead of loading anything.
+ * place instead of loading anything. The link to the page on show says so,
+ * with aria-current; the bar styles that (`header nav [aria-current]`).
  */
 export function SectionLink({ href, onClick, ...rest }: ComponentProps<"a"> & { href: `/${string}` }) {
+  const current = useCurrentPage();
+  const own = pageFor(href);
+  // The hero is home, not a section: the logo that links to it is never "current".
+  const here = own !== null && own !== "top" && own === current;
+
   function pick(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
     if (event.defaultPrevented || event.button !== 0) return;
@@ -59,5 +66,5 @@ export function SectionLink({ href, onClick, ...rest }: ComponentProps<"a"> & { 
     void fadeTo(stage, target, page);
   }
 
-  return <a {...rest} href={href} onClick={pick} />;
+  return <a {...rest} href={href} onClick={pick} aria-current={here ? "page" : undefined} />;
 }

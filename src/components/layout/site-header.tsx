@@ -1,3 +1,4 @@
+import { DemoLauncher } from "@/components/demo";
 import { Button, TopBar } from "@/components/ui";
 import { latestRelease } from "@/lib/rubygems";
 import { SITE } from "@/lib/site";
@@ -28,7 +29,7 @@ export async function SiteHeader() {
                 section === DETAILS[0] ? <DetailsMenu key="details" /> : null
               ) : (
                 <li key={section.href}>
-                  <SectionLink href={section.href} className="transition-colors hover:text-ink">
+                  <SectionLink href={section.href} className="nav-item not-aria-[current=page]:hover:text-ink">
                     {section.label}
                   </SectionLink>
                 </li>
@@ -38,13 +39,15 @@ export async function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3">
+          <DemoLauncher />
           {release ? (
             <Button
               href={SITE.rubygems}
               size="sm"
               mono
-              // Between lg and xl the full nav takes its room.
-              className="hidden sm:block lg:hidden xl:block"
+              // Between lg and xl the full nav takes its room. Its small mono type
+              // would make it shorter than its neighbours, so its height is set.
+              className="hidden h-9.5 items-center sm:flex lg:hidden xl:flex"
               aria-label={`Version ${release.version} on RubyGems`}
               data-testid="gem-version"
             >

@@ -43,3 +43,14 @@ e2e:
 # Everything CI runs, in the order CI runs it
 [group('check')]
 ci: lint test e2e
+
+# Deploy
+[group('deploy')]
+deploy: 
+    @vercel whoami | grep -q -i "Active team: kigster1" || {
+        @echo "Vercel is not currently logged in into the right account."
+        @echo "Please run 'vercel login' to fix:"
+        vercel login
+    }
+    @echo "Starting Deploy..."
+    @vercel deploy --prod --verify

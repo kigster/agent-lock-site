@@ -123,4 +123,95 @@ describe("the header", () => {
       expect(logo.top + (logo.height * 108) / 160).to.be.closeTo(baseline, 1);
     });
   });
+
+  it("gives every button on the right of the bar one height", () => {
+    // Wide: Demo, the version, GitHub, the theme switch. Narrow: the menu joins them.
+    ([
+      [1440, 4],
+      [700, 5],
+    ] as const).forEach(([width, count]) => {
+      cy.viewport(width, 800);
+      cy.visit("/install");
+      cy.get("header .ml-auto")
+        .children(":visible")
+        .should("have.length", count)
+        .should(($buttons) => {
+          const heights = [...$buttons].map((button) => button.getBoundingClientRect().height);
+          const tops = [...$buttons].map((button) => button.getBoundingClientRect().top);
+          expect(new Set(heights).size, `${width}px heights ${heights.join(", ")}`).to.eq(1);
+          expect(new Set(tops).size, `${width}px tops ${tops.join(", ")}`).to.eq(1);
+        });
+    });
+  });
+
+  describe("the current page on the bar", () => {
+    const BAR = "header nav[aria-label=Sections]";
+    const hydrated = () =>
+      cy.get(`${BAR} a[href='/install']`).should(($link) => {
+        expect(Object.keys($link[0]!).some((key) => key.startsWith("__reactProps"))).to.eq(true);
+      });
+    const lit = ($el: JQuery<HTMLElement>) => {
+      const style = getComputedStyle($el[0]!);
+      // The prose link's hover: brighter yellow, a ring and a halo, and a triangle below.
+      expect(style.color, "colour").to.eq("rgb(255, 228, 92)");
+      expect(style.boxShadow, "ring and halo").to.match(/0px 0px 0px 1px/);
+      const triangle = getComputedStyle($el[0]!, "::after");
+      expect(triangle.content, "triangle").to.eq('""');
+      expect(triangle.borderTopColor, "triangle colour").to.eq("rgb(255, 198, 26)");
+      expect(parseFloat(triangle.borderTopWidth), "triangle size").to.eq(6);
+    };
+    const unlit = ($el: JQuery<HTMLElement>) => {
+      expect(getComputedStyle($el[0]!).boxShadow).to.eq("none");
+      expect(getComputedStyle($el[0]!, "::after").content).to.eq("none");
+    };
+
+    beforeEach(() => cy.viewport(1440, 900));
+
+    it("lights the item for the page on show, and only that one", () => {
+      cy.visit("/install");
+      hydrated();
+      cy.get(`${BAR} a[href='/install']`).should("have.attr", "aria-current", "page");
+      cy.get(`${BAR} a[href='/install']`).should(lit);
+      cy.get(`${BAR} a[href='/families']`).should("not.have.attr", "aria-current");
+      cy.get(`${BAR} a[href='/families']`).should(unlit);
+      cy.get("[data-testid=details-menu-button]").should(unlit);
+    });
+
+    it("glues the triangle to the bottom of the item, centred under it", () => {
+      cy.visit("/install");
+      hydrated();
+      cy.get(`${BAR} a[href='/install']`).should(($link) => {
+        const box = $link[0]!.getBoundingClientRect();
+        const triangle = getComputedStyle($link[0]!, "::after");
+        expect(parseFloat(triangle.top)).to.be.closeTo(box.height + 1, 0.1);
+        expect(parseFloat(triangle.left)).to.be.closeTo(box.width / 2, 0.1);
+      });
+    });
+
+    it("follows a pick and Back", () => {
+      cy.visit("/install");
+      hydrated();
+      cy.get(`${BAR} a[href='/families']`).click();
+      cy.get(`${BAR} a[href='/families']`).should("have.attr", "aria-current", "page");
+      cy.get(`${BAR} a[href='/families']`).should(lit);
+      cy.get(`${BAR} a[href='/install']`).should("not.have.attr", "aria-current");
+      cy.go("back");
+      cy.get(`${BAR} a[href='/install']`).should("have.attr", "aria-current", "page");
+    });
+
+    it("lights Details for a page behind it, and the page's item inside it", () => {
+      cy.visit("/document");
+      hydrated();
+      cy.get("[data-testid=details-menu-button]").should("have.attr", "data-current");
+      cy.get("[data-testid=details-menu-button]").should(lit);
+      cy.get("[data-testid=details-menu-button]").click();
+      cy.get(`${BAR} ul[aria-label=Details] a[href='/document']`).should("have.attr", "aria-current", "page");
+    });
+
+    it("lights nothing on the home page", () => {
+      cy.visit("/");
+      hydrated();
+      cy.get("header [aria-current], header [data-current]").should("not.exist");
+    });
+  });
 });

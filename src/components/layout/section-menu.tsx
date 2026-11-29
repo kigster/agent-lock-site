@@ -22,7 +22,7 @@ export function SectionMenu({ className = "" }: { className?: string }) {
   const links = (sections: readonly NavSection[]) =>
     sections.map((section) => (
       <li key={section.href}>
-        <SectionLink href={section.href} onClick={close} className="block py-2.5 text-soft transition-colors hover:text-ink">
+        <SectionLink href={section.href} onClick={close} className="block py-2.5 text-soft transition-colors not-aria-[current=page]:hover:text-ink">
           {section.label}
         </SectionLink>
       </li>
