@@ -26,14 +26,14 @@ describe("analytics", () => {
   });
 
   it("counts a pick from the header as a page view of that section", () => {
-    cy.get('header nav[aria-label=Sections] a[href="/many-machines"]').click();
-    cy.location("pathname").should("eq", "/many-machines");
+    cy.get('header nav[aria-label=Sections] a[href="/how-it-works"]').click();
+    cy.location("pathname").should("eq", "/how-it-works");
 
     cy.window().should((win) => {
       expect(views(win)).to.have.length(1);
       expect(views(win)[0]).to.include({
-        page_path: "/many-machines",
-        page_location: `${win.location.origin}/many-machines`,
+        page_path: "/how-it-works",
+        page_location: `${win.location.origin}/how-it-works`,
       });
       expect(views(win)[0].page_title).to.match(/ · agent-lock$/);
     });
