@@ -42,6 +42,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
+      // The stylesheet scrolls smoothly; this tells Next.js to switch that off
+      // for its own route changes, so a navigation jumps instead of gliding.
+      data-scroll-behavior="smooth"
       className={`${barlowCondensed.variable} ${cairo.variable} ${overpassMono.variable}`}
       suppressHydrationWarning
     >
