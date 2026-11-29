@@ -1,3 +1,5 @@
+import { stubReducedMotion } from "../support/reduced-motion";
+
 const SECTIONS = ["refusal", "families", "machines", "ruby", "openlanes", "install"];
 
 describe("the landing page", () => {
@@ -141,10 +143,7 @@ describe("the landing page", () => {
     cy.viewport(1280, 800);
     cy.visit("/", {
       onBeforeLoad(win) {
-        const real = win.matchMedia.bind(win);
-        cy.stub(win, "matchMedia").callsFake((query: string) =>
-          query.includes("prefers-reduced-motion") ? { ...real(query), matches: true } : real(query),
-        );
+        stubReducedMotion(win);
       },
     });
     cy.get('header nav a[href="#install"]').click();
