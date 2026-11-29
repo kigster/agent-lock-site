@@ -46,11 +46,13 @@ ci: lint test e2e
 
 # Deploy
 [group('deploy')]
-deploy: 
-    @vercel whoami | grep -q -i "Active team: kigster1" || {
-        @echo "Vercel is not currently logged in into the right account."
-        @echo "Please run 'vercel login' to fix:"
+deploy:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! vercel whoami 2>&1 | grep -q -i "Active team: kigster1"; then
+        echo "Vercel is not currently logged in into the right account."
+        echo "Please run 'vercel login' to fix:"
         vercel login
-    }
-    @echo "Starting Deploy..."
-    @vercel deploy --prod --verify
+    fi
+    echo "Starting Deploy..."
+    vercel deploy --prod --verify
