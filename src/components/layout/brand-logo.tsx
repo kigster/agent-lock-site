@@ -14,9 +14,9 @@ export function SquareLogo({ size = HEIGHT, className = "" }: { size?: number; c
 // units square, 4 down; the letters start at x 174, on a baseline at y 108,
 // set 76 high.
 // The file is 700 wide, with room to spare after the word, which ends near
-// x 460; set in a line of text, the drawing stops there, so the next word
-// follows the logo at an ordinary space.
-const VIEW = { width: 700, wordEnd: 460, height: 160, mark: 152, top: 4, lettersX: 174, baseline: 108, fontSize: 76 } as const;
+// x 460. The drawing stops there, so whatever follows the logo (the next word
+// in a sentence, the bar's first link) is measured from the word itself.
+const VIEW = { wordEnd: 460, height: 160, mark: 152, top: 4, lettersX: 174, baseline: 108, fontSize: 76 } as const;
 
 /** @returns the logo height whose letters are set at `fontSize` px, so it can sit in a line of text that size */
 export function logoHeightFor(fontSize: number): number {
@@ -47,7 +47,7 @@ export function HorizontalLogo({
 }) {
   const scale = height / VIEW.height;
   const below = (VIEW.height - VIEW.baseline) * scale;
-  const right = inline ? VIEW.wordEnd : VIEW.width;
+  const right = VIEW.wordEnd;
 
   return (
     <span

@@ -48,17 +48,17 @@ describe("the landing page", () => {
 
   it("fades to a section picked from the navigation instead of scrolling there", () => {
     cy.viewport(1280, 800);
-    cy.get('header nav[aria-label=Sections] a[href="/many-machines"]').click();
+    cy.get('header nav[aria-label=Sections] a[href="/how-it-works"]').click();
 
     cy.get("main").should(($main) => {
       expect(parseFloat(getComputedStyle($main[0]).opacity)).to.be.lessThan(1);
     });
-    cy.location("pathname").should("eq", "/many-machines");
+    cy.location("pathname").should("eq", "/how-it-works");
     cy.get("main").should("have.css", "opacity", "1");
-    cy.get("section#many-machines").should(($section) => {
+    cy.get("section#how-it-works").should(($section) => {
       expect($section[0].getBoundingClientRect().top).to.be.within(0, 120);
     });
-    cy.focused().should("have.id", "many-machines");
+    cy.focused().should("have.id", "how-it-works");
   });
 
   it("shows the hero alone on the home page, then the footer", () => {
@@ -78,11 +78,11 @@ describe("the landing page", () => {
     cy.get("footer").should("be.visible");
   });
 
-  it("keeps the reference sections in a Details menu on the bar", () => {
+  it("keeps every section past the first three in a Details menu at the end of the bar", () => {
     cy.viewport(1280, 800);
-    cy.get("header nav[aria-label=Sections] > ul > li").should("have.length", 7);
+    cy.get("header nav[aria-label=Sections] > ul > li").should("have.length", 4);
     cy.get("[data-testid=details-menu-button]").should("have.attr", "aria-expanded", "false").click();
-    cy.get('ul[aria-label=Details] a').should("have.length", 3).and("be.visible");
+    cy.get('ul[aria-label=Details] a').should("have.length", 6).and("be.visible");
 
     cy.get('ul[aria-label=Details] a[href="/commands"]').click();
     cy.location("pathname").should("eq", "/commands");
@@ -132,12 +132,12 @@ describe("the landing page", () => {
 
   it("starts a page right under the bar, with no second rule below it", () => {
     cy.viewport(1280, 800);
-    cy.get('header nav[aria-label=Sections] a[href="/families"]').click();
+    cy.get('header nav[aria-label=Sections] a[href="/install"]').click();
     cy.get("main").should("have.css", "opacity", "1");
 
     cy.get("header").then(($bar) => {
       const bottom = $bar[0].getBoundingClientRect().bottom;
-      cy.get("section#families")
+      cy.get("section#install")
         .should("have.css", "border-top-width", "0px")
         .and(($section) => {
           expect($section[0].getBoundingClientRect().top).to.be.closeTo(bottom, 0.6);

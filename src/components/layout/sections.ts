@@ -1,17 +1,20 @@
 /** One page the bar links to. `details` ones sit in the bar's Details menu rather than on the bar itself. */
 export type NavSection = { href: `/${string}`; label: string; details?: true };
 
-/** Every section a reader can open, in the order the phone menu lists them. */
+/**
+ * Every section a reader can open. The bar shows the first three, then Details
+ * holding the rest in this order; the phone menu lists them the same way.
+ */
 export const SECTIONS: readonly NavSection[] = [
   { href: "/how-it-works", label: "How it works" },
-  { href: "/families", label: "Sub-agents" },
-  { href: "/many-machines", label: "Many machines" },
-  { href: "/openlanes", label: "OpenLanes" },
-  { href: "/document", label: "Lock document", details: true },
+  { href: "/install", label: "Installation" },
+  { href: "/discussion", label: "User Comments" },
+  { href: "/many-machines", label: "Multiple Cooperating Nodes", details: true },
+  { href: "/families", label: "Sub-Agents and their Parent Processes", details: true },
+  { href: "/commands", label: "CLI Commands", details: true },
   { href: "/ruby", label: "Ruby API", details: true },
-  { href: "/commands", label: "Commands", details: true },
-  { href: "/install", label: "Install" },
-  { href: "/discussion", label: "Discussion" },
+  { href: "/document", label: "Peek into the Lock Document", details: true },
+  { href: "/openlanes", label: "OpenLanes - Software Factory that uses agent-lock", details: true },
 ];
 
 /** The sections on the bar itself. */

@@ -7,9 +7,9 @@ import { useCurrentPage } from "./use-current-page";
 import { useDismiss } from "./use-dismiss";
 
 /**
- * The reference sections, behind one "Details" item, so the bar stays as wide
- * as it was with six links. It opens under its button and closes on a pick,
- * on Escape, and on a click anywhere outside it.
+ * Every section past the first three, behind one "Details" item at the end of
+ * the bar. It opens under its button and closes on a pick, on Escape, and on
+ * a click anywhere outside it.
  */
 export function DetailsMenu() {
   const [open, setOpen] = useState(false);

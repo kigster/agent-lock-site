@@ -7,7 +7,7 @@ import { DetailsMenu } from "./details-menu";
 import { PageSync } from "./page-sync";
 import { SectionLink } from "./section-link";
 import { SectionMenu } from "./section-menu";
-import { DETAILS, SECTIONS } from "./sections";
+import { PRIMARY } from "./sections";
 import { ThemeToggle } from "./theme-toggle";
 
 export async function SiteHeader() {
@@ -21,20 +21,17 @@ export async function SiteHeader() {
           <HorizontalLogo className="hidden lg:flex" />
         </SectionLink>
 
-        <nav aria-label="Sections" className="ml-4 hidden lg:block">
+        {/* The bar's gap-6 and this ml-1.5 put the first item 30px after the word. */}
+        <nav aria-label="Sections" className="ml-1.5 hidden lg:block">
           <ul className="flex gap-4 whitespace-nowrap text-note text-soft xl:gap-6">
-            {/* The Details menu stands where its first section would. */}
-            {SECTIONS.map((section) =>
-              section.details ? (
-                section === DETAILS[0] ? <DetailsMenu key="details" /> : null
-              ) : (
-                <li key={section.href}>
-                  <SectionLink href={section.href} className="nav-item not-aria-[current=page]:hover:text-ink">
-                    {section.label}
-                  </SectionLink>
-                </li>
-              ),
-            )}
+            {PRIMARY.map((section) => (
+              <li key={section.href}>
+                <SectionLink href={section.href} className="nav-item not-aria-[current=page]:hover:text-ink">
+                  {section.label}
+                </SectionLink>
+              </li>
+            ))}
+            <DetailsMenu />
           </ul>
         </nav>
 

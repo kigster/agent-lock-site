@@ -22,7 +22,14 @@ describe("the pages", () => {
 
   it("splits the sections between the bar and its Details menu", () => {
     expect([...PRIMARY, ...DETAILS]).toHaveLength(SECTIONS.length);
-    expect(DETAILS.map((section) => section.label)).toEqual(["Lock document", "Ruby API", "Commands"]);
+    expect(DETAILS.map((section) => section.label)).toEqual([
+      "Multiple Cooperating Nodes",
+      "Sub-Agents and their Parent Processes",
+      "CLI Commands",
+      "Ruby API",
+      "Peek into the Lock Document",
+      "OpenLanes - Software Factory that uses agent-lock",
+    ]);
   });
 
   // Each section is its own static route, so the folders must match the list.

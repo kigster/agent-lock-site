@@ -172,8 +172,8 @@ describe("the header", () => {
       hydrated();
       cy.get(`${BAR} a[href='/install']`).should("have.attr", "aria-current", "page");
       cy.get(`${BAR} a[href='/install']`).should(lit);
-      cy.get(`${BAR} a[href='/families']`).should("not.have.attr", "aria-current");
-      cy.get(`${BAR} a[href='/families']`).should(unlit);
+      cy.get(`${BAR} a[href='/how-it-works']`).should("not.have.attr", "aria-current");
+      cy.get(`${BAR} a[href='/how-it-works']`).should(unlit);
       cy.get("[data-testid=details-menu-button]").should(unlit);
     });
 
@@ -191,9 +191,9 @@ describe("the header", () => {
     it("follows a pick and Back", () => {
       cy.visit("/install");
       hydrated();
-      cy.get(`${BAR} a[href='/families']`).click();
-      cy.get(`${BAR} a[href='/families']`).should("have.attr", "aria-current", "page");
-      cy.get(`${BAR} a[href='/families']`).should(lit);
+      cy.get(`${BAR} a[href='/how-it-works']`).click();
+      cy.get(`${BAR} a[href='/how-it-works']`).should("have.attr", "aria-current", "page");
+      cy.get(`${BAR} a[href='/how-it-works']`).should(lit);
       cy.get(`${BAR} a[href='/install']`).should("not.have.attr", "aria-current");
       cy.go("back");
       cy.get(`${BAR} a[href='/install']`).should("have.attr", "aria-current", "page");
@@ -212,6 +212,56 @@ describe("the header", () => {
       cy.visit("/");
       hydrated();
       cy.get("header [aria-current], header [data-current]").should("not.exist");
+    });
+  });
+
+  describe("the order of the bar", () => {
+    it("lists How it works, Installation, User Comments, then Details, 30px after the logo", () => {
+      cy.viewport(1440, 900);
+      cy.visit("/");
+      cy.get("header nav[aria-label=Sections] > ul > li").then(($items) => {
+        expect([...$items].map((item) => item.innerText.trim())).to.deep.eq(["How it works", "Installation", "User Comments", "Details"]);
+      });
+      cy.get("header .brand-logo text").then(($word) => {
+        const wordEnd = $word[0]!.getBoundingClientRect().right;
+        cy.get("header nav[aria-label=Sections] a[href='/how-it-works']").should(($link) => {
+          const range = document.createRange();
+          range.selectNodeContents($link[0]!);
+          expect(range.getBoundingClientRect().left - wordEnd).to.be.closeTo(30, 3);
+        });
+      });
+    });
+
+    it("orders the Details menu as asked", () => {
+      cy.viewport(1440, 900);
+      cy.visit("/");
+      cy.get("[data-testid=details-menu-button]").click();
+      cy.get("ul[aria-label=Details] a").then(($links) => {
+        expect([...$links].map((link) => link.getAttribute("href"))).to.deep.eq([
+          "/many-machines", "/families", "/commands", "/ruby", "/document", "/openlanes",
+        ]);
+      });
+    });
+  });
+
+  describe("the footer", () => {
+    [[1440, 900], [390, 844]].forEach(([width, height]) => {
+      it(`centres the licence line and the links on the page at ${width}px`, () => {
+        cy.viewport(width, height);
+        cy.visit("/install");
+        cy.get("footer").scrollIntoView();
+        const centred = ($el: JQuery<HTMLElement>) => {
+          // The text itself, not its box, which may span the row.
+          const range = document.createRange();
+          range.selectNodeContents($el[0]!);
+          const box = range.getBoundingClientRect();
+          // The page's centre, inside the scrollbar.
+          const middle = $el[0]!.ownerDocument.documentElement.clientWidth / 2;
+          expect((box.left + box.right) / 2).to.be.closeTo(middle, 2);
+        };
+        cy.get("[data-testid=footer-license]").should(centred);
+        cy.get("footer nav[aria-label='Project links'] ul").should(centred);
+      });
     });
   });
 });

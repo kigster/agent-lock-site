@@ -7,10 +7,10 @@ describe("the discussion page", () => {
     cy.intercept("GET", "https://giscus.app/client.js", { body: "", headers: { "content-type": "text/javascript" } }).as("giscus");
   });
 
-  it("is the last item on the bar, and opens its own page", () => {
+  it("is the third item on the bar, labelled User Comments, and opens its own page", () => {
     cy.viewport(1280, 800);
     cy.visit("/");
-    cy.get("header nav[aria-label=Sections] > ul > li").last().find("a").should("have.attr", "href", "/discussion").click();
+    cy.get("header nav[aria-label=Sections] > ul > li").eq(2).find("a").should("have.attr", "href", "/discussion").and("have.text", "User Comments").click();
 
     cy.location("pathname").should("eq", "/discussion");
     cy.get("main > section:visible").should("have.length", 1).first().should("have.id", "discussion");
