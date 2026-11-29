@@ -48,7 +48,7 @@ export function Commands() {
         ]}
         rows={COMMANDS}
       />
-      <p className="mt-10 max-w-measure">
+      <p className="mt-10">
         <C>show repos</C> tables every repository in one Redis. <C>show repo owner/name</C> tables that
         repository&rsquo;s locks, and the <C>break</C> command that drops each one. <C>switch-backend redis</C> or{" "}
         <C>filesystem</C> moves a checkout onto the other store. It refuses while the old store still holds this
@@ -79,7 +79,7 @@ export function Commands() {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 max-w-measure text-soft">
+          <p className="mt-3 text-soft">
             181 keys under the old `agent-lock:` prefix are not read by this version and block nobody. Delete them once
             their holders are done.
           </p>

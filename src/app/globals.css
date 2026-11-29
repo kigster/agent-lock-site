@@ -150,8 +150,32 @@
 @layer components {
   /* The bar floats over the light page on a soft shadow. The dark theme has
      nothing darker than its ground to cast one with. */
+  /* The bar's fill: ceramic at 30% on the light page, so the cream shows
+     through; nearly solid on the dark one. Opacity is no colour, so light-dark()
+     cannot pick it, and the themes are named the way the tokens name them. */
+  .top-bar {
+    background-color: color-mix(in srgb, var(--bar) 30%, transparent);
+  }
+
+  :root[data-theme="dark"] .top-bar {
+    background-color: color-mix(in srgb, var(--bar) 85%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .top-bar {
+      background-color: color-mix(in srgb, var(--bar) 85%, transparent);
+    }
+  }
+
   .top-bar {
     box-shadow: 0 0.6rem 1.75rem -0.6rem light-dark(color-mix(in srgb, var(--ink) 32%, transparent), transparent);
+  }
+
+  /* The header logo's mark sits on a 5px dark shadow at 70% on the light page,
+     and on none on the dark one, for the same reason the bar casts none there.
+     The letters beside it cast none. */
+  .brand-logo .brand-mark {
+    filter: drop-shadow(0 0 5px light-dark(rgb(0 0 0 / 70%), transparent));
   }
 
   /* The headline: brand red, with a band of shadow passing through it. On the
@@ -233,7 +257,29 @@
       box-shadow 140ms ease-out;
   }
 
-  .text-link:hover {
+  /*
+   * The bar's items take the prose link's box, so the current one has room to
+   * glow without moving its neighbours.
+   */
+  .nav-item {
+    position: relative;
+    padding: 0.1em 0.4em;
+    margin: -0.1em -0.4em;
+    border-radius: var(--radius-link);
+    transition:
+      color 140ms ease-out,
+      background-color 140ms ease-out,
+      box-shadow 140ms ease-out;
+  }
+
+  /*
+   * A prose link under the pointer, and the menus' item for the page on show,
+   * look alike: brighter yellow, a ring and a halo. One rule, so they never drift.
+   */
+  .text-link:hover,
+  header nav [aria-current="page"],
+  header nav [data-current] {
+    border-radius: var(--radius-link);
     color: var(--accent-hot);
     text-decoration-color: transparent;
     background-color: color-mix(in srgb, var(--accent) 16%, transparent);
@@ -242,6 +288,20 @@
       0 0 0.9em 0.1em color-mix(in srgb, var(--accent) 45%, transparent),
       0 0 2.2em 0.35em color-mix(in srgb, var(--accent) 22%, transparent);
     text-shadow: 0 0 0.9em color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  /* On the bar, the current item also points down at its page with a small triangle. */
+  .nav-item[aria-current="page"]::after,
+  .nav-item[data-current]::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 50%;
+    translate: -50% 0;
+    border-inline: 6px solid transparent;
+    border-top: 6px solid var(--accent);
+    filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--accent) 50%, transparent));
+    pointer-events: none;
   }
 
   /* A terminal line, coloured by what alock meant by it. */
@@ -275,6 +335,68 @@
     vertical-align: text-bottom;
     background: var(--accent-ink);
     animation: blink 1.1s steps(1) infinite;
+  }
+
+  /* What a step of the machines animation meant: a grant, a refusal, or neither.
+     SVG text paints with currentColor, so one class colours both kinds. */
+  .tone-go {
+    color: var(--go);
+  }
+
+  .tone-alarm {
+    color: var(--alarm);
+  }
+
+  .tone-neutral {
+    color: var(--ink);
+  }
+
+  /* The hero's opening (see components/headline/intro.ts): held back while
+     the headline first types, then in one after another, 200ms apart, each
+     block's place given by --reveal. A transition, not an animation, so a
+     block shown again later (back on the hero page) does not fade again. */
+  html[data-intro="pending"] .reveal {
+    opacity: 0;
+  }
+
+  html[data-intro="done"] .reveal {
+    transition: opacity 600ms ease-out calc(var(--reveal, 0) * 200ms);
+  }
+
+  /* The machine and Redis boxes stand off their plate on a soft shadow, in the
+     light theme only; on the dark plate the darker fill does that job. */
+  .flow-shadow {
+    /* Through a custom property: lightningcss cannot rewrite light-dark() in
+       flood-color, and drops the whole rule if it is written there directly. */
+    --flood: light-dark(rgb(0 0 0 / 50%), transparent);
+    flood-color: var(--flood);
+  }
+
+  /* The packet that rides a step's arrow, from (--x1, --y1) to (--x2, --y2). */
+  .packet {
+    animation: travel 900ms cubic-bezier(0.45, 0, 0.25, 1) both;
+  }
+
+  /* The loop the harness waits in, drawn round while it sleeps. */
+  .waiting-loop {
+    stroke-dasharray: 6 5;
+    animation: march 900ms linear infinite;
+  }
+
+  /* A table alock drew in box rules. The site's mono face has no box-drawing
+     glyphs, and borrowing them from a fallback breaks the columns, so the
+     whole line is set in a system mono face that has them at the same width
+     (SF Mono, macOS's ui-monospace, has none either). A tighter line height
+     lets the vertical rules meet. */
+  .box-drawing {
+    font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  /* A terminal line the current step just printed. */
+  .line-new {
+    animation: arrive 420ms ease-out both;
   }
 
   /* Shiki's css-variables theme, pointed at this palette. */
@@ -329,8 +451,119 @@
   }
 }
 
+@keyframes travel {
+  from {
+    transform: translate(var(--x1), var(--y1));
+  }
+
+  to {
+    transform: translate(var(--x2), var(--y2));
+  }
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
 @keyframes blink {
   50% {
     opacity: 0;
   }
+}
+
+/*
+ * The demo overlay. Its sizes are fractions of the window, so it shrinks with
+ * it: 13% above the title, 7% between the title and the recording, and a 3%
+ * gutter around the rest. The recording takes all the room left, as wide and
+ * as tall as it can go in its own proportions, up to its own 1400px, past
+ * which a GIF only blurs. The window decides every size here.
+ */
+.demo-overlay {
+  --title: clamp(1.25rem, 3.2vw, 3.5rem);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 13dvh 3vw 3dvh;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--ground) 95%, transparent);
+  color: var(--ink);
+}
+.demo-overlay[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.demo-overlay::backdrop {
+  background: transparent;
+}
+html:has(.demo-overlay[open]) {
+  overflow: hidden;
+}
+.demo-title {
+  outline: none;
+  margin: 0 0 7dvh;
+  font-size: var(--title);
+  line-height: 1.1;
+  text-align: center;
+}
+/* Framed: a 3px black border, 5px corners and a 10px shadow, black at 90%.
+   The border sits inside the box, so the cap counts it in, and the picture
+   itself still shows at its full 1400px. */
+.demo-gif {
+  display: block;
+  width: auto;
+  height: auto;
+  border: 3px solid black;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgb(0 0 0 / 90%);
+  max-width: min(100%, calc(1400px + 6px));
+  max-height: calc(77dvh - var(--title) * 1.1);
+}
+
+/* The close button: a large square, its X in bold yellow, glowing under the pointer. */
+.demo-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 5vw, 4.5rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: box-shadow 200ms ease-out, background-color 200ms ease-out;
+}
+.demo-close svg {
+  width: 60%;
+  height: 60%;
+  transition: filter 200ms ease-out;
+}
+.demo-close:hover,
+.demo-close:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow:
+    0 0 12px 2px color-mix(in srgb, var(--accent) 70%, transparent),
+    0 0 36px 10px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.demo-close:hover svg,
+.demo-close:focus-visible svg {
+  filter: drop-shadow(0 0 6px var(--accent));
 }

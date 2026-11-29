@@ -4,10 +4,9 @@ import { Button } from "@/components/ui";
 
 type Theme = "light" | "dark";
 
+// The layout's script always sets one; dark is the site's default.
 function currentTheme(): Theme {
-  const saved = document.documentElement.dataset.theme;
-  if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 // The theme lives on <html>, set before first paint by the script in the

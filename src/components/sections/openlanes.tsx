@@ -116,7 +116,7 @@ export function OpenLanes() {
       </div>
 
       <h3 className="mt-16 text-title">Three things have to match</h3>
-      <p className="mt-3 max-w-measure text-soft">
+      <p className="mt-3 text-soft">
         Each one fails silently when it does not: both sides are told they hold the scope.
       </p>
       <RuledList items={MUST_MATCH} className="mt-6" />

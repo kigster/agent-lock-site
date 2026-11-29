@@ -23,8 +23,8 @@ describe("the semantic colours", () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it("puts the light theme on the two greys it was specified in", () => {
-    expect(color("ground", "light")).toBe("#f0f0f0");
+  it("puts the light theme on a cream page, with grey ink", () => {
+    expect(color("ground", "light")).toBe("#fbf8ee");
     expect(color("ink", "light")).toBe("#202020");
   });
 

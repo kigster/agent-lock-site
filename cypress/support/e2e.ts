@@ -22,6 +22,6 @@ Cypress.Commands.add("readyClaimMap", () => cy.get('[data-testid="claim-map"][da
 
 Cypress.Commands.add("claimPath", (path: string) => cy.get(`[data-path="${path}"]`).click());
 
-Cypress.Commands.add("terminal", () => cy.get('[role="log"]'));
+Cypress.Commands.add("terminal", () => cy.get('[data-testid="claim-map"] [role="log"]'));
 
 export {};

@@ -45,6 +45,8 @@ export const TYPE_SCALE: readonly TypeStep[] = [
     tracking: "-0.012em",
     role: "The one headline of a page",
   },
+  // Two fifths of the display step at every width, so it keeps its proportion to the headline.
+  { name: "tagline", size: "clamp(1.53rem, 4.68vw, 3.06rem)", family: "condensed", role: "The line under the headline" },
   { name: "headline", size: "clamp(2.25rem, 5.2vw, 3.75rem)", family: "condensed", role: "A section title" },
   { name: "numeral", size: "2.5rem", family: "condensed", role: "The number of a step" },
   { name: "title", size: "1.75rem", family: "condensed", role: "A heading inside a section" },

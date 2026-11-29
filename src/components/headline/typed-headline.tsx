@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { headlineTimeline } from "@/lib/headline";
+import { finishIntro } from "./intro";
 import type { HeadlineFrame, LineFrame } from "@/lib/headline";
 
 const EMPTY: HeadlineFrame = { first: { typed: 0, dots: 0 }, second: { typed: 0, dots: 0 }, checked: false };
@@ -75,6 +76,11 @@ export function TypedHeadline({ lines }: { lines: readonly [string, string] }) {
     timer = setTimeout(tick, 0);
     return () => clearTimeout(timer);
   }, [timeline]);
+
+  // The first check mark ends the opening: the copy under the headline may come in.
+  useEffect(() => {
+    if (frame.checked) finishIntro();
+  }, [frame.checked]);
 
   return (
     <>

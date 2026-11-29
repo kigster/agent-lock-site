@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
+import { PAGES, pathFor } from "@/components/layout/pages";
 import { siteUrl } from "@/lib/site";
 
-// One page, so one entry. No lastModified: a date stamped at build time would
-// claim the page changed on every deploy.
+// One entry per page: the hero at /, and each section at its own path. No
+// lastModified: a date stamped at build time would claim every page changed
+// on every deploy.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${siteUrl()}/`, changeFrequency: "weekly", priority: 1 }];
+  return PAGES.map((page) => ({
+    url: `${siteUrl()}${pathFor(page)}`,
+    changeFrequency: "weekly",
+    priority: page === "top" ? 1 : 0.8,
+  }));
 }

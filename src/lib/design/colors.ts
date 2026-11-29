@@ -23,15 +23,17 @@ interface ColorSpec {
  * `alarm` shares its swatches with `brand-ink` on purpose: a refusal is red.
  */
 export const COLORS = [
-  { name: "ground", kind: "surface", light: "paper", dark: "night", role: "The page" },
+  { name: "ground", kind: "surface", light: "cream", dark: "night", role: "The page" },
   { name: "plate", kind: "surface", light: "white", dark: "slate", role: "A raised surface on the page" },
-  { name: "bar", kind: "surface", light: "paper-shade", dark: "slate", role: "The navigation bar, a shade off the page" },
+  { name: "bar", kind: "surface", light: "ceramic", dark: "slate", role: "The navigation bar and its menus, a shade off the page" },
+  { name: "node", kind: "surface", light: "mist", dark: "soot", role: "A machine or Redis box in the machines drawing, a shade off its plate" },
   { name: "well", kind: "surface", light: "pit", dark: "pit", role: "Code and terminals, dark in both themes" },
   { name: "ink", kind: "text", light: "coal", dark: "paper", role: "Body text and headings" },
   { name: "soft", kind: "text", light: "smoke", dark: "fog", role: "Secondary text, captions, table headers" },
   { name: "hairline", kind: "line", light: "rule-light", dark: "rule-dark", role: "Borders and rules" },
   { name: "brand", kind: "mark", light: "red", dark: "red", role: "The mark, structural rules, large numerals" },
   { name: "on-brand", kind: "text", light: "white", dark: "white", role: "Text and glyphs on a brand fill" },
+  { name: "wordmark", kind: "text", light: "slate", dark: "white", role: "The \"agent-lock\" letters of the header logo" },
   { name: "brand-ink", kind: "text", light: "red-deep", dark: "red-bright", role: "Brand red at text sizes" },
   { name: "accent", kind: "fill", light: "mustard", dark: "mustard", role: "Highlights: a hovered link, a selection" },
   { name: "on-accent", kind: "text", light: "coal", dark: "coal", role: "Text on an accent fill" },
