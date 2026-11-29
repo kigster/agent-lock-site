@@ -243,4 +243,25 @@ describe("the header", () => {
       });
     });
   });
+
+  describe("the footer", () => {
+    [[1440, 900], [390, 844]].forEach(([width, height]) => {
+      it(`centres the licence line and the links on the page at ${width}px`, () => {
+        cy.viewport(width, height);
+        cy.visit("/install");
+        cy.get("footer").scrollIntoView();
+        const centred = ($el: JQuery<HTMLElement>) => {
+          // The text itself, not its box, which may span the row.
+          const range = document.createRange();
+          range.selectNodeContents($el[0]!);
+          const box = range.getBoundingClientRect();
+          // The page's centre, inside the scrollbar.
+          const middle = $el[0]!.ownerDocument.documentElement.clientWidth / 2;
+          expect((box.left + box.right) / 2).to.be.closeTo(middle, 2);
+        };
+        cy.get("[data-testid=footer-license]").should(centred);
+        cy.get("footer nav[aria-label='Project links'] ul").should(centred);
+      });
+    });
+  });
 });

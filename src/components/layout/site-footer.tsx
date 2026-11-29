@@ -17,7 +17,8 @@ const LINKS = [
 export function SiteFooter() {
   return (
     <footer className="reveal border-t border-hairline" style={{ "--reveal": 6 } as CSSProperties}>
-      <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between">
+      {/* Centred at every width: the licence line, and the links under it. */}
+      <Container className="flex flex-col items-center gap-4 py-12 text-center">
         {/* The horizontal logo is the sentence's first word, on its baseline. */}
         <p className="text-note text-soft" data-testid="footer-license">
           <HorizontalLogo height={logoHeightFor(LINE)} inline className="mr-1.5" />
@@ -29,7 +30,7 @@ export function SiteFooter() {
           , distributed under MIT license.
         </p>
         <nav aria-label="Project links">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-note text-soft">
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-note text-soft">
             {LINKS.map((link) => (
               <li key={link.href}>
                 <a href={link.href} {...linkTarget(link.href)} className="transition-colors hover:text-ink">
