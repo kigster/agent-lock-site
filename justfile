@@ -25,6 +25,13 @@ build:
 tokens:
     pnpm exec vitest run tests/unit/design/css.test.ts -u
 
+# Redraw the share card: the horizontal logo, trimmed and centred on black, at 1200x630
+[group('develop')]
+social-card:
+    magick -size 1200x630 xc:'#060606' \( public/logo-png/agent-lock-horizontal-on-dark.png -trim +repage -resize 900x \) \
+        -gravity center -composite -strip -depth 8 -define png:compression-level=9 src/app/opengraph-image.png
+    cp src/app/opengraph-image.png src/app/twitter-image.png
+
 # pnpm lint && pnpm typecheck
 [group('check')]
 lint:
