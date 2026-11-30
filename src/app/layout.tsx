@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { color } from "@/lib/design";
 import { HOLD_INTRO } from "@/components/headline";
 import { CHOOSE_PAGE, PAGE_STYLES } from "@/components/layout/pages";
+import { structuredDataScript } from "@/lib/seo";
 import { SITE, siteUrl } from "@/lib/site";
 import { barlowCondensed, cairo, overpassMono } from "./fonts";
 import "./globals.css";
@@ -13,19 +14,19 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: SITE.title,
-  description: SITE.description,
+  description: SITE.summary,
   applicationName: SITE.name,
   keywords: ["agent-lock", "alock", "advisory locks", "coding agents", "Ruby gem", "OpenLanes", "Redis", "sub-agents"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: SITE.title,
-    description: SITE.description,
+    description: SITE.summary,
     siteName: SITE.name,
     locale: "en_US",
     url: "/",
   },
-  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
+  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.summary },
 };
 
 export const viewport: Viewport = {
@@ -57,6 +58,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             into <head> (a test runner, a browser extension) would be taken for
             this one during hydration. It still runs before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: APPLY_SAVED_THEME }} />
+        {/* What search engines read about the site and the gem, beyond its tags. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataScript(siteUrl()) }} />
         {/* One section at a time, chosen by the hash before first paint. */}
         <style dangerouslySetInnerHTML={{ __html: PAGE_STYLES }} />
         <script dangerouslySetInnerHTML={{ __html: CHOOSE_PAGE }} />

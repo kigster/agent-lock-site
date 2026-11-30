@@ -8,6 +8,9 @@ export const SITE = {
   title: "agent-lock: advisory locks for coding agents",
   headline: HEADLINE.join(", "),
   headlineLines: HEADLINE,
+  // What search results show under the title: Google cuts anything past 160 characters.
+  summary:
+    "Advisory file and directory locks for AI coding agents that share a checkout. One command before writing; one reply that says who holds it, since when, and why.",
   description:
     "Advisory file and directory locks for AI coding agents that share a checkout or a branch. " +
     "One command to run before writing, and one reply that says who holds the scope, since when, and why. Works across machines using Redis as a backend.",

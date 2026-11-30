@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { Commands } from "@/components/sections/commands";
 import { Discussion } from "@/components/sections/discussion";
 import { Families } from "@/components/sections/families";
@@ -43,9 +43,30 @@ export function SitePage() {
   );
 }
 
-/** @returns a section page's title and canonical address */
-export function sectionMetadata(id: string): Metadata {
+/**
+ * A section page's title, description and address, for search engines and link
+ * previews. Next.js replaces a parent's `openGraph` and `twitter` objects rather
+ * than merging into them, so the share images the root resolved from its image
+ * files are carried over by hand; without them a section's preview has no card.
+ *
+ * @param id the section's path, without its slash
+ * @returns the page's generateMetadata
+ */
+export function sectionMetadata(id: string) {
   const section = SECTIONS.find((entry) => entry.href === `/${id}`);
   if (!section) throw new Error(`No section is called ${id}`);
-  return { title: `${section.label} | ${SITE.name}`, alternates: { canonical: pathFor(id) } };
+  const title = `${section.label} | ${SITE.name}`;
+  const { description } = section;
+  const url = pathFor(id);
+
+  return async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+    const { openGraph, twitter } = await parent;
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { type: "website", title, description, url, siteName: SITE.name, locale: "en_US", images: openGraph?.images },
+      twitter: { card: "summary_large_image", title, description, images: twitter?.images },
+    };
+  };
 }

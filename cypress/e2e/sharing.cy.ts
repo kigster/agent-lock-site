@@ -69,4 +69,27 @@ describe("sharing", () => {
       expect(response.headers).not.to.have.property("x-powered-by");
     });
   });
+
+  // Every path renders the same document, so its own tags are what set a page apart.
+  it("gives each section page its own description, address and card", () => {
+    cy.visit("/ruby");
+
+    cy.get('meta[name="description"]').should("have.attr", "content").and("contain", "Agent::Lock::Facade");
+    cy.get('meta[property="og:url"]').should("have.attr", "content").and("match", /\/ruby$/);
+    cy.get('link[rel="canonical"]').should("have.attr", "href").and("match", /\/ruby$/);
+    cy.get('meta[property="og:image"]').should("have.length.at.least", 1);
+    cy.get('meta[name="twitter:image"]').should("have.length", 1);
+  });
+
+  it("describes the gem to search engines as structured data", () => {
+    cy.visit("/");
+
+    cy.get('script[type="application/ld+json"]')
+      .should("have.length", 1)
+      .invoke("text")
+      .then((text) => {
+        const types = JSON.parse(text)["@graph"].map((node: { "@type": string }) => node["@type"]);
+        expect(types).to.deep.equal(["WebSite", "SoftwareApplication"]);
+      });
+  });
 });
