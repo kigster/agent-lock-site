@@ -4,6 +4,7 @@ const HEADLINE = ["lock acquired", "conflict avoided"] as const;
 /** Names and links the whole site shares, so none of them is typed twice. */
 export const SITE = {
   name: "agent-lock",
+  domain: "agent-lock.dev",
   title: "agent-lock: advisory locks for coding agents",
   headline: HEADLINE.join(", "),
   headlineLines: HEADLINE,
