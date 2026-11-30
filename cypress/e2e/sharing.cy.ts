@@ -4,12 +4,13 @@ describe("sharing", () => {
     cy.visit("/");
 
     cy.get('meta[property="og:title"]').should("have.attr", "content").and("contain", "agent-lock");
-    cy.get('meta[property="og:image:alt"]').first().should("have.attr", "content").and("contain", "lock acquired, conflict avoided");
+    cy.get('meta[property="og:image:alt"]').first().should("have.attr", "content").and("contain", "agent-lock logo");
     cy.get('meta[name="twitter:card"]').should("have.attr", "content", "summary_large_image");
     cy.get('link[rel="canonical"]').should("have.attr", "href");
   });
 
-  it("offers a card sized for each destination, the wide one first", () => {
+  // iMessage lays every og:image it finds side by side, cropped, so there is one.
+  it("offers exactly one card, the wide one, to every destination", () => {
     cy.visit("/");
 
     // Each image's width and height, as "WxH", in the order the page lists them.
@@ -21,16 +22,14 @@ describe("sharing", () => {
         return read("height").map((height, index) => `${widths[index]}x${height}`);
       });
 
-    // Open Graph for Facebook, LinkedIn, Slack and Discord, then a square for small previews.
-    sizes("property", "og:image").should("deep.equal", ["1200x630", "1200x1200"]);
-    // X draws its large card at 16:9.
-    sizes("name", "twitter:image").should("deep.equal", ["1200x675"]);
+    sizes("property", "og:image").should("deep.equal", ["1200x630"]);
+    sizes("name", "twitter:image").should("deep.equal", ["1200x630"]);
   });
 
   it("serves every card as a PNG image of a real size", () => {
     cy.visit("/");
 
-    cy.get('meta[property="og:image"], meta[name="twitter:image"]').should("have.length", 3);
+    cy.get('meta[property="og:image"], meta[name="twitter:image"]').should("have.length", 2);
     cy.get('meta[property="og:image"], meta[name="twitter:image"]').each(($meta) => {
       cy.wrap($meta)
         .should("have.attr", "content")
