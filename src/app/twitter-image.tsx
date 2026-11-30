@@ -5,6 +5,6 @@ export const size = CARDS.x;
 export const contentType = "image/png";
 
 /** X's large card, at its own 16:9. */
-export default function Image() {
+export default async function Image() {
   return cardImage("x");
 }
