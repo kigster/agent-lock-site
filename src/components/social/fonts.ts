@@ -1,25 +1,36 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { CARD_FONT_FILES } from "./font-files";
 
-// Satori reads ttf, otf and woff, never woff2, so the cards load the static
-// woff files that ship beside the woff2 ones the page uses.
-function font(packageName: string, file: string): Promise<Buffer> {
-  return readFile(join(process.cwd(), "node_modules/@fontsource", packageName, "files", file));
+export interface CardFont {
+  name: string;
+  data: Buffer;
+  style: "normal";
+  weight: 400 | 600;
 }
 
-const [condensed, sans, sansBold, mono, monoBold] = await Promise.all([
-  font("barlow-condensed", "barlow-condensed-latin-600-normal.woff"),
-  font("cairo", "cairo-latin-400-normal.woff"),
-  font("cairo", "cairo-latin-600-normal.woff"),
-  font("overpass-mono", "overpass-mono-latin-400-normal.woff"),
-  font("overpass-mono", "overpass-mono-latin-600-normal.woff"),
-]);
+let loading: Promise<CardFont[]> | undefined;
 
-/** The site's three families, in the weights the cards draw with. */
-export const CARD_FONTS = [
-  { name: "Barlow Condensed", data: condensed, style: "normal", weight: 600 },
-  { name: "Cairo", data: sans, style: "normal", weight: 400 },
-  { name: "Cairo", data: sansBold, style: "normal", weight: 600 },
-  { name: "Overpass Mono", data: mono, style: "normal", weight: 400 },
-  { name: "Overpass Mono", data: monoBold, style: "normal", weight: 600 },
-] as const;
+/**
+ * The site's three families, in the weights the cards draw with. Read on the
+ * first call, never at import: every page imports this module for its share
+ * card metadata, and a read at import time took the page down with it when a
+ * Vercel function could not find the files (crawlers got a 500, and no card).
+ *
+ * @returns the fonts, ready for ImageResponse
+ */
+export function loadCardFonts(): Promise<CardFont[]> {
+  loading ??= Promise.all(
+    CARD_FONT_FILES.map(async ({ name, weight, path }) => ({
+      name,
+      weight,
+      style: "normal" as const,
+      data: await readFile(join(process.cwd(), path)),
+    })),
+  ).catch((error: unknown) => {
+    // Let the next request try again rather than keep the failure forever.
+    loading = undefined;
+    throw error;
+  });
+  return loading;
+}
