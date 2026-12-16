@@ -9,6 +9,7 @@ import { Machines } from "@/components/sections/machines";
 import { OpenLanes } from "@/components/sections/openlanes";
 import { Refusal } from "@/components/sections/refusal";
 import { RubyApi } from "@/components/sections/ruby-api";
+import { WhatsNew } from "@/components/sections/whats-new";
 import { SITE } from "@/lib/site";
 import { pathFor } from "./pages";
 import { SECTIONS } from "./sections";
@@ -28,6 +29,7 @@ export function SitePage() {
       <SiteHeader />
       <main id="main">
         <Hero />
+        <WhatsNew />
         <Machines />
         <LockDocument />
         <Families />

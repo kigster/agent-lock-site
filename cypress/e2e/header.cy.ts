@@ -55,7 +55,7 @@ describe("the header", () => {
     cy.get("header nav[aria-label='Section menu']").should("not.be.visible");
     cy.get("[data-testid=section-menu-button]").should("have.attr", "aria-expanded", "false").click();
     cy.get("[data-testid=section-menu-button]").should("have.attr", "aria-expanded", "true");
-    cy.get("header nav[aria-label='Section menu'] a").should("have.length", 9).and("be.visible");
+    cy.get("header nav[aria-label='Section menu'] a").should("have.length", 10).and("be.visible");
 
     cy.get("header nav[aria-label='Section menu'] a[href='/install']").click();
     cy.location("pathname").should("eq", "/install");
@@ -238,7 +238,7 @@ describe("the header", () => {
       cy.get("[data-testid=details-menu-button]").click();
       cy.get("ul[aria-label=Details] a").then(($links) => {
         expect([...$links].map((link) => link.getAttribute("href"))).to.deep.eq([
-          "/many-machines", "/families", "/commands", "/ruby", "/document", "/openlanes",
+          "/whats-new", "/many-machines", "/families", "/commands", "/ruby", "/document", "/openlanes",
         ]);
       });
     });

@@ -2,7 +2,7 @@
 
 > Advisory file and directory locks for AI coding agents that share a checkout or a branch. An agent runs `alock acquire <scope> "<intent>"` before it writes; a refusal names who holds the scope, since when, and why.
 
-agent-lock is a Ruby gem (Ruby 3.2 or newer, MIT). Its command is `alock`. Locks are advisory: they work because every writer checks first.
+agent-lock is a Ruby gem (Ruby 4.0 or newer, MIT) for macOS, Linux and Windows. Its command is `alock`. Locks are advisory: they work because every writer checks first. The current release is 5.0.0, which is not backward compatible with 4.x.
 
 ## Use it
 
@@ -10,12 +10,21 @@ agent-lock is a Ruby gem (Ruby 3.2 or newer, MIT). Its command is `alock`. Locks
 - Claim before writing: `alock acquire "lib/billing/**" "rewriting the invoices"`
 - Exit 0 means write inside the scope. Exit 1 means do not write there. Exit 2 means the command could not run.
 - A sub-agent names itself on every call: `AGENT_ID=<name> alock acquire ...`
+- Every lock expires four hours after its holder last touched it. `alock note` and `alock renew [scope]` start the clock over; `--ttl 8h` or `AGENT_LOCK_TTL_SECONDS` sets another limit, at least one minute.
 - Release when done: `alock release <scope>`, or `alock release-all` at the end of a session.
+
+## Upgrading from 4.x
+
+- 5.0 does not read locks a 4.x host wrote to Redis. Run `alock list` on the 4.x hosts until nothing is held, then upgrade every host that shares the Redis together.
+- `AGENT_LOCK_TTL_SECONDS=0` is refused: remove it.
+- Replace an installed skill: `alock skills install --overwrite`.
 
 ## Documentation
 
 - [README](https://github.com/kigster/agent-lock#readme): every command, scopes, sub-agent families, Redis, the Ruby API
+- [What's new in 5.0](https://agent-lock.dev/whats-new): the headline changes, the bugs fixed, and the upgrade steps
 - [API reference](https://kigster.github.io/agent-lock/): YARD documentation for `Agent::Lock`
 - [Changelog](https://github.com/kigster/agent-lock/blob/main/CHANGELOG.md)
+- [Release 5.0.0 on GitHub](https://github.com/kigster/agent-lock/releases/tag/v5.0.0)
 - [RubyGems](https://rubygems.org/gems/agent-lock)
 - [OpenLanes](https://github.com/kigster/openlanes): the software factory agent-lock was built for

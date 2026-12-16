@@ -1,6 +1,6 @@
 import { stubReducedMotion } from "../support/reduced-motion";
 
-const SECTIONS = ["how-it-works", "families", "many-machines", "ruby", "openlanes", "install"];
+const SECTIONS = ["how-it-works", "whats-new", "families", "many-machines", "ruby", "openlanes", "install"];
 
 describe("the landing page", () => {
   beforeEach(() => {
@@ -82,7 +82,7 @@ describe("the landing page", () => {
     cy.viewport(1280, 800);
     cy.get("header nav[aria-label=Sections] > ul > li").should("have.length", 4);
     cy.get("[data-testid=details-menu-button]").should("have.attr", "aria-expanded", "false").click();
-    cy.get('ul[aria-label=Details] a').should("have.length", 6).and("be.visible");
+    cy.get('ul[aria-label=Details] a').should("have.length", 7).and("be.visible");
 
     cy.get('ul[aria-label=Details] a[href="/commands"]').click();
     cy.location("pathname").should("eq", "/commands");

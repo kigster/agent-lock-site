@@ -1,5 +1,6 @@
 import { CodeBlock, Transcript } from "@/components/code";
 import { Section } from "@/components/layout/section";
+import { SectionLink } from "@/components/layout/section-link";
 import { C, TextLink } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
@@ -19,7 +20,9 @@ writes:
 If it refuses, work somewhere else. A sub-agent prefixes every call with its
 own name: AGENT_ID=<sub-agent-name> alock acquire ...
 
-Release with \`alock release-all\` when you are done.`;
+A lock expires four hours after your last touch: on longer work in one
+scope, run \`alock renew\` now and then. Release with \`alock release-all\`
+when you are done.`;
 
 function Step({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
   return (
@@ -47,7 +50,7 @@ export function Install() {
     >
       <ol>
         <Step number={1} title="Install the gem">
-          <Transcript session={GEM} title="Ruby 3.2 or newer" />
+          <Transcript session={GEM} title="Ruby 4.0 or newer" />
         </Step>
         <Step number={2} title="Install the skill">
           <Transcript session={SKILL} title="The gem ships a skill for agents" />
@@ -55,6 +58,15 @@ export function Install() {
             The file it copies is <TextLink href={SITE.skill}>SKILL.md</TextLink>. <C>install</C> refuses to replace a
             copy that differs unless you pass <C>--overwrite</C>, and never touches a symlink, since a symlink belongs
             to some other installer.
+          </p>
+          <p className="mt-3 text-note text-soft">
+            Upgrading from 4.x? The skill changed with 5.0, and a copy installed before teaches the old rules, with no
+            time limit and no <C>renew</C>. Replace it with <C>alock skills install --overwrite</C>. The rest of the
+            upgrade is in{" "}
+            <SectionLink href="/whats-new" className="text-link">
+              what&rsquo;s new in 5.0
+            </SectionLink>
+            .
           </p>
         </Step>
         <Step number={3} title="Write the rule down">

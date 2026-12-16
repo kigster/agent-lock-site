@@ -30,6 +30,13 @@ export const SECTIONS: readonly NavSection[] = [
       "Questions, ideas and bug reports about agent-lock, the advisory lock tool for AI coding agents. Sign in with GitHub to join the discussion.",
   },
   {
+    href: "/whats-new",
+    label: "What's New in 5.0",
+    description:
+      "agent-lock 5.0.0: every lock expires at a time limit, holders are judged by machine and boot, Windows joins in, and how to upgrade from 4.x.",
+    details: true,
+  },
+  {
     href: "/many-machines",
     label: "Multiple Cooperating Nodes",
     description:

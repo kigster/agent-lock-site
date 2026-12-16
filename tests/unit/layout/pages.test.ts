@@ -23,6 +23,7 @@ describe("the pages", () => {
   it("splits the sections between the bar and its Details menu", () => {
     expect([...PRIMARY, ...DETAILS]).toHaveLength(SECTIONS.length);
     expect(DETAILS.map((section) => section.label)).toEqual([
+      "What's New in 5.0",
       "Multiple Cooperating Nodes",
       "Sub-Agents and their Parent Processes",
       "CLI Commands",
