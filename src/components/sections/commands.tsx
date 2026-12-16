@@ -7,7 +7,7 @@ const COMMANDS = [
   { command: "release <scope>", does: "Give a lock back, thawing any files it froze; --branch picks one of yours when several branches hold it", exits: "somebody else holds it, or several branches hold yours" },
   { command: "check <scope>", does: "Say who holds a path", exits: "another agent holds it" },
   { command: "note <scope> <text>", does: "Append a timestamped progress note to your lock, which also starts its clock over", exits: "you do not hold it" },
-  { command: "renew [scope]", does: "Start the clock over on one of your locks, or on all of them", exits: "it is not yours, or nothing is locked there" },
+  { command: "renew [scope]", does: "Start the clock over on one of your locks, or on all of them", exits: "it is not yours, it is interrupted work, or nothing is locked there" },
   { command: "resume <scope>", does: "Take back work a crash or reboot interrupted", exits: "there is nothing to resume, or it was re-claimed" },
   { command: "break <scope>", does: "Take a lock from its holder, even a live one; --branch picks one when several branches hold it", exits: "nothing is locked there, or several branches hold it" },
   { command: "list", does: "Every lock in this repository, live and interrupted", exits: "never" },
