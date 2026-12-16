@@ -38,7 +38,7 @@ describe("what's new in 5.0", () => {
   it("walks through the upgrade, ending with the skill and the Ruby changes", () => {
     cy.visit("/whats-new");
 
-    cy.get("[data-testid=upgrade-steps] > li").should("have.length", 5);
+    cy.get("[data-testid=upgrade-steps] > li").should("have.length", 6);
     cy.get("[data-testid=upgrade-steps]").should("contain.text", "alock skills install --overwrite").and("contain.text", "AGENT_LOCK_TTL_SECONDS=0");
     cy.get("section#whats-new").should("contain.text", "RENEWED lib/billing/**").and("contain.text", "AMBIGUOUS: docs/**");
   });

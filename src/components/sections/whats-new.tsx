@@ -103,6 +103,16 @@ const STEPS = [
     ),
   },
   {
+    title: "Expect expired locks to go.",
+    detail: (
+      <>
+        A lock past its limit is deleted, notes and all, as Redis deletes its key. Only a holder that provably died
+        inside its limit leaves interrupted work behind. <C>AGENT_LOCK_STALE_MINUTES</C> now only decides when a quiet
+        lock is tagged <C>STALE</C>; it no longer expires a lock held on another machine.
+      </>
+    ),
+  },
+  {
     title: "Replace the skill.",
     detail: (
       <>
@@ -112,9 +122,10 @@ const STEPS = [
     ),
   },
   {
-    title: "Check your Ruby.",
+    title: "Check your scripts and your Ruby.",
     detail: (
       <>
+        <C>--json</C> gains <C>ttl</C>, <C>machine</C>, <C>boot_session</C>, <C>tree_id</C> and <C>expires_at</C>.{" "}
         <C>Facade#break_lock</C> raises <C>Refused</C> on <C>:ambiguous</C>, and <C>Facade#renew</C> raises on{" "}
         <C>:not_found</C>. <C>Identity::SHELLS</C> and <C>ProcessInfo.ps</C> are gone: ask{" "}
         <C>Agent::Lock::Platform.current</C> instead.

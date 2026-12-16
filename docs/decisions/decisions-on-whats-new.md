@@ -10,7 +10,7 @@
   - the changelog (`SITE.changelog`) and the GitHub release (`SITE.release`, built from `SITE.version`) as its two prominent links, in the lede;
   - the headline changes, in two ruled lists of three: how a lock lives and ends, then new commands and Windows;
   - real `alock` 5.0.0 transcripts of `renew` and of an `AMBIGUOUS` break;
-  - the upgrade from 4.x as five numbered steps beside a transcript of it;
+  - the upgrade from 4.x as six numbered steps beside a transcript of it;
   - the bugs fixed, one line each, then the changelog link again.
 - **Every claim comes from the gem.** The page restates the 5.0.0 section of `CHANGELOG.md`; transcripts are what `alock` 5.0.0 printed in a throwaway repository, with the host and paths made fictional.
 - **The next major replaces it.** When 6.0 ships, this page is rewritten for 6.0, at the same path. It is not a release archive: the changelog is.

@@ -17,6 +17,7 @@ agent-lock is a Ruby gem (Ruby 4.0 or newer, MIT) for macOS, Linux and Windows. 
 
 - 5.0 does not read locks a 4.x host wrote to Redis. Run `alock list` on the 4.x hosts until nothing is held, then upgrade every host that shares the Redis together. On the file store a 4.x lock still blocks its own checkout, by path and host.
 - `AGENT_LOCK_TTL_SECONDS=0` is refused: remove it.
+- A lock past its limit is deleted, notes and all. `AGENT_LOCK_STALE_MINUTES` now only tags a quiet lock `STALE`, and expires nothing.
 - Replace an installed skill: `alock skills install --overwrite`.
 
 ## Documentation
