@@ -174,7 +174,8 @@ export function WhatsNew() {
 
       <h3 className="mt-16 text-title">New commands, and a new platform</h3>
       <RuledList items={REACH} className="mt-6" />
-      <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-2">
+      {/* One above the other: the AMBIGUOUS lines are too long to share a row. */}
+      <div className="mt-10 grid gap-8">
         <Transcript session={RENEW} title="Keep a lock alive" />
         <Transcript session={AMBIGUOUS} title="Two branches hold the path" />
       </div>
