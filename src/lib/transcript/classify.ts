@@ -1,7 +1,8 @@
 export type LineKind = "command" | "granted" | "refused" | "held" | "comment" | "plain";
 
-const GRANTED = /^(ACQUIRED|ALREADY YOURS|RELEASED|FREE|YOURS)\b/;
-const HELD = /^(HELD|INTERRUPTED WORK|NOT LOCKED)\b/;
+// `release-all` indents each RELEASED under its repository, so a verdict may be indented.
+const GRANTED = /^\s*(ACQUIRED|ALREADY YOURS|RELEASED|RENEWED|NOTED|FREE|YOURS)\b/;
+const HELD = /^\s*(HELD|INTERRUPTED WORK|NOT LOCKED|AMBIGUOUS)\b/;
 
 /**
  * Sort one line of an `alock` session by what it means, so a static transcript
