@@ -149,7 +149,7 @@ const FIXED = [
   },
   {
     bug: "release, break, note and resume missed a lock whose path became a directory, or stopped being one, after it was claimed.",
-    fix: "They find it, as check always did, and claiming it again answers ALREADY YOURS.",
+    fix: "They find it, as check always did, and claiming it again answers ALREADY YOURS, or INTERRUPTED WORK.",
   },
   {
     bug: "--dir on a path that does not exist raised a bare Errno::ENOENT.",
