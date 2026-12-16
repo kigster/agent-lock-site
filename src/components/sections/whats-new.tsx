@@ -75,9 +75,10 @@ const STEPS = [
     title: "Drain the 4.x locks first.",
     detail: (
       <>
-        The Redis key label names the major version, <C>alock-v5-</C> now, so a 5.0 host does not see a lock a 4.x host
-        holds. Run <C>alock list</C> on the 4.x hosts until it shows nothing held, then upgrade every host that shares
-        the Redis at once.
+        The Redis key label names the major version, <C>alock-v5-</C> now, so on a shared Redis a 5.0 host does not see
+        a lock a 4.x host holds. Run <C>alock list</C> on the 4.x hosts until it shows nothing held, then upgrade every
+        host that shares the Redis at once. On the file store a 4.x lock still blocks its own checkout, by path and
+        host.
       </>
     ),
   },

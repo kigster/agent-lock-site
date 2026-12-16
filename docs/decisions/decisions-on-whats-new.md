@@ -4,7 +4,7 @@
 
 - **A release that breaks compatibility gets its own page.** agent-lock 5.0.0 is not backward compatible with 4.x, so `/whats-new` ("What's New in 5.0") is a section like the others: its own route, title, description, canonical URL and sitemap entry.
 - **It sits first behind Details, not on the bar.** The bar keeps its four items (see [decisions-on-navigation.md](decisions-on-navigation.md)), so the bar never wraps. Prominence comes from the hero instead.
-- **The hero announces it.** Under the API Reference and GitHub links, one short paragraph names the headline changes, says 5.0 does not read 4.x locks, and links to `/whats-new` and to the changelog. It shares the links' place in the hero's opening fade, so the fade keeps its seven steps.
+- **The hero announces it.** Under the API Reference and GitHub links, one short paragraph names the headline changes, says that on a shared Redis 5.0 does not see 4.x locks (on the file store a 4.x lock still blocks its own checkout), and links to `/whats-new` and to the changelog. It shares the links' place in the hero's opening fade, so the fade keeps its seven steps.
 - **The install page points upgraders at it**, beside the note that the skill needs `alock skills install --overwrite`.
 - **What the page holds:**
   - the changelog (`SITE.changelog`) and the GitHub release (`SITE.release`, built from `SITE.version`) as its two prominent links, in the lede;

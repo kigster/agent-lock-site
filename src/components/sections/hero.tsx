@@ -56,11 +56,11 @@ export function Hero() {
                 Github Source
               </TextLink>
             </p>
-            {/* The release a visitor installs today breaks 4.x, so the hero says so. */}
+            {/* The release a visitor installs today breaks 4.x on Redis, so the hero says so. */}
             <p className="mt-5 text-note text-soft" data-testid="hero-whats-new">
               <span className="font-semibold text-ink">New in {SITE.version}:</span> every lock expires, four hours
               after its last touch by default; holders are judged by the machine and boot they ran on; and Windows
-              joins macOS and Linux. It does not read 4.x locks.{" "}
+              joins macOS and Linux. On a shared Redis it does not see 4.x locks.{" "}
               <SectionLink href="/whats-new" className="text-link">
                 What&rsquo;s new, and how to upgrade
               </SectionLink>
