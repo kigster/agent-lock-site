@@ -16,7 +16,9 @@ HELD  src/billing/**  by billing-a  since 2026-09-09T21:04:11Z
 
 # release-all gives back A's own locks, never the orchestrator's
 $ AGENT_ID=billing-a alock release-all
-RELEASED src/billing/**`;
+github.com/acme/shop (file store)
+  RELEASED src/billing/**  branch main on turing-laptop
+Released 1 lock(s).`;
 
 const RELATIONSHIPS = [
   { who: "Yourself", claim: "Yes, it is already yours", release: "Yes" },

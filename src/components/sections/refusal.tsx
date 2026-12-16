@@ -6,12 +6,16 @@ const SESSION = `# backend claims a corner of the tree, and notes where it got t
 $ alock acquire "lib/billing/**" "rewriting the invoices"
 ACQUIRED lib/billing/**  (holder: backend)
 $ alock note "lib/billing/**" "totals done, specs red"
+NOTED lib/billing/**
 
 # another session asks before it writes
 $ alock acquire lib/billing/tax.rb
 REFUSED, do not write here
 HELD  lib/billing/**  by backend  since 2026-09-09T21:04:11Z
-      intent: rewriting the invoices`;
+      intent: rewriting the invoices
+
+## Progress
+- 2026-09-09T21:14:02Z totals done, specs red`;
 
 const EXIT_CODES = [
   { code: "0", meaning: "Write inside the scope.", detail: "The claim is yours, or it already was." },
@@ -23,7 +27,7 @@ const EXIT_CODES = [
   {
     code: "2",
     meaning: "The command could not run.",
-    detail: "An empty scope, a path outside the tree, or a store it cannot reach.",
+    detail: "An empty scope, a path outside the tree, a --dir that does not exist, a time limit under a minute, or a store it cannot reach.",
   },
 ] as const;
 
@@ -32,6 +36,7 @@ const SCOPES = [
   { scope: "workflow/**", means: "Everything under workflow" },
   { scope: "workflow", means: "The same thing: a directory means everything in it" },
   { scope: "lib/cli.rb", means: "One file" },
+  { scope: "README.md", means: "The same claim as readme.md: case is folded on every filesystem" },
 ] as const;
 
 /** "Many machines": what a refusal says, what each exit code means, and how scopes match. */
@@ -43,8 +48,8 @@ export function Refusal() {
       lede={
         <p>
           Wherever its checkout lives, an agent runs <C>alock acquire</C> before it writes. If somebody on any machine
-          is already working there, the reply names them and what they are doing, so the agent can decide whether to
-          wait or to work somewhere else.
+          is already working there, the reply names them, what they are doing and the notes they left, so the agent
+          can decide whether to wait or to work somewhere else.
         </p>
       }
     >

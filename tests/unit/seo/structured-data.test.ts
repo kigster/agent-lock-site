@@ -20,6 +20,10 @@ describe("structuredData", () => {
       offers: { "@type": "Offer", price: "0" },
     });
   });
+
+  it("names every platform 5.0 supports", () => {
+    expect(software).toMatchObject({ operatingSystem: "macOS, Linux, Windows" });
+  });
 });
 
 describe("structuredDataScript", () => {

@@ -47,7 +47,7 @@ export const SECTIONS: readonly NavSection[] = [
     href: "/commands",
     label: "CLI Commands",
     description:
-      "Every alock command, from acquire and release to check, list, mine and whoami, with arguments, flags, examples and JSON output for scripts.",
+      "Every alock command, from acquire, renew and release to check, list and whoami, with arguments, flags, examples and JSON output for scripts.",
     details: true,
   },
   {
@@ -61,7 +61,7 @@ export const SECTIONS: readonly NavSection[] = [
     href: "/document",
     label: "Peek into the Lock Document",
     description:
-      "Each agent-lock lock is a small Markdown document: who holds the scope, what for, and a dated log of progress notes that agents and people can read.",
+      "Each agent-lock lock is a small Markdown document: who holds the scope, until when, what for, and dated progress notes that agents and people can read.",
     details: true,
   },
   {

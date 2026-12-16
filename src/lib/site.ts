@@ -1,6 +1,11 @@
 // The hero types these one after the other; everywhere else reads them as one sentence.
 const HEADLINE = ["lock acquired", "conflict avoided"] as const;
 
+// The release the site describes. RubyGems, not this, decides the version the
+// header shows; this one names the release notes and the structured data.
+const VERSION = "5.0.0";
+const GITHUB = "https://github.com/kigster/agent-lock";
+
 /** Names and links the whole site shares, so none of them is typed twice. */
 export const SITE = {
   name: "agent-lock",
@@ -14,13 +19,14 @@ export const SITE = {
   description:
     "Advisory file and directory locks for AI coding agents that share a checkout or a branch. " +
     "One command to run before writing, and one reply that says who holds the scope, since when, and why. Works across machines using Redis as a backend.",
-  github: "https://github.com/kigster/agent-lock",
-  skill: "https://github.com/kigster/agent-lock/blob/main/skills/agent-lock/SKILL.md",
+  github: GITHUB,
+  skill: `${GITHUB}/blob/main/skills/agent-lock/SKILL.md`,
   docs: "https://kigster.github.io/agent-lock/",
-  changelog: "https://github.com/kigster/agent-lock/blob/main/CHANGELOG.md",
+  changelog: `${GITHUB}/blob/main/CHANGELOG.md`,
+  release: `${GITHUB}/releases/tag/v${VERSION}`,
   rubygems: "https://rubygems.org/gems/agent-lock",
   openlanes: "https://openlanes.ai",
-  version: "4.0.0"
+  version: VERSION
 } as const;
 
 /**

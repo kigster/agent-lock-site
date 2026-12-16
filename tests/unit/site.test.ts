@@ -25,9 +25,15 @@ describe("siteUrl", () => {
 
 describe("SITE", () => {
   it("links only over https", () => {
-    const links = [SITE.github, SITE.skill, SITE.docs, SITE.changelog, SITE.rubygems, SITE.openlanes];
+    const links = [SITE.github, SITE.skill, SITE.docs, SITE.changelog, SITE.release, SITE.rubygems, SITE.openlanes];
 
     expect(links.every((link) => link.startsWith("https://"))).toBe(true);
+  });
+
+  it("describes agent-lock 5.0.0, and names its release notes on GitHub", () => {
+    expect(SITE.version).toBe("5.0.0");
+    expect(SITE.release).toBe("https://github.com/kigster/agent-lock/releases/tag/v5.0.0");
+    expect(SITE.changelog).toBe("https://github.com/kigster/agent-lock/blob/main/CHANGELOG.md");
   });
 
   it("sends a reader to the gem's documentation site, not to a README", () => {

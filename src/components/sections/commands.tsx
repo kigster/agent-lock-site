@@ -3,28 +3,30 @@ import { Section } from "@/components/layout/section";
 import { C, DataTable } from "@/components/ui";
 
 const COMMANDS = [
-  { command: "acquire <scope> [intent]", does: "Claim a path, directory or glob before writing there", exits: "held, interrupted, or exactly your parent's scope" },
-  { command: "release <scope>", does: "Give a lock back, thawing any files it froze", exits: "somebody else holds it" },
+  { command: "acquire <scope> [intent]", does: "Claim a path, directory or glob before writing there; --ttl sets its time limit", exits: "held, interrupted, or exactly your parent's scope" },
+  { command: "release <scope>", does: "Give a lock back, thawing any files it froze; --branch picks one of yours when several branches hold it", exits: "somebody else holds it, or several branches hold yours" },
   { command: "check <scope>", does: "Say who holds a path", exits: "another agent holds it" },
-  { command: "note <scope> <text>", does: "Append a timestamped progress note to your lock", exits: "you do not hold it" },
-  { command: "resume <scope>", does: "Take back work a crash or reboot interrupted", exits: "there is nothing to resume" },
-  { command: "break <scope>", does: "Take a lock from its holder, even a live one", exits: "nothing is locked there" },
+  { command: "note <scope> <text>", does: "Append a timestamped progress note to your lock, which also starts its clock over", exits: "you do not hold it" },
+  { command: "renew [scope]", does: "Start the clock over on one of your locks, or on all of them", exits: "it is not yours, or nothing is locked there" },
+  { command: "resume <scope>", does: "Take back work a crash or reboot interrupted", exits: "there is nothing to resume, or it was re-claimed" },
+  { command: "break <scope>", does: "Take a lock from its holder, even a live one; --branch picks one when several branches hold it", exits: "nothing is locked there, or several branches hold it" },
   { command: "list", does: "Every lock in this repository, live and interrupted", exits: "never" },
   { command: "mine", does: "Locks held by this session and its sub-agents", exits: "never" },
-  { command: "release-all", does: "Release all of those", exits: "never" },
+  { command: "release-all", does: "Release all of those: on Redis in every repository and every key format, on the file store in this one; -n previews", exits: "never" },
   { command: "whoami", does: "The id your locks would carry, its parent, and where each came from", exits: "never" },
   { command: "show repos", does: "Redis: repositories, lock counts, and the memory used", exits: "never" },
-  { command: "show repo <owner/name>", does: "Redis: that repository's locks, and how to break one", exits: "never" },
+  { command: "show repo [owner/name]", does: "Redis: that repository's locks, and how to break one", exits: "never" },
   { command: "switch-backend <store>", does: "Bind this checkout to redis or filesystem", exits: "the old store still holds this checkout's locks" },
   { command: "skills install", does: "Copy the bundled skill into a skills directory", exits: "a different copy, or a symlink, is there" },
   { command: "completion bash|zsh", does: "Print a shell completion script", exits: "any other shell" },
 ] as const;
 
-// Rows from a real `alock show repos`. Drawn as a table: the CLI's box
-// drawing is wider than a letter in this face, so a pasted table falls apart.
+// Rows from a real `alock show repos` (5.0.0) on a Redis shared with a 4.x
+// host. Drawn as a table: the CLI's box drawing is wider than a letter in this
+// face, so a pasted table falls apart.
 const SHOW_REPOS = [
-  ["alock-v4-/Users/kig/github/kigster", "1", "459 B"],
-  ["alock-v4-kigster/agent-lock", "1", "608 B"],
+  ["alock-v5-acme/shop", "2", "1.6 KB"],
+  ["alock-v4-acme/shop", "1", "800 B"],
 ] as const;
 
 export function Commands() {
@@ -35,7 +37,8 @@ export function Commands() {
       lede={
         <p>
           <C>alock --help</C> lists them, and <C>alock &lt;command&gt; --help</C> shows each one&rsquo;s arguments, flags
-          and examples. <C>check</C>, <C>list</C>, <C>mine</C> and <C>whoami</C> take <C>--json</C>.
+          and examples. <C>check</C>, <C>list</C>, <C>mine</C> and <C>whoami</C> take <C>--json</C>, where a
+          lock carries its <C>ttl</C> and <C>expires_at</C>. Any command exits 2 when it cannot run at all.
         </p>
       }
     >
@@ -53,6 +56,11 @@ export function Commands() {
         repository&rsquo;s locks, and the <C>break</C> command that drops each one. <C>switch-backend redis</C> or{" "}
         <C>filesystem</C> moves a checkout onto the other store. It refuses while the old store still holds this
         checkout&rsquo;s locks, and <C>--discard-locks</C> deletes them instead.
+      </p>
+      <p className="mt-4">
+        The key label names the major version. In the table below, the <C>alock-v4-</C> row is a lock a 4.x host wrote:
+        5.0 does not read it, and it blocks nobody. <C>release-all</C>, run by the session that took it, still gives it
+        back, as it does a key under the older <C>agent-lock:</C> prefix, which <C>show repos</C> counts on STDERR.
       </p>
       <CodeFrame title="alock show repos" copy="alock show repos" className="mt-6">
         <div className="overflow-x-auto px-5 py-4 font-mono text-code leading-[1.7]">
@@ -79,10 +87,7 @@ export function Commands() {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-soft">
-            181 keys under the old `agent-lock:` prefix are not read by this version and block nobody. Delete them once
-            their holders are done.
-          </p>
+
         </div>
       </CodeFrame>
     </Section>
