@@ -27,7 +27,7 @@ export function structuredData(baseUrl: string) {
         description: SITE.description,
         url: `${baseUrl}/`,
         applicationCategory: "DeveloperApplication",
-        operatingSystem: "macOS, Linux",
+        operatingSystem: "macOS, Linux, Windows",
         softwareVersion: SITE.version,
         downloadUrl: SITE.rubygems,
         installUrl: SITE.rubygems,

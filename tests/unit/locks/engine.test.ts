@@ -50,6 +50,20 @@ describe("acquire", () => {
     expect(locks).toEqual(HELD);
   });
 
+  it("refuses a child its parent's whole scope under the scope's twin as well", () => {
+    const plain = lock(DISPATCHER, "lib/billing", "plan 003.00: build");
+    const { outcome } = acquire([plain], FRONTEND, "lib/billing/**", "", NOW);
+
+    expect(outcome).toEqual({ status: "parent_scope", lock: plain });
+  });
+
+  it("answers ALREADY YOURS inside a plain path the holder claimed", () => {
+    const plain = lock(STRANGER, "lib/billing");
+    const { outcome } = acquire([plain], STRANGER, "lib/billing/tax.rb", "", NOW);
+
+    expect(outcome).toEqual({ status: "already_mine", lock: plain });
+  });
+
   it("answers that a scope is already the holder's, without a second lock", () => {
     const { outcome, locks } = acquire(HELD, DISPATCHER, "lib/billing/invoice.rb", "", NOW);
 
@@ -78,6 +92,14 @@ describe("release", () => {
 
     expect(outcome).toEqual({ status: "refused", lock: TAX });
     expect(locks).toEqual(HELD);
+  });
+
+  it("finds the holder's lock typed in another case, or under the scope's twin", () => {
+    const readme = lock(BACKEND, "README.md");
+    const docs = lock(BACKEND, "docs");
+
+    expect(release([readme], BACKEND, "readme.md").outcome).toEqual({ status: "released", lock: readme });
+    expect(release([docs], BACKEND, "docs/**").outcome).toEqual({ status: "released", lock: docs });
   });
 
   it("says so when nothing is locked there", () => {

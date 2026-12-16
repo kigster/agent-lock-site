@@ -2,13 +2,11 @@
 // unit-tested in tests/unit/headline; this checks the page draws them.
 const line = (index: number) => cy.get("[data-headline-typing] > span").eq(index);
 
-// The loop starts when React hydrates, which takes real time the fake clock
-// does not advance. Wait for React to own the headline, then step the fake
-// clock to fire the loop's first timer.
+// The loop starts when React hydrates and its effect runs, which takes real
+// time the fake clock does not advance. Wait for the loop to set its first
+// timer (data-running), then step the fake clock to fire it.
 function untilStarted() {
-  line(0).should(($line) => {
-    expect(Object.keys($line[0]).some((key) => key.startsWith("__reactFiber"))).to.eq(true);
-  });
+  cy.get("[data-headline-typing][data-running]").should("exist");
   cy.tick(1);
 }
 

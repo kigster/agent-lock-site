@@ -7,9 +7,10 @@ const BASICS = `require "agent/lock"
 locker = Agent::Lock.local   # the file store, built once
 me     = { agent_id: "backend-agent" }
 
-locker.acquire "lib/billing/**", "invoice rewrite", **me
+locker.acquire "lib/billing/**", "invoice rewrite", ttl: "8h", **me
 locker.note    "lib/billing/**", "specs still red", **me
-locker.check   "lib/billing/tax.rb", **me   # => :mine
+locker.renew   "lib/billing/**", **me   # its clock starts over
+locker.check("lib/billing/tax.rb", **me).status   # => :mine
 
 locker.release_all(**me)`;
 
@@ -42,9 +43,10 @@ export function RubyApi() {
       title="The same locker, from Ruby"
       lede={
         <p>
-          agent-lock was built CLI-first, so any language and any agent framework can use it. Since 4.0, every command is
-          also a method on <C>Agent::Lock::Facade</C>, which runs in-process and saves a fork per call. Where the
-          command would print a refusal, the method raises <C>Agent::Lock::Refused</C>.
+          agent-lock was built CLI-first, so any language and any agent framework can use it. Every command is also a
+          method on <C>Agent::Lock::Facade</C>, <C>renew</C> included, which runs in-process and saves a fork per call.
+          Where the command would print a refusal, the method raises <C>Agent::Lock::Refused</C>. Every lock method takes{" "}
+          <C>ttl:</C>, and <C>break_lock</C> and <C>release</C> take <C>branch:</C>.
         </p>
       }
     >

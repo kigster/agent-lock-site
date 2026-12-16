@@ -19,6 +19,10 @@ const LIMITS = [
     detail: "Name it with AGENT_LOCK_REDIS_URL or --redis-url, which have no fallback and exit 2 when that Redis does not answer.",
   },
   {
+    limit: "A holder elsewhere is trusted until its time limit.",
+    detail: "No host can ask another whether a process is alive, so a lock held on another machine ends only when it expires: four hours after its last touch, by default.",
+  },
+  {
     limit: "It is one Redis, not a quorum.",
     detail: "A failover to a replica that missed the latest writes can lose recent claims. This is not Redlock, and it guards nothing stronger than agents editing files.",
   },

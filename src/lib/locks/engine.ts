@@ -1,8 +1,8 @@
-import { conflicts, covers } from "./scope";
+import { conflicts, covers, names, twin } from "./scope";
 import type { AcquireOutcome, Holder, Lock, ReleaseOutcome } from "./types";
 
-// Mirrors Manager#why_not in the gem: the order of these checks is the order a
-// caller can do something about them.
+// Mirrors Manager#why_not and Manager#release in the gem (5.0.0): the order of
+// these checks is the order a caller can do something about them.
 
 /** Everything except my own lock and my parent's blocks me. */
 function blocks(lock: Lock, holder: Holder): boolean {
@@ -26,7 +26,10 @@ export function acquire(
 
   // First, because no amount of waiting fixes it: asking for exactly the
   // parent's scope would leave nothing for a sibling to be kept out of.
-  const umbrella = overlapping.find((lock) => lock.holder === holder.parentId && lock.scope === scope);
+  // Found by id, as Lookup#among does: the scope as typed, or its twin.
+  const umbrella = overlapping.find(
+    (lock) => lock.holder === holder.parentId && (lock.scope === scope || lock.scope === twin(scope)),
+  );
   if (umbrella) return { outcome: { status: "parent_scope", lock: umbrella }, locks: unchanged };
 
   const blocking = overlapping.filter((lock) => blocks(lock, holder));
@@ -39,13 +42,16 @@ export function acquire(
   return { outcome: { status: "acquired", lock }, locks: [...locks, lock] };
 }
 
-/** Give back the lock at exactly this scope, if it is the holder's own. */
+/**
+ * Give back the lock on this scope, if it is the holder's own. As Lookup#locate
+ * does, it is found in any case, and under the scope's twin.
+ */
 export function release(
   locks: readonly Lock[],
   holder: Holder,
   scope: string,
 ): { outcome: ReleaseOutcome; locks: Lock[] } {
-  const atScope = locks.filter((lock) => lock.scope === scope);
+  const atScope = locks.filter((lock) => names(lock.scope, scope));
   const lock = atScope.find((candidate) => candidate.holder === holder.id) ?? atScope[0];
 
   if (!lock) return { outcome: { status: "not_found", scope }, locks: [...locks] };
@@ -53,9 +59,9 @@ export function release(
   return { outcome: { status: "released", lock }, locks: locks.filter((other) => other !== lock) };
 }
 
-/** The holder's own lock at exactly this scope, if any. */
+/** The holder's own lock on this scope, the one `release` would give back, if any. */
 export function ownLockAt(locks: readonly Lock[], holder: Holder, scope: string): Lock | undefined {
-  return locks.find((lock) => lock.scope === scope && lock.holder === holder.id);
+  return locks.find((lock) => names(lock.scope, scope) && lock.holder === holder.id);
 }
 
 /** Every lock whose scope takes in this path, widest first. */

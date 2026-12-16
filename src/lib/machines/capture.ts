@@ -1,13 +1,15 @@
 import { boxTable } from "./box";
 
 /*
- * What alock 4.0.0 printed, captured against a local Redis from two clones of
- * acme/shop in two temporary folders. Each clone ran under its own hostname, so
- * Machine 2 sees the lock the way it would across real machines: it cannot ask
- * another host whether a process is alive, and it says which host to go to.
+ * What alock 5.0.0 printed, captured against a local Redis from two clones of
+ * acme/shop in two temporary folders.
  *
- * Two edits: Machine 1's temporary folder reads as /Users/turing/shop, and the
- * agent is named for its role, backend-builder.
+ * Three edits: Machine 1's temporary folder reads as /Users/turing/shop, its
+ * host as turing-laptop, and Alive as unknown. Both clones ran on one machine,
+ * where the holder's pid can be asked and Alive read yes. From another
+ * machine, the record's `machine` and `boot_session` are not this node's, so
+ * RedisIndex.holder cannot ask the pid and answers unknown, and the break line
+ * names the host to go to.
  */
 
 export const ACQUIRED_BY_AGENT = "ACQUIRED lib/billing/**  (holder: backend-builder)";
@@ -20,7 +22,7 @@ export const SHOW_REPO = boxTable(
       "backend-builder",
       "12.6s",
       "unknown",
-      "alock break --dir /Users/turing/shop lib/billing/\\*\\*  # main on turing-laptop",
+      "alock break --dir /Users/turing/shop 'lib/billing/**'  # main on turing-laptop",
     ],
   ],
 );

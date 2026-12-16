@@ -35,10 +35,9 @@ describe("the hero's opening", () => {
     cy.get("html").should("have.attr", "data-intro", "pending");
     cy.get(REVEALS).should("have.length", 7).each(($el) => expect(opacity($el)).to.eq(0));
 
-    // The headline starts typing when React hydrates, in real time the fake clock does not move.
-    cy.get("[data-headline-typing] > span").first().should(($line) => {
-      expect(Object.keys($line[0]!).some((key) => key.startsWith("__reactFiber"))).to.eq(true);
-    });
+    // The headline starts typing once its effect has set the first timer, in
+    // real time the fake clock does not move.
+    cy.get("[data-headline-typing][data-running]").should("exist");
     cy.tick(1);
     cy.tick(2000);
     cy.get("html").should("have.attr", "data-intro", "pending");

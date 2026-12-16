@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { headlineTimeline } from "@/lib/headline";
 import { finishIntro } from "./intro";
 import type { HeadlineFrame, LineFrame } from "@/lib/headline";
@@ -57,9 +57,14 @@ export function TypedHeadline({ lines }: { lines: readonly [string, string] }) {
   const [first, second] = lines;
   const timeline = useMemo(() => headlineTimeline(first, second), [first, second]);
   const [frame, setFrame] = useState<HeadlineFrame>(EMPTY);
+  const typing = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
+    // Says the loop's first timer is set. React owning the element is not
+    // enough: this effect can run after it, and a fake clock stepped in
+    // between fires nothing.
+    typing.current?.setAttribute("data-running", "");
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       timer = setTimeout(() => setFrame(timeline.final), 0);
@@ -85,7 +90,7 @@ export function TypedHeadline({ lines }: { lines: readonly [string, string] }) {
   return (
     <>
       <span className="sr-only">{lines.join(", ")}</span>
-      <span aria-hidden="true" data-headline-typing>
+      <span aria-hidden="true" data-headline-typing ref={typing}>
         <TypedLine text={first} frame={frame.first} maxDots={timeline.dots[0]} className="headline-first" />
         <TypedLine text={second} frame={frame.second} maxDots={timeline.dots[1]} checked={frame.checked} />
       </span>

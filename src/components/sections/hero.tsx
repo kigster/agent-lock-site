@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ClaimMap } from "@/components/claim-map";
 import { TypedHeadline } from "@/components/headline";
+import { SectionLink } from "@/components/layout/section-link";
 import { Container, CopyButton, Panel, TextLink } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
@@ -46,14 +47,26 @@ export function Hero() {
             <CopyButton text={INSTALL} label="install command" />
           </Panel>
 
-          <p className="reveal mt-5 flex flex-wrap gap-x-7 gap-y-2" style={order(4)}>
-            <TextLink prominent href={SITE.docs}>
-              API Reference
-            </TextLink>
-            <TextLink prominent href={SITE.github}>
-              Github Source
-            </TextLink>
-          </p>
+          <div className="reveal mt-5" style={order(4)}>
+            <p className="flex flex-wrap gap-x-7 gap-y-2">
+              <TextLink prominent href={SITE.docs}>
+                API Reference
+              </TextLink>
+              <TextLink prominent href={SITE.github}>
+                Github Source
+              </TextLink>
+            </p>
+            {/* The release a visitor installs today breaks 4.x on Redis, so the hero says so. */}
+            <p className="mt-5 text-note text-soft" data-testid="hero-whats-new">
+              <span className="font-semibold text-ink">New in {SITE.version}:</span> every lock expires, four hours
+              after its last touch by default; holders are judged by the machine and boot they ran on; and Windows
+              joins macOS and Linux. On a shared Redis it does not see 4.x locks.{" "}
+              <SectionLink href="/whats-new" className="text-link">
+                What&rsquo;s new, and how to upgrade
+              </SectionLink>
+              , or the <TextLink href={SITE.changelog}>changelog</TextLink>.
+            </p>
+          </div>
         </div>
 
         <div className="reveal mt-10 sm:mt-12" style={order(5)}>
