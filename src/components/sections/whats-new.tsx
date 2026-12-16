@@ -9,35 +9,63 @@ import { SITE } from "@/lib/site";
 const LOCKS = [
   {
     term: "Every lock expires.",
-    detail:
-      "Four hours after its holder last touched it, by default, on every machine and in both stores. Claiming it again, note and the new renew start the clock over; --ttl, AGENT_LOCK_TTL_SECONDS or agent_lock.ttl in .openlanes.yml set another limit, at least a minute.",
+    detail: (
+      <>
+        Four hours after its holder last touched it, by default, on every machine and in both stores. Claiming it
+        again, <C>note</C> and the new <C>renew</C> start the clock over; <C>--ttl</C>, <C>AGENT_LOCK_TTL_SECONDS</C>{" "}
+        or <C>agent_lock.ttl</C> in <C>.openlanes.yml</C> set another limit, at least a minute.
+      </>
+    ),
   },
   {
     term: "A holder is judged by its node.",
-    detail:
-      "A lock records its machine and boot session, not just a host name. A reboot ends the locks its processes held; two machines with one host name no longer reap each other's locks; anything that cannot be read leaves the lock to its time limit.",
+    detail: (
+      <>
+        A lock records its <C>machine</C> and <C>boot_session</C>, not just a host name. A reboot ends the locks its
+        processes held; two machines with one host name no longer reap each other&rsquo;s locks; anything that cannot
+        be read leaves the lock to its time limit.
+      </>
+    ),
   },
   {
     term: "A lock belongs to its directory.",
-    detail:
-      "tree_id is the kernel's boot id and the checkout root's device and inode. Containers that share one bind-mounted checkout see each other's locks; sibling containers that each clone into /workspace stay apart.",
+    detail: (
+      <>
+        <C>tree_id</C> is the kernel&rsquo;s boot id and the checkout root&rsquo;s device and inode. Containers that
+        share one bind-mounted checkout see each other&rsquo;s locks; sibling containers that each clone into{" "}
+        <C>/workspace</C> stay apart.
+      </>
+    ),
   },
 ] as const;
 
 const REACH = [
   {
     term: "renew [scope]",
-    detail: "Starts the clock over on one of your locks, or on all of them. It answers NOT LOCKED for a scope you never took.",
+    detail: (
+      <>
+        <C>renew</C> starts the clock over on one of your locks, or on all of them. It answers <C>NOT LOCKED</C> for a
+        scope you never took.
+      </>
+    ),
   },
   {
     term: "break and release --branch",
-    detail:
-      "Both reach a lock on another branch. When several branches hold the path, they answer AMBIGUOUS and list the command that picks each one.",
+    detail: (
+      <>
+        Both reach a lock on another branch. When several branches hold the path, they answer <C>AMBIGUOUS</C> and
+        list the command that picks each one.
+      </>
+    ),
   },
   {
     term: "Windows",
-    detail:
-      "Joins macOS and Linux, through Win32 calls rather than ps. --enforce stays macOS-only, and is refused where the checkout's boot id or inode cannot be read.",
+    detail: (
+      <>
+        Joins macOS and Linux, through Win32 calls rather than <C>ps</C>. <C>--enforce</C> stays macOS-only, and is
+        refused where the checkout&rsquo;s boot id or inode cannot be read.
+      </>
+    ),
   },
 ] as const;
 

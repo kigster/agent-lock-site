@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /**
  * Up to three statements side by side, each under a rule of brand red. For the
  * handful of things a section most needs a reader to leave with.
@@ -6,7 +8,7 @@ export function RuledList({
   items,
   className = "",
 }: {
-  items: readonly { term: string; detail: string }[];
+  items: readonly { term: string; detail: ReactNode }[];
   className?: string;
 }) {
   return (
