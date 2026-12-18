@@ -7,25 +7,25 @@ const COMMANDS = [
   { command: "release <scope>", does: "Give a lock back, thawing any files it froze; --branch picks one of yours when several branches hold it", exits: "somebody else holds it, or several branches hold yours" },
   { command: "check <scope>", does: "Say who holds a path", exits: "another agent holds it" },
   { command: "note <scope> <text>", does: "Append a timestamped progress note to your lock, which also starts its clock over", exits: "you do not hold it" },
-  { command: "renew [scope]", does: "Start the clock over on one of your locks, or on all of them", exits: "it is not yours, it is interrupted work, or nothing is locked there" },
+  { command: "renew [scope]", does: "Start the clock over on one of your locks, or on all of them", exits: "it is not yours, it is interrupted work, or nothing is locked there; with no scope, you hold none in this store" },
   { command: "resume <scope>", does: "Take back work a crash or reboot interrupted", exits: "there is nothing to resume, or it was re-claimed" },
   { command: "break <scope>", does: "Take a lock from its holder, even a live one; --branch picks one when several branches hold it", exits: "nothing is locked there, or several branches hold it" },
   { command: "list", does: "Every lock in this repository, live and interrupted", exits: "never" },
   { command: "mine", does: "Locks held by this session and its sub-agents", exits: "never" },
   { command: "release-all", does: "Release all of those: on Redis in every repository and every key format, on the file store in this one; -n previews", exits: "never" },
   { command: "whoami", does: "The id your locks would carry, its parent, and where each came from", exits: "never" },
-  { command: "show repos", does: "Redis: repositories, lock counts, and the memory used", exits: "never" },
-  { command: "show repo [owner/name]", does: "Redis: that repository's locks, and how to break one", exits: "never" },
+  { command: "show repos", does: "Redis: repositories, lock counts, and the memory used, in the Redis -u names, else the one this checkout's locks are in", exits: "never (exit 2 when this checkout's locks are in the file store and no Redis is named)" },
+  { command: "show repo [owner/name]", does: "Redis: that repository's locks, and how to break one, from the same Redis as show repos", exits: "never (exit 2 as for show repos)" },
   { command: "switch-backend <store>", does: "Bind this checkout to redis or filesystem", exits: "the old store still holds this checkout's locks" },
   { command: "skills install", does: "Copy the bundled skill into a skills directory", exits: "a different copy, or a symlink, is there" },
   { command: "completion bash|zsh", does: "Print a shell completion script", exits: "any other shell" },
 ] as const;
 
-// Rows from a real `alock show repos` (5.0.0) on a Redis shared with a 4.x
+// Rows from a real `alock show repos` (5.0.1) on a Redis shared with a 4.x
 // host. Drawn as a table: the CLI's box drawing is wider than a letter in this
 // face, so a pasted table falls apart.
 const SHOW_REPOS = [
-  ["alock-v5-acme/shop", "2", "1.6 KB"],
+  ["alock-v5-acme/shop", "2", "1.4 KB"],
   ["alock-v4-acme/shop", "1", "800 B"],
 ] as const;
 
@@ -53,7 +53,9 @@ export function Commands() {
       />
       <p className="mt-10">
         <C>show repos</C> tables every repository in one Redis. <C>show repo owner/name</C> tables that
-        repository&rsquo;s locks, and the <C>break</C> command that drops each one. <C>switch-backend redis</C> or{" "}
+        repository&rsquo;s locks, and the <C>break</C> command that drops each one. Both read the Redis this
+        checkout&rsquo;s locks are in, or the one <C>-u</C> names; in a checkout bound to the file store they point you
+        at <C>alock list</C> instead. <C>switch-backend redis</C> or{" "}
         <C>filesystem</C> moves a checkout onto the other store. It refuses while the old store still holds this
         checkout&rsquo;s locks, and <C>--discard-locks</C> deletes them instead.
       </p>
