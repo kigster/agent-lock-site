@@ -47,11 +47,12 @@ describe("what's new in 5.0", () => {
     cy.visit("/whats-new");
 
     cy.get("section#whats-new h3").first().should("have.id", "in-5-0-1").and("have.text", "New in 5.0.1");
-    cy.get("[data-testid=script-changes] > li").should("have.length", 3);
+    cy.get("[data-testid=script-changes] > li").should("have.length", 4);
     cy.get("[data-testid=script-changes]").should("contain.text", "|| true").and("contain.text", "in [status, records, message]");
     cy.get("section#whats-new")
       .should("contain.text", "NOT LOCKED: backend-builder holds no lock in the store")
       .and("contain.text", "HINT: run 'alock list'")
+      .and("contain.text", "This checkout's locks are in the file store.")
       .and("contain.text", "chflags nouchg lib/billing/invoice.rb lib/billing/tax.rb")
       .and("contain.text", "Renewed 1 lock.")
       .and("not.contain.text", "Renewed 1 lock(s).")

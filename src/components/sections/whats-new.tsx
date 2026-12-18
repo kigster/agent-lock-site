@@ -28,8 +28,8 @@ const PATCH_COMMANDS = [
       <>
         <C>show repos</C> and <C>show repo</C> read <C>-u</C>, then <C>AGENT_LOCK_REDIS_URL</C>, then the Redis this
         checkout&rsquo;s locks are in, as every other command does. In a checkout bound to the file store, with no Redis
-        named, they exit 2 with <C>HINT: run &apos;alock list&apos;</C>. Outside a checkout they search{" "}
-        <C>REDIS_URL</C> and the local Redis, as before.
+        named, they exit 2 with <C>HINT: run &apos;alock list&apos;</C>. Outside a checkout, or in one where no lock was
+        ever taken, they search <C>REDIS_URL</C> and the local Redis as before, and still write no backend marker.
       </>
     ),
   },
@@ -101,6 +101,16 @@ const SCRIPT_CHANGES = [
     ),
   },
   {
+    title: "show's file-store hint is on STDERR.",
+    detail: (
+      <>
+        A Redis named with <C>-u</C> in a checkout bound to the file store holds none of its locks, and <C>show</C>{" "}
+        now says so on STDERR, with rows as well as without. It used to append that line to STDOUT, and only when the
+        table was empty.
+      </>
+    ),
+  },
+  {
     title: "Manager::Result has one more member.",
     detail: (
       <>
@@ -122,6 +132,8 @@ const FILE_STORE = `# in a checkout whose locks are in the file store
 $ alock show repos
 ERROR: alock: this checkout's locks are in the file store, and \`show\` reads only Redis; pass -u to read a Redis by name
 HINT: run 'alock list'
+$ alock show repos -u redis://redis.internal:6379/0 > /dev/null
+This checkout's locks are in the file store. \`alock list\` prints them.
 $ alock list > /dev/null
 store: /Users/turing/shop/.git/agent-locks
 file store: alock show reads Redis, not these locks`;
@@ -282,7 +294,7 @@ const STEPS = [
         <C>--json</C> gains <C>ttl</C>, <C>machine</C>, <C>boot_session</C>, <C>tree_id</C> and <C>expires_at</C>.{" "}
         <C>Facade#break_lock</C> raises <C>Refused</C> on <C>:ambiguous</C>, and <C>Facade#renew</C> raises on{" "}
         <C>:not_found</C>. <C>Identity::SHELLS</C> and <C>ProcessInfo.ps</C> are gone: ask{" "}
-        <C>Agent::Lock::Platform.current</C> instead. Then the three things 5.0.1 changes for a script,{" "}
+        <C>Agent::Lock::Platform.current</C> instead. Then the things 5.0.1 changes for a script,{" "}
         <a href="#in-5-0-1" className="text-link">above</a>.
       </>
     ),
@@ -313,9 +325,17 @@ const FIXED = [
 ] as const;
 
 /** A numbered list of things to do, each a title and a line of detail. */
-function Steps({ items, testId }: { items: readonly { title: string; detail: ReactNode }[]; testId: string }) {
+function Steps({
+  items,
+  testId,
+  className = "",
+}: {
+  items: readonly { title: string; detail: ReactNode }[];
+  testId: string;
+  className?: string;
+}) {
   return (
-    <ol className="mt-6 grid gap-5" data-testid={testId}>
+    <ol className={`mt-6 grid gap-5 ${className}`} data-testid={testId}>
       {items.map((step, index) => (
         <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-x-3 border-t border-hairline pt-4">
           <span className="font-condensed text-title font-semibold leading-none text-brand">{index + 1}</span>
