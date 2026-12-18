@@ -60,7 +60,7 @@ export function Hero() {
             <p className="mt-5 text-note text-soft" data-testid="hero-whats-new">
               <span className="font-semibold text-ink">New in 5.0:</span> every lock expires, four hours after its
               last touch by default; holders are judged by the machine and boot they ran on; and Windows joins macOS
-              and Linux. On a shared Redis it does not see 4.x locks. In {SITE.version}, a bare{" "}
+              and Linux. On a shared Redis it does not see 4.x locks. In 5.0.1, a bare{" "}
               <C>alock renew</C> that renews nothing exits 1.{" "}
               <SectionLink href="/whats-new" className="text-link">
                 What&rsquo;s new, and how to upgrade
