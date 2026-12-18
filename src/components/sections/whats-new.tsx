@@ -15,8 +15,8 @@ const PATCH_COMMANDS = [
     term: "A bare renew that renews nothing exits 1.",
     detail: (
       <>
-        It answered <C>Renewed 0 lock(s).</C> and exited 0, so an agent whose <C>renew</C> reached another store
-        believed its locks safe while they lapsed. It now answers <C>NOT LOCKED</C> on STDERR, with a <C>HINT</C>{" "}
+        It reported renewing no locks and exited 0, so an agent whose <C>renew</C> reached another store believed its
+        locks safe while they lapsed. It now answers <C>NOT LOCKED</C> on STDERR, with a <C>HINT</C>{" "}
         naming the two likely causes: the wrong store, or locks that already lapsed. <C>renew &lt;scope&gt;</C> is
         unchanged.
       </>

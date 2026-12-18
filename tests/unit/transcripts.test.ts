@@ -32,6 +32,25 @@ describe("the transcripts on the site", () => {
   });
 });
 
+// 5.0.0 hedged every count with "lock(s)" or "file(s)"; 5.0.1 counts. The
+// what's new page quotes the old wording once, on purpose, and nothing else may.
+const HEDGED = /\b(lock|file)\(s\)/g;
+const OLD_WORDING = /where 5\.0\.0 said\{" "\}\s*<C>lock\(s\)<\/C> and <C>file\(s\)<\/C>/;
+
+describe("the counts on the site", () => {
+  it("quote 5.0.0's hedged wording exactly once, on the what's new page", () => {
+    const quoting = sources().filter(({ text }) => OLD_WORDING.test(text));
+    expect(quoting.map(({ file }) => file.slice(SRC.length))).toEqual(["/components/sections/whats-new.tsx"]);
+  });
+
+  it.each(sources().map(({ file, text }) => ({ name: file.slice(SRC.length + 1), text })))(
+    "never hedge a count anywhere else: $name",
+    ({ text }) => {
+      expect(text.replace(OLD_WORDING, "").match(HEDGED)).toBeNull();
+    },
+  );
+});
+
 describe("the what's new page", () => {
   const whatsNew = SECTIONS.find((section) => section.href === "/whats-new");
 
