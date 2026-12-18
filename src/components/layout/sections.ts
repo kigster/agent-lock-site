@@ -33,7 +33,7 @@ export const SECTIONS: readonly NavSection[] = [
     href: "/whats-new",
     label: "What's New in 5.0",
     description:
-      "agent-lock 5.0.0: every lock expires at a time limit, holders are judged by machine and boot, Windows joins in, and how to upgrade from 4.x.",
+      "agent-lock 5.0.0 and 5.0.1: every lock expires, holders are judged by machine and boot, Windows joins in, a bare renew can exit 1, and how to upgrade.",
     details: true,
   },
   {

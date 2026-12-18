@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { ClaimMap } from "@/components/claim-map";
 import { TypedHeadline } from "@/components/headline";
 import { SectionLink } from "@/components/layout/section-link";
-import { Container, CopyButton, Panel, TextLink } from "@/components/ui";
+import { C, Container, CopyButton, Panel, TextLink } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 const INSTALL = "gem install agent-lock";
@@ -58,9 +58,10 @@ export function Hero() {
             </p>
             {/* The release a visitor installs today breaks 4.x on Redis, so the hero says so. */}
             <p className="mt-5 text-note text-soft" data-testid="hero-whats-new">
-              <span className="font-semibold text-ink">New in {SITE.version}:</span> every lock expires, four hours
-              after its last touch by default; holders are judged by the machine and boot they ran on; and Windows
-              joins macOS and Linux. On a shared Redis it does not see 4.x locks.{" "}
+              <span className="font-semibold text-ink">New in 5.0:</span> every lock expires, four hours after its
+              last touch by default; holders are judged by the machine and boot they ran on; and Windows joins macOS
+              and Linux. On a shared Redis it does not see 4.x locks. In {SITE.version}, a bare{" "}
+              <C>alock renew</C> that renews nothing exits 1.{" "}
               <SectionLink href="/whats-new" className="text-link">
                 What&rsquo;s new, and how to upgrade
               </SectionLink>

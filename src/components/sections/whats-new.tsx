@@ -1,10 +1,136 @@
+import type { ReactNode } from "react";
 import { Transcript } from "@/components/code";
 import { Section } from "@/components/layout/section";
 import { C, RuledList, TextLink } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
-// Everything on this page is taken from the 5.0.0 section of the gem's
-// CHANGELOG.md, and every transcript is what alock 5.0.0 printed.
+// Everything on this page is taken from the 5.0.0 and 5.0.1 sections of the
+// gem's CHANGELOG.md. Every transcript is what alock 5.0.1 printed in a
+// throwaway repository, with the host and paths made fictional; the AMBIGUOUS
+// one is from 5.0.0, and 5.0.1 prints it the same.
+
+// 5.0.1 changes what three commands do, and what two more print.
+const PATCH_COMMANDS = [
+  {
+    term: "A bare renew that renews nothing exits 1.",
+    detail: (
+      <>
+        It answered <C>Renewed 0 lock(s).</C> and exited 0, so an agent whose <C>renew</C> reached another store
+        believed its locks safe while they lapsed. It now answers <C>NOT LOCKED</C> on STDERR, with a <C>HINT</C>{" "}
+        naming the two likely causes: the wrong store, or locks that already lapsed. <C>renew &lt;scope&gt;</C> is
+        unchanged.
+      </>
+    ),
+  },
+  {
+    term: "show reads the store this checkout recorded.",
+    detail: (
+      <>
+        <C>show repos</C> and <C>show repo</C> read <C>-u</C>, then <C>AGENT_LOCK_REDIS_URL</C>, then the Redis this
+        checkout&rsquo;s locks are in, as every other command does. In a checkout bound to the file store, with no Redis
+        named, they exit 2 with <C>HINT: run &apos;alock list&apos;</C>. Outside a checkout they search{" "}
+        <C>REDIS_URL</C> and the local Redis, as before.
+      </>
+    ),
+  },
+  {
+    term: "list keeps its notice off STDOUT.",
+    detail: (
+      <>
+        Its <C>file store:</C> notice, that <C>show</C> reads Redis and not these locks, now goes to STDERR beside
+        the <C>store:</C> line, so what <C>list</C> prints to STDOUT is the table alone, from its top border.{" "}
+        <C>--json</C> and <C>No locks held.</C> are unchanged.
+      </>
+    ),
+  },
+] as const;
+
+const PATCH_OUTPUT = [
+  {
+    term: "release-all says where to thaw.",
+    detail: (
+      <>
+        For a lock it released but could not thaw, it names the checkout, and the host when that is another machine,
+        with a <C>cd &lt;checkout&gt; &amp;&amp; chflags nouchg</C> that names each file. Never <C>-R</C>, which would
+        also clear files other <C>--enforce</C> locks still list as frozen. Past 200 files the command is one block to
+        paste whole: <C>xargs chflags nouchg &lt;&lt;&apos;PATHS&apos;</C>, one quoted file per line, then{" "}
+        <C>PATHS</C>.
+      </>
+    ),
+  },
+  {
+    term: "Counts agree with their nouns.",
+    detail: (
+      <>
+        <C>Renewed 1 lock.</C>, <C>Released 1 lock.</C> and <C>could not thaw 1 file</C>, where 5.0.0 said{" "}
+        <C>lock(s)</C> and <C>file(s)</C>. <C>show repos</C> says one key under the old prefix &ldquo;is&rdquo; not
+        read, not &ldquo;are&rdquo;.
+      </>
+    ),
+  },
+  {
+    term: "The library stops writing to STDERR.",
+    detail: (
+      <>
+        <C>release_all</C> returns what it could not thaw in <C>Manager::Result#unthawed</C> and{" "}
+        <C>#warnings</C>, where a Ruby caller can read it, instead of writing it to STDERR, where <C>$VERBOSE = nil</C>{" "}
+        silenced it. The CLI prints the same lines.
+      </>
+    ),
+  },
+] as const;
+
+const SCRIPT_CHANGES = [
+  {
+    title: "A bare alock renew can exit 1.",
+    detail: (
+      <>
+        A heartbeat loop, or anything under <C>set -e</C>, that runs <C>alock renew</C> while it may hold nothing now
+        stops there. Renew by scope, or add <C>|| true</C> where holding nothing is fine. From Ruby,{" "}
+        <C>Facade#renew</C> with no scope returns <C>:none_held</C> (<C>code</C> 1); it does not raise.
+      </>
+    ),
+  },
+  {
+    title: "alock list's STDOUT is the table alone.",
+    detail: (
+      <>
+        A script that captured it and skipped the notice line now gets the top border first. One that read the notice
+        finds it on STDERR.
+      </>
+    ),
+  },
+  {
+    title: "Manager::Result has one more member.",
+    detail: (
+      <>
+        <C>unthawed</C> is an optional keyword, <C>[]</C> by default, so <C>#to_h</C> has one more key and a positional
+        match such as <C>in [status, records, message]</C> one more element. Code that matches a <C>Result</C> by
+        position must add it.
+      </>
+    ),
+  },
+] as const;
+
+const RENEW_NOTHING = `$ AGENT_ID=backend-builder alock renew
+NOT LOCKED: backend-builder holds no lock in the store /Users/turing/shop/.git/agent-locks, so nothing was renewed
+HINT: wrong store? Pass the -u or -s your locks were taken with, or set AGENT_LOCK_REDIS_URL. Right store? Then they lapsed: acquire them again
+$ echo $?
+1`;
+
+const FILE_STORE = `# in a checkout whose locks are in the file store
+$ alock show repos
+ERROR: alock: this checkout's locks are in the file store, and \`show\` reads only Redis; pass -u to read a Redis by name
+HINT: run 'alock list'
+$ alock list > /dev/null
+store: /Users/turing/shop/.git/agent-locks
+file store: alock show reads Redis, not these locks`;
+
+const UNTHAWED = `$ AGENT_ID=backend-builder alock release-all
+github.com/acme/shop (file store)
+  RELEASED lib/billing/**  branch main on turing-laptop
+Released 1 lock.
+released lib/billing/**, but could not thaw 2 files in /Users/turing/shop: clear them with \`cd /Users/turing/shop && chflags nouchg lib/billing/invoice.rb lib/billing/tax.rb\``;
 
 const LOCKS = [
   {
@@ -45,7 +171,7 @@ const REACH = [
     detail: (
       <>
         <C>renew</C> starts the clock over on one of your locks, or on all of them. It answers <C>NOT LOCKED</C> for a
-        scope you never took.
+        scope you never took, and since 5.0.1 a bare <C>renew</C> that renews nothing exits 1 too.
       </>
     ),
   },
@@ -70,8 +196,8 @@ const REACH = [
 ] as const;
 
 const RENEW = `$ alock renew
-RENEWED lib/billing/**  (expires 2026-12-16T21:10:06Z, 4h after a touch)
-Renewed 1 lock(s).
+RENEWED lib/billing/**  (expires 2026-12-18T21:58:44Z, 4h after a touch)
+Renewed 1 lock.
 $ alock renew "docs/**"
 NOT LOCKED docs/**, take the lock before renewing it`;
 
@@ -89,14 +215,14 @@ $ alock list
 $ gem install agent-lock
 $ hash -r
 $ alock version
-5.0.0
+5.0.1
 $ alock skills install --overwrite
 
 # a 4.x lock 5.0 cannot see is still yours to give back
 $ alock release-all -n
 acme/shop (v4)
   WOULD RELEASE lib/billing/**  branch main on turing-laptop
-Would release 1 lock(s).`;
+Would release 1 lock.`;
 
 const STEPS = [
   {
@@ -115,8 +241,8 @@ const STEPS = [
     detail: (
       <>
         5.0 never thaws files a 4.x <C>--enforce</C> lock froze, since nothing in that lock proves where they are.
-        Release those locks with 4.0.0 before upgrading, or clear the files with <C>chflags -R nouchg &lt;dir&gt;</C>.{" "}
-        <C>release-all</C> names on STDERR any file it could not thaw.
+        Release those locks with 4.0.0 before upgrading, or clear the files by hand. <C>release-all</C> names on STDERR
+        each file it could not thaw, the checkout it is in, and the <C>chflags nouchg</C> that clears those files alone.
       </>
     ),
   },
@@ -156,7 +282,8 @@ const STEPS = [
         <C>--json</C> gains <C>ttl</C>, <C>machine</C>, <C>boot_session</C>, <C>tree_id</C> and <C>expires_at</C>.{" "}
         <C>Facade#break_lock</C> raises <C>Refused</C> on <C>:ambiguous</C>, and <C>Facade#renew</C> raises on{" "}
         <C>:not_found</C>. <C>Identity::SHELLS</C> and <C>ProcessInfo.ps</C> are gone: ask{" "}
-        <C>Agent::Lock::Platform.current</C> instead.
+        <C>Agent::Lock::Platform.current</C> instead. Then the three things 5.0.1 changes for a script,{" "}
+        <a href="#in-5-0-1" className="text-link">above</a>.
       </>
     ),
   },
@@ -185,7 +312,24 @@ const FIXED = [
   },
 ] as const;
 
-/** What changed in agent-lock 5.0.0, how to upgrade, and where the full changelog is. */
+/** A numbered list of things to do, each a title and a line of detail. */
+function Steps({ items, testId }: { items: readonly { title: string; detail: ReactNode }[]; testId: string }) {
+  return (
+    <ol className="mt-6 grid gap-5" data-testid={testId}>
+      {items.map((step, index) => (
+        <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-x-3 border-t border-hairline pt-4">
+          <span className="font-condensed text-title font-semibold leading-none text-brand">{index + 1}</span>
+          <div>
+            <p className="font-semibold">{step.title}</p>
+            <p className="mt-1 text-note text-soft">{step.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** What changed in agent-lock 5.0.0 and 5.0.1, how to upgrade, and where the full changelog is. */
 export function WhatsNew() {
   return (
     <Section
@@ -196,7 +340,9 @@ export function WhatsNew() {
           <p>
             agent-lock 5.0.0 puts a time limit on every lock, judges a holder by the machine and boot it ran on, and
             runs on Windows. It is not backward compatible with 4.x: read the upgrade steps before you install it on a
-            host that shares a Redis.
+            host that shares a Redis. 5.0.1, the current release, makes a bare <C>renew</C> that renews nothing exit 1,
+            points <C>show</C> at the store a checkout recorded, and says where to thaw what <C>release-all</C> could
+            not.
           </p>
           <p className="flex flex-wrap gap-x-7 gap-y-2">
             <TextLink prominent href={SITE.changelog} data-testid="whats-new-changelog">
@@ -209,10 +355,34 @@ export function WhatsNew() {
         </>
       }
     >
-      <h3 className="text-title">How a lock lives and ends</h3>
+      <h3 id="in-5-0-1" className="scroll-mt-24 text-title">
+        New in 5.0.1
+      </h3>
+      <RuledList items={PATCH_COMMANDS} className="mt-6" />
+      <RuledList items={PATCH_OUTPUT} className="mt-10" />
+
+      <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h4 className="text-title">What a script can notice</h4>
+          <Steps items={SCRIPT_CHANGES} testId="script-changes" />
+        </div>
+        {/* One above the other: the hints are too long to share a row. */}
+        <div className="grid content-start gap-8 lg:col-span-7">
+          <Transcript session={RENEW_NOTHING} title="Renewing nothing, in 5.0.1" />
+          <Transcript session={FILE_STORE} title="show and list, in a file-store checkout" />
+          <Transcript session={UNTHAWED} title="Released, but still frozen" />
+        </div>
+      </div>
+
+      <p id="in-5-0-0" className="mt-16 scroll-mt-24 border-t border-hairline pt-8 text-soft">
+        Everything below arrived in 5.0.0, the release that ended compatibility with 4.x.
+      </p>
+      <h3 className="mt-8 text-title">How a lock lives and ends</h3>
       <RuledList items={LOCKS} className="mt-6" />
 
-      <h3 className="mt-16 text-title">New commands, and a new platform</h3>
+      <h3 id="new-commands" className="mt-16 scroll-mt-24 text-title">
+        New commands, and a new platform
+      </h3>
       <RuledList items={REACH} className="mt-6" />
       {/* One above the other: the AMBIGUOUS lines are too long to share a row. */}
       <div className="mt-10 grid gap-8">
@@ -226,23 +396,17 @@ export function WhatsNew() {
 
       <div className="mt-16 grid gap-x-12 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h3 className="text-title">Upgrading from 4.x</h3>
-          <ol className="mt-6 grid gap-5" data-testid="upgrade-steps">
-            {STEPS.map((step, index) => (
-              <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-x-3 border-t border-hairline pt-4">
-                <span className="font-condensed text-title font-semibold leading-none text-brand">{index + 1}</span>
-                <div>
-                  <p className="font-semibold">{step.title}</p>
-                  <p className="mt-1 text-note text-soft">{step.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <h3 id="upgrading" className="scroll-mt-24 text-title">
+            Upgrading from 4.x
+          </h3>
+          <Steps items={STEPS} testId="upgrade-steps" />
         </div>
         <Transcript session={UPGRADE} title="The upgrade, host by host" className="self-start lg:col-span-6" />
       </div>
 
-      <h3 className="mt-16 text-title">Bugs fixed</h3>
+      <h3 id="bugs-fixed" className="mt-16 scroll-mt-24 text-title">
+        Bugs fixed
+      </h3>
       <ul className="mt-6 grid gap-4 text-note" data-testid="bugs-fixed">
         {FIXED.map((item) => (
           <li key={item.bug}>
