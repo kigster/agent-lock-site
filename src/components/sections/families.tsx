@@ -18,7 +18,7 @@ HELD  src/billing/**  by billing-a  since 2026-09-09T21:04:11Z
 $ AGENT_ID=billing-a alock release-all
 github.com/acme/shop (file store)
   RELEASED src/billing/**  branch main on turing-laptop
-Released 1 lock(s).`;
+Released 1 lock.`;
 
 const RELATIONSHIPS = [
   { who: "Yourself", claim: "Yes, it is already yours", release: "Yes" },

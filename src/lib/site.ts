@@ -3,7 +3,7 @@ const HEADLINE = ["lock acquired", "conflict avoided"] as const;
 
 // The release the site describes. RubyGems, not this, decides the version the
 // header shows; this one names the release notes and the structured data.
-const VERSION = "5.0.0";
+const VERSION = "5.0.1";
 const GITHUB = "https://github.com/kigster/agent-lock";
 
 /** Names and links the whole site shares, so none of them is typed twice. */

@@ -30,9 +30,9 @@ describe("SITE", () => {
     expect(links.every((link) => link.startsWith("https://"))).toBe(true);
   });
 
-  it("describes agent-lock 5.0.0, and names its release notes on GitHub", () => {
-    expect(SITE.version).toBe("5.0.0");
-    expect(SITE.release).toBe("https://github.com/kigster/agent-lock/releases/tag/v5.0.0");
+  it("describes agent-lock 5.0.1, and names its release notes on GitHub", () => {
+    expect(SITE.version).toBe("5.0.1");
+    expect(SITE.release).toBe("https://github.com/kigster/agent-lock/releases/tag/v5.0.1");
     expect(SITE.changelog).toBe("https://github.com/kigster/agent-lock/blob/main/CHANGELOG.md");
   });
 
