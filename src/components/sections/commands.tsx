@@ -14,7 +14,7 @@ const COMMANDS = [
   { command: "mine", does: "Locks held by this session and its sub-agents", exits: "never" },
   { command: "release-all", does: "Release all of those: on Redis in every repository and every key format, on the file store in this one; -n previews", exits: "never" },
   { command: "whoami", does: "The id your locks would carry, its parent, and where each came from", exits: "never" },
-  { command: "show repos", does: "Redis: repositories, lock counts, and the memory used, in the Redis -u names, else the one this checkout's locks are in", exits: "never (exit 2 when this checkout's locks are in the file store and no Redis is named)" },
+  { command: "show repos", does: "Redis: repositories, lock counts, and the memory used. Reads the Redis -u or AGENT_LOCK_REDIS_URL names, else the one this checkout's locks are in; outside a checkout, or in one where no lock was ever taken, REDIS_URL or the local Redis", exits: "never (exit 2 when Redis does not answer, or when this checkout's locks are in the file store and no Redis is named)" },
   { command: "show repo [owner/name]", does: "Redis: that repository's locks, and how to break one, from the same Redis as show repos", exits: "never (exit 2 as for show repos)" },
   { command: "switch-backend <store>", does: "Bind this checkout to redis or filesystem", exits: "the old store still holds this checkout's locks" },
   { command: "skills install", does: "Copy the bundled skill into a skills directory", exits: "a different copy, or a symlink, is there" },
@@ -53,9 +53,10 @@ export function Commands() {
       />
       <p className="mt-10">
         <C>show repos</C> tables every repository in one Redis. <C>show repo owner/name</C> tables that
-        repository&rsquo;s locks, and the <C>break</C> command that drops each one. Both read the Redis this
-        checkout&rsquo;s locks are in, or the one <C>-u</C> names; in a checkout bound to the file store they point you
-        at <C>alock list</C> instead. <C>switch-backend redis</C> or{" "}
+        repository&rsquo;s locks, and the <C>break</C> command that drops each one. Both read the Redis <C>-u</C> or{" "}
+        <C>AGENT_LOCK_REDIS_URL</C> names, else the one this checkout&rsquo;s locks are in; outside a checkout, or in
+        one where no lock was ever taken, <C>REDIS_URL</C> or the local Redis. In a checkout bound to the file store,
+        with no Redis named, they point you at <C>alock list</C> instead. <C>switch-backend redis</C> or{" "}
         <C>filesystem</C> moves a checkout onto the other store. It refuses while the old store still holds this
         checkout&rsquo;s locks, and <C>--discard-locks</C> deletes them instead.
       </p>
