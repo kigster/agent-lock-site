@@ -295,7 +295,7 @@ const STEPS = [
         <C>Facade#break_lock</C> raises <C>Refused</C> on <C>:ambiguous</C>, and <C>Facade#renew</C> raises on{" "}
         <C>:not_found</C>. <C>Identity::SHELLS</C> and <C>ProcessInfo.ps</C> are gone: ask{" "}
         <C>Agent::Lock::Platform.current</C> instead. Then the things 5.0.1 changes for a script,{" "}
-        <a href="#in-5-0-1" className="text-link">above</a>.
+        <TextLink href="#in-5-0-1">above</TextLink>.
       </>
     ),
   },
@@ -381,17 +381,13 @@ export function WhatsNew() {
       <RuledList items={PATCH_COMMANDS} className="mt-6" />
       <RuledList items={PATCH_OUTPUT} className="mt-10" />
 
-      <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h4 className="text-title">What a script can notice</h4>
-          <Steps items={SCRIPT_CHANGES} testId="script-changes" />
-        </div>
-        {/* One above the other: the hints are too long to share a row. */}
-        <div className="grid content-start gap-8 lg:col-span-7">
-          <Transcript session={RENEW_NOTHING} title="Renewing nothing, in 5.0.1" />
-          <Transcript session={FILE_STORE} title="show and list, in a file-store checkout" />
-          <Transcript session={UNTHAWED} title="Released, but still frozen" />
-        </div>
+      <h4 className="mt-12 text-title">What a script can notice</h4>
+      <Steps items={SCRIPT_CHANGES} testId="script-changes" className="lg:grid-cols-2 lg:gap-x-12" />
+      {/* Full width, one above the other: the hints are too long to share a row. */}
+      <div className="mt-10 grid gap-8">
+        <Transcript session={RENEW_NOTHING} title="Renewing nothing, in 5.0.1" />
+        <Transcript session={FILE_STORE} title="show and list, in a file-store checkout" />
+        <Transcript session={UNTHAWED} title="Released, but still frozen" />
       </div>
 
       <p id="in-5-0-0" className="mt-16 scroll-mt-24 border-t border-hairline pt-8 text-soft">
