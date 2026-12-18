@@ -1,7 +1,7 @@
 import { conflicts, covers, names, twin } from "./scope";
 import type { AcquireOutcome, Holder, Lock, ReleaseOutcome } from "./types";
 
-// Mirrors Manager#why_not and Manager#release in the gem (5.0.0): the order of
+// Mirrors Manager#why_not and Manager#release in the gem (5.0.x): the order of
 // these checks is the order a caller can do something about them.
 
 /** Everything except my own lock and my parent's blocks me. */

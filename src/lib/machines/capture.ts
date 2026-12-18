@@ -2,7 +2,7 @@ import { boxTable } from "./box";
 
 /*
  * What alock 5.0.0 printed, captured against a local Redis from two clones of
- * acme/shop in two temporary folders.
+ * acme/shop in two temporary folders. 5.0.1 prints these lines the same.
  *
  * Three edits: Machine 1's temporary folder reads as /Users/turing/shop, its
  * host as turing-laptop, and Alive as unknown. Both clones ran on one machine,
