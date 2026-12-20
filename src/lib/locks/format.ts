@@ -1,7 +1,7 @@
 import { quoted } from "./scope";
 import type { Holder, Lock, Outcome } from "./types";
 
-// The strings below are the ones the gem's CLI prints in 5.0.0 (cli/commands/acquire.rb,
+// The strings below are the ones the gem's CLI prints in 5.0.x (cli/commands/acquire.rb,
 // release.rb and base.rb), so the demo reads like a real terminal session.
 
 export type Verb = "acquire" | "release";

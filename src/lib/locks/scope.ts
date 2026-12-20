@@ -1,4 +1,4 @@
-// The scope rules of the agent-lock gem (lib/agent/lock/scope.rb, 5.0.0),
+// The scope rules of the agent-lock gem (lib/agent/lock/scope.rb, 5.0.x),
 // ported so the demo refuses and grants exactly what `alock` would.
 
 /** Scope.glob?: a wildcard anywhere in the text. */
