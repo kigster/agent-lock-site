@@ -21,23 +21,22 @@ export function Hero() {
 
         {/* Each block waits for the headline's first check mark, then fades in at its --reveal place. */}
         {/* 72px: the 32px the copy had under the headline, and 40 more. */}
-        <div className="mt-18">
-          {/* The headline's check mark green, at the tagline step: 40% of the headline. */}
-          <h2 className="reveal mb-5 text-tagline text-check" style={order(0)} data-testid="hero-tagline">
-            Distributed advisory locking for Agentic Era
+        <div className="hero-summary mt-18">
+          <h2 className="reveal mb-5 text-tagline text-ink" style={order(0)} data-testid="hero-tagline">
+            Advisory locks for coding agents
           </h2>
           <p className="reveal text-lede" style={order(1)}>
-            Normally, two agents working on the same branch will never produce a git conflict. The second writer would simply win, and the first one&rsquo;s
-            work is <em>gone</em> without an error anywhere.
+            Two agents can edit the same file in one checkout without triggering a Git conflict.
+            The last write can silently erase the first.
           </p>
           <p className="reveal mt-4 text-soft" style={order(2)}>
-            agent-lock gives every agent one command to run first, and one reply that says who is already working
-            there, since when, and on what.
+            With agent-lock, each agent claims a file or directory before editing.
+            If another agent holds the lock, the reply tells you who, since when, and what they’re working on.
           </p>
 
           <Panel
             surface="well"
-            className="reveal mt-7 flex max-w-measure items-center justify-between gap-4 py-2.5 pl-4 pr-2.5 font-mono text-note"
+            className="reveal hero-install flex max-w-measure items-center justify-between gap-4 py-2.5 pl-4 pr-2.5 font-mono text-note"
             style={order(3)}
           >
             <span>
@@ -47,17 +46,17 @@ export function Hero() {
             <CopyButton text={INSTALL} label="install command" />
           </Panel>
 
-          <div className="reveal mt-5" style={order(4)}>
+          <div className="reveal hero-resources" style={order(4)}>
             <p className="flex flex-wrap gap-x-7 gap-y-2">
               <TextLink prominent href={SITE.docs}>
                 API Reference
               </TextLink>
               <TextLink prominent href={SITE.github}>
-                Github Source
+                GitHub source
               </TextLink>
             </p>
             {/* The release a visitor installs today breaks 4.x on Redis, so the hero says so. */}
-            <p className="mt-5 text-note text-soft" data-testid="hero-whats-new">
+            <p className="release-note mt-5 text-note text-soft" data-testid="hero-whats-new">
               <span className="font-semibold text-ink">New in 5.0:</span> every lock expires, four hours after its
               last touch by default; holders are judged by the machine and boot they ran on; and Windows joins macOS
               and Linux. On a shared Redis it does not see 4.x locks. In 5.0.1, a bare{" "}
@@ -71,10 +70,11 @@ export function Hero() {
         </div>
 
         <div className="reveal mt-10 sm:mt-12" style={order(5)}>
+          <h2 className="mb-3 text-title">Try a lock in the browser</h2>
+          <p className="mb-5 text-soft">Choose an agent, then select a file or folder to claim it. Select your own claim again to release it.</p>
           <ClaimMap />
           <p className="mt-4 text-note text-soft">
-            This is alock&rsquo;s overlap and family rules running in your browser. Click any file or folder to claim it,
-            and click a claim of your own to release it. Switch to the frontend agent to see what a child of the dispatcher may
+            Switch to the frontend agent to see what a child of the dispatcher may
             take that a stranger may not.
           </p>
         </div>

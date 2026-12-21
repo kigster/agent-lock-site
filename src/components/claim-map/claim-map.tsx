@@ -21,10 +21,10 @@ function Legend() {
 
 function ActorPicker({ actorId, onPick }: { actorId: string; onPick: (id: string) => void }) {
   return (
-    <fieldset className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <fieldset className="flex flex-wrap items-center gap-x-3 gap-y-2">
       <legend className="float-left mr-5 text-note text-soft">Claim as</legend>
       {PLAYABLE.map((member) => (
-        <label key={member.id} className="flex cursor-pointer flex-wrap items-center gap-x-2 text-note">
+        <label key={member.id} className="actor-choice flex cursor-pointer flex-wrap items-center gap-x-2 text-note">
           <input
             type="radio"
             name="claim-as"
@@ -53,7 +53,7 @@ export function ClaimMap() {
 
   return (
     <div
-      className="overflow-hidden rounded-stage border border-hairline bg-plate shadow-[0_30px_80px_-40px_rgb(0_0_0/0.55)]"
+      className="claim-stage overflow-hidden rounded-stage border border-hairline bg-plate shadow-lg"
       data-testid="claim-map"
       data-ready={isReady}
     >

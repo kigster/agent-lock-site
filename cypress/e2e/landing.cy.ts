@@ -14,11 +14,11 @@ describe("the landing page", () => {
     cy.contains("gem install agent-lock", { timeout: 10000 }).should("be.visible");
   });
 
-  it("tags the hero in the check mark's green, at 40% of the headline's size", () => {
+  it("uses the body ink for the tagline at 40% of the headline size", () => {
     cy.get("[data-testid=hero-tagline]")
       .should("have.prop", "tagName", "H2")
-      .and("have.text", "Distributed advisory locking for Agentic Era")
-      .and("have.css", "color", "rgb(31, 196, 92)")
+      .and("have.text", "Advisory locks for coding agents")
+      .and(($tagline) => expect($tagline.css("color")).to.eq($tagline.closest("body").css("color")))
       .then(($tagline) => {
         cy.get("h1").then(($h1) => {
           const size = (element: Element) => parseFloat(getComputedStyle(element).fontSize);
