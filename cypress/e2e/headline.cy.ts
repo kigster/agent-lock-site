@@ -18,7 +18,8 @@ describe("the hero headline", () => {
   });
 
   it("types the first line, dots it, then types the second and ends on a green check", () => {
-    line(0).should("have.attr", "data-typed", "1").and("have.css", "color", "rgb(255, 198, 26)");
+    line(0).should("have.attr", "data-typed", "1");
+    line(0).should(($line) => expect($line.css("color")).to.eq($line.closest("body").css("color")));
     cy.tick(600);
     line(0).should("have.attr", "data-typed", "13").and("have.attr", "data-dots", "0");
 

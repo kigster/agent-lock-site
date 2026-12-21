@@ -185,7 +185,7 @@
      clipped background a text-shadow paints over the fill. */
   .hero-words {
     color: var(--brand);
-    filter: drop-shadow(0 0.045em 0.012em light-dark(color-mix(in srgb, var(--ink) 50%, transparent), transparent));
+    filter: drop-shadow(0 0.018em 0.025em light-dark(color-mix(in srgb, var(--ink) 14%, transparent), transparent));
   }
 
   @supports (background-clip: text) or (-webkit-background-clip: text) {
@@ -195,8 +195,8 @@
       padding-block: 0.06em 0.16em;
       margin-block: -0.06em -0.16em;
       background-image:
-        linear-gradient(105deg, transparent 41%, rgb(0 0 0 / 0.62) 50%, transparent 59%),
-        linear-gradient(var(--brand), var(--brand));
+        linear-gradient(105deg, transparent 41%, rgb(0 0 0 / 0.14) 50%, transparent 59%),
+        linear-gradient(105deg, var(--brand-ink), var(--brand) 82%, var(--brand-ink));
       background-size:
         300% 100%,
         100% 100%;
@@ -211,11 +211,10 @@
     }
   }
 
-  /* "lock acquired", dots and all, in the accent's mustard, painted over the
-     clipped red fill the way the check is. */
+  /* Keep the status line quiet so the result and its check stand out. */
   .headline-first {
-    color: var(--accent);
-    -webkit-text-fill-color: var(--accent);
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
   }
 
   /* The check that ends the headline: vivid green, painted over the clipped
@@ -238,7 +237,7 @@
   }
 
   /*
-   * A link in prose. Under the pointer it brightens and lights a halo. The
+   * A link in prose. Under the pointer it brightens and gains a fine outline. The
    * rounded box is always there and shows only then, because at rest it has
    * neither a fill nor a shadow. The negative margin gives the padding back,
    * so a link takes no more room in its sentence than its words do.
@@ -274,7 +273,7 @@
 
   /*
    * A prose link under the pointer, and the menus' item for the page on show,
-   * look alike: brighter yellow, a ring and a halo. One rule, so they never drift.
+   * look alike: warm fill and a fine outline. One rule, so they never drift.
    */
   .text-link:hover,
   header nav [aria-current="page"],
@@ -283,11 +282,7 @@
     color: var(--accent-hot);
     text-decoration-color: transparent;
     background-color: color-mix(in srgb, var(--accent) 16%, transparent);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
-      0 0 0.9em 0.1em color-mix(in srgb, var(--accent) 45%, transparent),
-      0 0 2.2em 0.35em color-mix(in srgb, var(--accent) 22%, transparent);
-    text-shadow: 0 0 0.9em color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent);
   }
 
   /* On the bar, the current item also points down at its page with a small triangle. */
@@ -566,4 +561,97 @@ html:has(.demo-overlay[open]) {
 .demo-close:hover svg,
 .demo-close:focus-visible svg {
   filter: drop-shadow(0 0 6px var(--accent));
+}
+
+@layer components {
+  #top {
+    background:
+      radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--holder-frontend) 9%, transparent), transparent 48%),
+      radial-gradient(ellipse at 0% 38%, color-mix(in srgb, var(--warn) 6%, transparent), transparent 45%);
+  }
+
+  .hero-summary {
+    border-top: 1px solid var(--hairline);
+    padding-top: 2rem;
+  }
+
+  .hero-install {
+    margin-top: 1.5rem;
+    box-shadow: inset 3px 0 var(--go);
+  }
+
+  .hero-resources {
+    margin-top: 1.25rem;
+  }
+
+  .release-note {
+    padding: 1rem 1.25rem;
+    background: color-mix(in srgb, var(--accent) 7%, var(--plate));
+    border-inline-start: 3px solid var(--accent-ink);
+    border-radius: var(--radius-panel);
+  }
+
+  @media (min-width: 64rem) {
+    .hero-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 4rem;
+      align-items: start;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .hero-summary > :is(h2, p) {
+      grid-column: 1;
+    }
+
+    .hero-install {
+      grid-area: 1 / 2;
+      margin-top: 0;
+    }
+
+    .hero-resources {
+      grid-area: 2 / 2 / 4;
+      margin-top: 0;
+    }
+  }
+
+  .claim-stage > :first-child {
+    background: color-mix(in srgb, var(--holder-dispatcher) 6%, var(--plate));
+  }
+
+  .actor-choice {
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-link);
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .actor-choice:hover {
+    border-color: var(--soft);
+  }
+
+  .actor-choice:has(:checked) {
+    background: color-mix(in srgb, var(--go) 8%, var(--plate));
+    border-color: var(--go);
+  }
+
+  .actor-choice:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  main > section:not(#top) .text-headline::before {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 0.25rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-control);
+    background: var(--section-color, var(--brand-ink));
+  }
+
+  :is(#how-it-works, #install) { --section-color: var(--go); }
+  :is(#many-machines, #commands) { --section-color: var(--holder-dispatcher); }
+  :is(#families, #openlanes) { --section-color: var(--holder-frontend); }
+  :is(#ruby, #whats-new) { --section-color: var(--warn); }
 }
