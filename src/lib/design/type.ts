@@ -39,14 +39,14 @@ export interface TypeStep {
 export const TYPE_SCALE: readonly TypeStep[] = [
   {
     name: "display",
-    size: "clamp(3.825rem, 11.7vw, 7.65rem)",
+    size: "clamp(3.125rem, 9.6vw, 6.25rem)",
     family: "condensed",
     leading: "0.86",
     tracking: "-0.012em",
     role: "The one headline of a page",
   },
   // Two fifths of the display step at every width, so it keeps its proportion to the headline.
-  { name: "tagline", size: "clamp(1.53rem, 4.68vw, 3.06rem)", family: "condensed", role: "The line under the headline" },
+  { name: "tagline", size: "clamp(1.25rem, 3.84vw, 2.5rem)", family: "condensed", role: "The line under the headline" },
   { name: "headline", size: "clamp(2.25rem, 5.2vw, 3.75rem)", family: "condensed", role: "A section title" },
   { name: "numeral", size: "2.5rem", family: "condensed", role: "The number of a step" },
   { name: "title", size: "1.75rem", family: "condensed", role: "A heading inside a section" },

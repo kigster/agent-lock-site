@@ -20,8 +20,7 @@ export function Hero() {
         </h1>
 
         {/* Each block waits for the headline's first check mark, then fades in at its --reveal place. */}
-        {/* 72px: the 32px the copy had under the headline, and 40 more. */}
-        <div className="hero-summary mt-18">
+        <div className="hero-summary mt-12">
           <h2 className="reveal mb-5 text-tagline text-ink" style={order(0)} data-testid="hero-tagline">
             Advisory locks for coding agents
           </h2>

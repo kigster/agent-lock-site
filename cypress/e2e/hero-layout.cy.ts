@@ -5,7 +5,7 @@ const REVEALS = "section#top .reveal, footer.reveal";
 const opacity = ($el: JQuery<HTMLElement>) => parseFloat(getComputedStyle($el[0]!).opacity);
 
 describe("the hero layout", () => {
-  [1149, 1150, 1440].forEach((width) => {
+  [390, 768, 1149, 1150, 1440].forEach((width) => {
     it(`spans the headline across the content and sets the copy under it at ${width}px`, () => {
       cy.viewport(width, 900);
       cy.visit("/");
@@ -19,9 +19,9 @@ describe("the hero layout", () => {
         cy.get("section#top .text-lede").should(($lede) => {
           expect($lede[0]!.getBoundingClientRect().top).to.be.at.least(headline.bottom);
         });
-        // 72px over the tagline: 40 more than the 32 it had. (The headline's box runs
-        // past its margin to leave its descenders room, so measure the margin, not the gap.)
-        cy.get("[data-testid=hero-tagline]").parent().should("have.css", "margin-top", "72px");
+        const expectedSize = Math.min(100, Math.max(50, width * 0.096));
+        expect(parseFloat(getComputedStyle($h1[0]!).fontSize)).to.be.closeTo(expectedSize, 0.1);
+        cy.get("[data-testid=hero-tagline]").parent().should("have.css", "margin-top", "48px");
       });
     });
   });
