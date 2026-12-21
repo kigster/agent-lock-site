@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "@/components/ui";
 
 /** The terminal recording, at its own size: it is shown no wider than that. */
@@ -31,7 +32,8 @@ export function DemoLauncher() {
       >
         Demo
       </Button>
-      {open ? <DemoOverlay onClose={() => setOpen(false)} /> : null}
+      {/* Keep the full-screen player outside the sticky header's backdrop filter. */}
+      {open ? createPortal(<DemoOverlay onClose={() => setOpen(false)} />, document.body) : null}
     </>
   );
 }
@@ -45,7 +47,7 @@ function DemoOverlay({ onClose }: { onClose: () => void }) {
   // cleanup closes it, since React runs effects twice in development and the
   // second run would find it closed by the first. The listener is the DOM's
   // own: React's onClose on a <dialog> did not reach it here.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const sheet = dialog.current;
     if (!sheet) return;
     if (!sheet.open) {
