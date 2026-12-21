@@ -42,21 +42,39 @@ describe("the demo overlay", () => {
     cy.get("@gif.all").should("have.length", 0);
   });
 
-  it("covers the window in a dark sheet at 95%, in the light theme too", () => {
+  it("covers the window in an opaque dark sheet, in the light theme too", () => {
     cy.viewport(1280, 800);
     cy.visit("/install", { onBeforeLoad: (win) => win.localStorage.setItem("theme", "light") });
     OPEN();
     cy.get("[data-testid=demo-overlay]")
       .should("be.visible")
       .and(($sheet) => {
-        // #060606 at 95%, however the browser spells the mix.
-        const fill = getComputedStyle($sheet[0]!).backgroundColor;
-        expect(fill).to.match(/^(rgba\(6, 6, 6, 0\.95\)|color\(srgb 0\.0235\d* 0\.0235\d* 0\.0235\d* \/ 0\.95\))$/);
+        expect(getComputedStyle($sheet[0]!).backgroundColor).to.eq("rgb(6, 6, 6)");
         expect(($sheet[0] as HTMLDialogElement).open).to.eq(true);
         const box = rect($sheet);
         expect([box.left, box.top, box.width, box.height]).to.deep.eq([0, 0, 1280, 800]);
       });
     cy.get("html").should("have.css", "overflow", "hidden");
+  });
+
+  it("isolates playback from the sticky header and animated sky on Many Machines", () => {
+    cy.visit("/many-machines", { onBeforeLoad: (win) => win.localStorage.setItem("theme", "dark") });
+    OPEN();
+    cy.get("body > .demo-overlay[open]").should("have.css", "background-color", "rgb(6, 6, 6)");
+    cy.get(".demo-gif").should(($image) => expect(($image[0] as HTMLImageElement).naturalWidth).to.be.greaterThan(0));
+    cy.get(".top-bar").should("have.css", "backdrop-filter", "none");
+    cy.get("body").should(($body) => {
+      for (const layer of ["::before", "::after"]) {
+        expect(getComputedStyle($body[0]!, layer).animationPlayState).to.eq("paused");
+      }
+    });
+    cy.get(".demo-close").click();
+    cy.get(".demo-overlay").should("not.exist");
+    cy.get(".top-bar").should("not.have.css", "backdrop-filter", "none");
+    cy.get("body").should(($body) => {
+      expect(getComputedStyle($body[0]!, "::before").animationPlayState).to.eq("running");
+    });
+    cy.location("pathname").should("eq", "/many-machines");
   });
 
   it("sets the title 13% down, centred, and the recording 7% under it, as wide as the window allows", () => {

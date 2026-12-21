@@ -494,7 +494,7 @@
   border: 0;
   padding: 13dvh 3vw 3dvh;
   overflow-y: auto;
-  background: color-mix(in srgb, var(--ground) 95%, transparent);
+  background: var(--ground);
   color: var(--ink);
 }
 .demo-overlay[open] {
@@ -502,8 +502,16 @@
   flex-direction: column;
   align-items: center;
 }
+/* Keep animated page layers out of the recording, including the first paint. */
 .demo-overlay::backdrop {
-  background: transparent;
+  background: var(--ground);
+}
+body:has(> .demo-overlay[open])::before,
+body:has(> .demo-overlay[open])::after {
+  animation-play-state: paused;
+}
+body:has(> .demo-overlay[open]) .top-bar {
+  backdrop-filter: none;
 }
 html:has(.demo-overlay[open]) {
   overflow: hidden;
